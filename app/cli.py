@@ -1,0 +1,57 @@
+"""Команди: flask --app wsgi <команда>."""
+from __future__ import annotations
+
+import getpass
+
+import click
+
+from . import audit, db
+from .bootstrap import bootstrap
+from .security import hash_password, password_problems
+
+
+def register(app):
+    @app.cli.command("migrate")
+    def migrate_cmd():
+        """Миграции + каталог на модули + почетен администратор."""
+        bootstrap(app.config)
+        click.echo("Базата е подготвена.")
+
+    @app.cli.command("create-admin")
+    @click.option("--email", prompt="Е-пошта")
+    @click.option("--name", "full_name", prompt="Име и презиме")
+    def create_admin(email, full_name):
+        """Создава администратор (кога нема пристап до апликацијата)."""
+        password = getpass.getpass("Лозинка: ")
+        problems = password_problems(password, email)
+        if problems:
+            raise click.ClickException(" ".join(problems))
+        with db.connect(app.config["DATABASE_URL"]) as conn, conn.transaction():
+            uid = db.fetch_val(
+                "INSERT INTO users (email, full_name, password_hash, must_change_password) "
+                "VALUES (%s, %s, %s, false) RETURNING id",
+                (email.strip(), full_name.strip(), hash_password(password)), conn=conn)
+            db.execute("INSERT INTO user_roles (user_id, role_id) SELECT %s, id FROM roles "
+                       "WHERE code = 'administrator'", (uid,), conn=conn)
+            audit.log("user.created", entity_type="user", entity_id=uid, summary=f"{email} (командна линија)",
+                      actor_label="командна линија", conn=conn)
+        click.echo(f"Создаден администратор #{uid}.")
+
+    @app.cli.command("discover")
+    def discover_cmd():
+        """Го извршува Discovery во овој процес (на пр. Render Cron Job)."""
+        from .discovery.jobs import run_sync_cli
+
+        run_id = run_sync_cli(app)
+        with db.connect(app.config["DATABASE_URL"]) as conn:
+            row = db.fetch_one("SELECT status, error FROM discovery_runs WHERE id = %s", (run_id,), conn=conn)
+        click.echo(f"Discovery #{run_id}: {row['status']} {row['error'] or ''}")
+
+    @app.cli.command("verify-audit")
+    def verify_audit_cmd():
+        """Проверка на интегритетот на Audit Trail."""
+        with db.connect(app.config["DATABASE_URL"]) as conn:
+            r = audit.verify(conn=conn)
+        click.echo(f"{'OK' if r['ok'] else 'ПРОБЛЕМ'}: {r['checked']} записи. {r['message']} {r['last_hash'] or ''}")
+        if not r["ok"]:
+            raise SystemExit(1)

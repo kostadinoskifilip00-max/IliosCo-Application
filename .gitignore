@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.env.*
+*.json.key
+google-service-account.json
+service-account*.json
+.pytest_cache/
+instance/
+*.log
+.DS_Store

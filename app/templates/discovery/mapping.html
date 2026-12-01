@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "macros.html" import drive_link %}
+{% set active_module = 'discovery' %}
+{% block title %}Master Mapping — Discovery #{{ run.id }}{% endblock %}
+{% block content %}
+<div class="crumbs"><a href="{{ url_for('integration.index') }}">Интеграција</a> / <a href="{{ url_for('integration.run_report', run_id=run.id) }}">Извештај #{{ run.id }}</a> / Master Mapping</div>
+<div class="page-head">
+  <div>
+    <h1>Редови од Master Mapping</h1>
+    <p class="lead">Како секој ред е поврзан со документ во Drive. „Поврзано преку линк“ е сигурно; поврзувањето преку код или назив е предлог за проверка.</p>
+  </div>
+</div>
+<div class="role-tabs">
+  <a href="{{ url_for('integration.mapping_rows', run_id=run.id) }}" class="{{ 'active' if not status }}">Сите ({{ counts.values()|sum }})</a>
+  {% for key, label in match_labels.items() if counts.get(key) %}
+  <a href="{{ url_for('integration.mapping_rows', run_id=run.id, status=key) }}" class="{{ 'active' if status == key }}">{{ label }} ({{ counts[key] }})</a>
+  {% endfor %}
+</div>
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Таб / ред</th><th>Код</th><th>Назив</th><th>Верзија</th><th>Резултат</th><th>Датотека во Drive</th></tr></thead>
+    <tbody>
+    {% for m in rows %}
+      <tr>
+        <td class="nowrap">{{ m.sheet_title }} / {{ m.row_number }}</td>
+        <td class="nowrap">{{ m.code or '—' }}</td>
+        <td class="break">{{ m.title or '—' }}{% if m.note %}<div class="path">{{ m.note }}</div>{% endif %}</td>
+        <td>{{ m.version or '—' }}</td>
+        <td>{% set cls = {'link': 'ok', 'code': 'ok', 'title': 'ok', 'ambiguous': 'warn', 'not_found': 'crit', 'inaccessible': 'crit', 'outside_root': 'info', 'no_key': ''}[m.match_status] %}<span class="badge {{ cls }}">{{ match_labels[m.match_status] }}</span></td>
+        <td class="break">{% if m.file_name %}{{ m.file_name }} {{ drive_link(m.file_link) }}<div class="path">{{ m.file_path }}</div>{% else %}—{% endif %}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="empty">Нема редови.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

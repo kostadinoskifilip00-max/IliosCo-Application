@@ -1,0 +1,54 @@
+# ILIOS стандарди — Render Blueprint
+# Render → New → Blueprint → изберете го овој репозиториум.
+# По создавањето додајте Secret File „google-service-account.json“ (види README.md).
+#
+# Одлука од 01.12.2026: платени планови од почеток, бидејќи Audit Trail и потврдениот
+# Discovery се трајни записи. Вкупно околу $14.50 месечно (цени: render.com/pricing).
+
+services:
+  - type: web
+    name: ilios-standardi
+    runtime: python
+    # Starter: 0.5 CPU, 512 MB, $7 месечно. Не заспива и не го прекинува Discovery.
+    plan: starter
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    # Миграциите се извршуваат при старт (gunicorn.conf.py → on_starting),
+    # па истиот Blueprint работи и на бесплатен план.
+    startCommand: gunicorn -c gunicorn.conf.py wsgi:app
+    healthCheckPath: /healthz
+    envVars:
+      # Иста верзија како при тестирањето. Има предност пред .python-version,
+      # кој може да се изгуби при качување преку веб-страницата на GitHub.
+      - key: PYTHON_VERSION
+        value: "3.13.18"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ilios-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_INITIAL_PASSWORD
+        sync: false
+      - key: ADMIN_FULL_NAME
+        value: Администратор
+      - key: APP_TIMEZONE
+        value: Europe/Skopje
+      - key: GOOGLE_SERVICE_ACCOUNT_FILE
+        value: /etc/secrets/google-service-account.json
+      - key: WEB_CONCURRENCY
+        value: "2"
+
+databases:
+  - name: ilios-db
+    # Basic-256mb: $6 месечно + $0.30 за GB простор, со point-in-time recovery.
+    # Бесплатната база се брише по 30 дена и нема бекап.
+    plan: basic-256mb
+    # 5 GB ($1.50 месечно) е доволно и за првите замрзнати копии (ФАЗА 2).
+    # Просторот може да се зголеми подоцна, но не и да се намали.
+    diskSizeGB: 5
+    region: frankfurt
+    databaseName: ilios
+    user: ilios

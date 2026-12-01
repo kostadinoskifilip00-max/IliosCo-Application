@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% set active_module = 'users' %}
+{% block title %}Корисници{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Корисници и одговорности</h1>
+    <p class="lead">Корисниците не се бришат, само се деактивираат, за историјата во Audit Trail да остане целосна.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-secondary" href="{{ url_for('admin.roles') }}">Улоги и дозволи</a>
+    {% if can('users', 'create') %}<a class="btn" href="{{ url_for('admin.user_new') }}">Нов корисник</a>{% endif %}
+  </div>
+</div>
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Име</th><th>Е-пошта</th><th>Улоги</th><th>Оддел</th><th>Последна најава</th><th>Статус</th></tr></thead>
+    <tbody>
+    {% for u in users %}
+      <tr>
+        <td><a href="{{ url_for('admin.user_edit', user_id=u.id) }}">{{ u.full_name }}</a></td>
+        <td class="break">{{ u.email }}</td>
+        <td>{{ u.role_names or '—' }}</td>
+        <td>{{ u.department or '—' }}</td>
+        <td class="nowrap">{{ u.last_login_at|dt }}</td>
+        <td>
+          {% if not u.is_active %}<span class="badge">Деактивиран</span>
+          {% elif u.locked_until and u.locked_until > now %}<span class="badge warn">Привремено заклучен</span>
+          {% elif u.must_change_password %}<span class="badge info">Чека нова лозинка</span>
+          {% else %}<span class="badge ok">Активен</span>{% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

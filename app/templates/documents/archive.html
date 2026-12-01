@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Архива А{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('documents.index') }}">Контрола на документи</a> / Архива А</div>
+    <h1>Архива А</h1>
+    <p class="lead">Заменетите и повлечените верзии, со периодот кога важеле и нивните зачувани копии. Ништо од тука не се брише.</p>
+  </div>
+</div>
+
+<form class="filters" method="get">
+  <div class="field grow"><label for="q">Барај</label><input type="search" id="q" name="q" value="{{ q }}" placeholder="Код, назив или Document ID"></div>
+  <button class="btn btn-secondary" type="submit">Барај</button>
+</form>
+
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Документ</th><th>Верзија</th><th>Статус</th><th>Важела</th><th>Промена</th><th>Копија</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+    {%- set fname = (r.original_code or r.public_id) ~ ' верзија ' ~ r.version_label -%}
+      <tr>
+        <td><a href="{{ url_for('documents.detail', doc_id=r.document_id) }}"><strong>{{ r.original_code or r.public_id }}</strong> {{ r.title }}</a><div class="path">{{ r.public_id }}</div></td>
+        <td class="nowrap">{{ r.version_label }}</td>
+        <td>{% if r.status == 'withdrawn' %}<span class="badge crit">Повлечена</span>{% else %}<span class="badge plain">Заменета</span>{% endif %}</td>
+        <td class="nowrap">{{ r.effective_from|d if r.effective_from else '—' }} до {{ r.effective_to|d if r.effective_to else '—' }}</td>
+        <td>{{ r.change_summary or '—' }}</td>
+        <td class="nowrap">
+          {% if r.frozen_pdf_sha256 %}<a href="{{ url_for('documents.stored', digest=r.frozen_pdf_sha256, name=fname) }}">PDF</a>{% endif %}
+          {% if r.frozen_source_sha256 %}{% if r.frozen_pdf_sha256 %} и {% endif %}<a href="{{ url_for('documents.stored', digest=r.frozen_source_sha256, name=fname) }}">оригинал</a>{% endif %}
+          {% if not r.frozen_at %}<span class="badge warn plain">Нема</span>{% endif %}
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="empty">{% if q %}Нема заменета верзија што одговара на „{{ q }}“.{% else %}Архивата е празна. Тука ќе се појави секоја верзија кога ќе ја замени нова.{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

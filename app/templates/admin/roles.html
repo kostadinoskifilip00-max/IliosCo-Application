@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% set active_module = 'users' %}
+{% block title %}Улоги и дозволи{% endblock %}
+{% block content %}
+<div class="crumbs"><a href="{{ url_for('admin.users') }}">Корисници</a> / Улоги и дозволи</div>
+<div class="page-head">
+  <div>
+    <h1>Улоги и дозволи</h1>
+    <p class="lead">Дозволите се даваат по модул и акција. Корисник со повеќе улоги ги добива сите нивни дозволи. Секоја промена се запишува во Audit Trail.</p>
+  </div>
+</div>
+<nav class="role-tabs" aria-label="Улоги">
+  {% for r in roles %}<a href="{{ url_for('admin.roles', role=r.code) }}" class="{{ 'active' if r.code == role.code }}">{{ r.name }} ({{ counts.get(r.id, 0) }})</a>{% endfor %}
+</nav>
+<section class="panel">
+  <h2>{{ role.name }}</h2>
+  <p class="muted">{{ role.description }}</p>
+  {% set locked = role.code == 'administrator' or not can('users', 'edit') %}
+  {% if role.code == 'administrator' %}<p class="callout neutral small">Администраторот секогаш има целосен пристап, за системот да не може да се заклучи.</p>{% endif %}
+  <form method="post" action="{{ url_for('admin.roles_save', code=role.code) }}">
+    {{ csrf() }}
+    <div class="table-wrap">
+      <table class="table compact matrix">
+        <thead><tr><th>Модул</th>{% for a in actions %}<th>{{ action_labels[a] }}</th>{% endfor %}</tr></thead>
+        <tbody>
+        {% for m in modules %}
+          {% set p = perms.get(m.code) %}
+          <tr>
+            <td>{{ m.name }}{% if not m.available %} <span class="muted small">(фаза {{ m.phase }})</span>{% endif %}</td>
+            {% for a in actions %}
+            <td><input type="checkbox" name="{{ m.code }}:{{ a }}" aria-label="{{ m.name }}: {{ action_labels[a] }}"
+                 {{ 'checked' if role.code == 'administrator' or (p and p['can_' ~ a]) }} {{ 'disabled' if locked }}></td>
+            {% endfor %}
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if not locked %}<div class="form-actions" ><button class="btn" type="submit">Зачувај дозволи</button><span class="small muted">Внесување, измена, одобрување и архивирање автоматски вклучуваат и читање.</span></div>{% endif %}
+  </form>
+</section>
+{% endblock %}

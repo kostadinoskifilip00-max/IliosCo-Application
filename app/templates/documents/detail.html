@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% block title %}{{ doc.original_code or doc.public_id }} {{ doc.title }}{% endblock %}
+{% block content %}
+{%- set open_v = versions|selectattr('status', 'in', ['draft', 'in_approval'])|list -%}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('documents.index') }}">Контрола на документи</a> / {{ doc.public_id }}</div>
+    <h1>{% if doc.original_code %}{{ doc.original_code }} {% endif %}{{ doc.title }}</h1>
+    <p class="lead">{{ doc.public_id }}{% if doc.doc_type %}, {{ doc.doc_type|lower }}{% endif %}{% if doc.standard %}, {{ standards[doc.standard] }}{% endif %}.</p>
+  </div>
+  <div class="actions">{% if doc.status == 'withdrawn' %}<span class="badge crit">Повлечен</span>{% endif %}</div>
+</div>
+{% if doc.status == 'withdrawn' %}<div class="callout">Документот е повлечен: {{ doc.withdrawn_reason }}</div>{% endif %}
+
+<div class="doc-layout">
+  <section class="panel" aria-labelledby="h-versions">
+    <h2 id="h-versions">Верзии</h2>
+    <ol class="version-list">
+    {% for v in versions %}
+      <li class="version v-{{ v.status }}">
+        <div class="version-head"><h3>Верзија {{ v.version_label }}</h3><span class="badge {{ v.status_class }}">{{ v.status_label }}</span></div>
+        <p class="version-meta">{{ v.change_label }}{% if v.change_summary %}: {{ v.change_summary }}{% endif %}</p>
+        <dl class="facts small">
+          <dt>Создадена</dt><dd>{{ v.created_at|dt }}{% if v.created_name %}, {{ v.created_name }}{% endif %}</dd>
+          {% if v.submitted_at %}<dt>Поднесена</dt><dd>{{ v.submitted_at|dt }}{% if v.submitted_name %}, {{ v.submitted_name }}{% endif %}</dd>{% endif %}
+          {% if v.approved_on %}<dt>Одобрена</dt><dd>{{ v.approved_on|d }}{% if v.approved_name %}, {{ v.approved_name }}{% endif %}</dd>{% endif %}
+          {% if v.effective_from %}<dt>Во сила</dt><dd>од {{ v.effective_from|d }}{% if v.effective_to %} до {{ v.effective_to|d }}{% endif %}</dd>{% endif %}
+          {% if v.review_due and v.status == 'active' %}<dt>Преглед до</dt><dd>{{ v.review_due|d }}</dd>{% endif %}
+        </dl>
+        {% if v.review_comment and v.status == 'draft' %}<div class="callout">Вратена со коментар: {{ v.review_comment }}</div>{% endif %}
+        {% for f in v.files %}
+        {%- set fname = (doc.original_code or doc.public_id) ~ ' верзија ' ~ v.version_label -%}
+        <div class="file-line">
+          <span class="break">{{ f.file_name or f.drive_file_id }}</span>
+          {% if f.web_view_link %}<a href="{{ f.web_view_link }}" target="_blank" rel="noopener">Отвори во Drive</a>{% endif %}
+          {% if f.frozen_pdf_sha256 %}<a href="{{ url_for('documents.stored', digest=f.frozen_pdf_sha256, name=fname) }}">Копија PDF</a>{% endif %}
+          {% if f.frozen_source_sha256 %}<a href="{{ url_for('documents.stored', digest=f.frozen_source_sha256, name=fname) }}">Копија во оригинален формат</a>{% endif %}
+          {% if not f.frozen_at %}<span class="muted">{% if v.status in ('draft', 'in_approval') %}Копијата се зачувува кога верзијата ќе се одобри.{% else %}{{ f.freeze_error or 'Нема зачувана копија.' }}{% endif %}</span>{% endif %}
+        </div>
+        {% endfor %}
+
+        {% if v.status == 'draft' and can('document_control', 'edit') %}
+        <div class="version-actions">
+          <form method="post" action="{{ url_for('documents.submit', version_id=v.id) }}" class="inline">{{ csrf() }}<button class="btn" type="submit">Поднеси на одобрување</button></form>
+          <form method="post" action="{{ url_for('documents.cancel', version_id=v.id) }}" class="inline" data-confirm="Да се откаже нацртот {{ v.version_label }}?">{{ csrf() }}<button class="btn btn-secondary" type="submit">Откажи нацрт</button></form>
+        </div>
+        {% elif v.status == 'in_approval' and can('document_control', 'approve') %}
+        <div class="version-actions stacked">
+          <form method="post" action="{{ url_for('documents.approve', version_id=v.id) }}" class="form">
+            {{ csrf() }}
+            <label class="check"><input type="checkbox" name="confirm" value="yes" required> <span>Ја прегледав датотеката во Drive и ја одобрувам оваа верзија.</span></label>
+            <div class="form-actions"><button class="btn" type="submit">Одобри и стави во сила</button></div>
+          </form>
+          <form method="post" action="{{ url_for('documents.return_version', version_id=v.id) }}" class="form">
+            {{ csrf() }}
+            <div class="field"><label for="comment-{{ v.id }}">Или вратете ја со коментар</label><textarea id="comment-{{ v.id }}" name="comment" required placeholder="Што треба да се смени?"></textarea></div>
+            <div class="form-actions"><button class="btn btn-secondary" type="submit">Врати со коментар</button></div>
+          </form>
+        </div>
+        {% elif v.status == 'active' and v.needs_copy and can('document_control', 'edit') %}
+        <div class="version-actions">
+          <form method="post" action="{{ url_for('documents.freeze', version_id=v.id) }}" class="inline">{{ csrf() }}<button class="btn btn-secondary" type="submit">Зачувај копија сега</button></form>
+        </div>
+        {% endif %}
+      </li>
+    {% endfor %}
+    </ol>
+  </section>
+
+  <div class="stack">
+    <section class="panel" aria-labelledby="h-facts">
+      <h2 id="h-facts">Податоци</h2>
+      <dl class="facts">
+        <dt>Document ID</dt><dd>{{ doc.public_id }}</dd>
+        <dt>Код</dt><dd>{{ doc.original_code or '—' }}</dd>
+        <dt>Вид</dt><dd>{{ doc.doc_type or '—' }}</dd>
+        <dt>Стандард</dt><dd>{{ standards.get(doc.standard or '', '—') }}</dd>
+        <dt>Преглед</dt><dd>на секои {{ doc.review_months }} месеци</dd>
+        <dt>Потекло</dt><dd>{% if source %}Master Mapping, {{ source.sheet_title }} ред {{ source.sheet_row }}, потврдено {{ source.confirmed_at|d }}{% else %}Внесен во апликацијата{% endif %}</dd>
+      </dl>
+    </section>
+
+    {% if doc.status == 'active' and can('document_control', 'create') %}
+    <section class="panel" aria-labelledby="h-newv">
+      <h2 id="h-newv">Нова верзија</h2>
+      {% if open_v %}
+      <p class="muted">Верзија {{ open_v[0].version_label }} е во подготовка. Нова може да се додаде кога таа ќе заврши.</p>
+      {% else %}
+      <form method="post" action="{{ url_for('documents.add_version', doc_id=doc.id) }}" class="form">
+        {{ csrf() }}
+        <div class="field"><label for="drive">Линк до датотеката во Drive</label><input type="text" id="drive" name="drive" required placeholder="https://drive.google.com/file/d/…"><div class="help">Истата датотека или нова. Ако ја менувате истата, прво додајте ја верзијата тука, па уредувајте во Drive: така се зачувува копија од сегашната содржина.</div></div>
+        <div class="field"><label for="version_label">Ознака</label><input type="text" id="version_label" name="version_label" required placeholder="на пр. 03"></div>
+        <div class="field"><label for="change_type">Вид промена</label><select id="change_type" name="change_type">{% for k in ['content', 'formal_revision', 'replacement'] %}<option value="{{ k }}">{{ change_types[k] }}</option>{% endfor %}</select></div>
+        <div class="field"><label for="summary">Што е сменето</label><textarea id="summary" name="summary"></textarea></div>
+        <div class="form-actions"><button class="btn" type="submit">Додај нацрт</button></div>
+      </form>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    {% if doc.status == 'active' and can('document_control', 'approve') %}
+    <section class="panel" aria-labelledby="h-withdraw">
+      <h2 id="h-withdraw">Повлекување</h2>
+      <form method="post" action="{{ url_for('documents.withdraw', doc_id=doc.id) }}" class="form" data-confirm="Да се повлече документот {{ doc.original_code or doc.public_id }}?">
+        {{ csrf() }}
+        <div class="field"><label for="reason">Причина</label><textarea id="reason" name="reason" required placeholder="на пр. процедурата е споена со ПР-02"></textarea><div class="help">Верзијата во сила оди во Архива А. Ништо не се брише.</div></div>
+        <div class="form-actions"><button class="btn btn-danger" type="submit">Повлечи документ</button></div>
+      </form>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

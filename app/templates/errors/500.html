@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Грешка{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Се појави неочекувана грешка</h1>
+<p class="lead">Промената не е зачувана. Обидете се повторно; ако се повтори, пратете го бројот на барањето до администраторот.</p></div></div>
+<p>Број на барање: <code>{{ request_id or '—' }}</code></p>
+<a class="btn btn-secondary" href="{{ url_for('dashboard.index') }}">Контролна табла</a>
+{% endblock %}

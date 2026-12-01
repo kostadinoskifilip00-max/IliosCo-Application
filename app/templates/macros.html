@@ -1,0 +1,26 @@
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+
+{% macro run_badge(status, labels) -%}
+{%- set cls = {'completed': 'ok', 'running': 'run', 'queued': 'run', 'failed': 'crit', 'interrupted': 'warn'}[status] -%}
+<span class="badge {{ cls }}">{{ labels[status] }}</span>
+{%- endmacro %}
+
+{% macro severity_badge(sev, labels) -%}
+{%- set cls = {'critical': 'crit', 'warning': 'warn', 'info': 'info'}[sev] -%}
+<span class="badge {{ cls }}">{{ labels[sev] }}</span>
+{%- endmacro %}
+
+{% macro pager(page, per_page, total, endpoint, args) -%}
+{%- set pages = ((total + per_page - 1) // per_page) or 1 -%}
+{% if pages > 1 %}
+<nav class="pager" aria-label="Страници">
+  {% if page > 1 %}<a class="btn btn-secondary btn-small" href="{{ url_for(endpoint, page=page-1, **args) }}">Претходна</a>{% endif %}
+  <span>Страница {{ page }} од {{ pages }} ({{ total|n }} записи)</span>
+  {% if page < pages %}<a class="btn btn-secondary btn-small" href="{{ url_for(endpoint, page=page+1, **args) }}">Следна</a>{% endif %}
+</nav>
+{% endif %}
+{%- endmacro %}
+
+{% macro drive_link(url, text='Отвори') -%}
+{% if url %}<a href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ text }}</a>{% endif %}
+{%- endmacro %}

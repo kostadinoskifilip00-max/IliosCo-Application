@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% set active_module = 'dashboard' %}
+{% block title %}Контролна табла{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    {% if approved %}
+    <span class="phase-chip">Фаза 2: контрола на документи</span>
+    <h1>Добредојдовте{% if g.user and g.user.full_name %}, {{ g.user.full_name.split()[0] }}{% endif %}</h1>
+    <p class="lead">Интеграцијата со Google Drive е потврдена. Следно: документите од Master Mapping добиваат стабилен Document ID, верзија во сила и зачувана копија.</p>
+    {% else %}
+    <span class="phase-chip">Фаза 1: поврзување со Drive</span>
+    <h1>Добредојдовте{% if g.user and g.user.full_name %}, {{ g.user.full_name.split()[0] }}{% endif %}</h1>
+    <p class="lead">Прво ја поврзуваме апликацијата со документацијата во Google Drive. Оперативните модули доаѓаат по потврдата на интеграцијата, фаза по фаза.</p>
+    {% endif %}
+  </div>
+</div>
+
+{%- set step1 = google.configured -%}
+{%- set step2 = root_set -%}
+{%- set step3 = latest is not none -%}
+{%- set step4 = approved is not none -%}
+{%- set steps = [step1, step2, step3, step4] -%}
+{%- set ns = namespace(current=none) -%}
+{%- for s in steps %}{% if not s and ns.current is none %}{% set ns.current = loop.index %}{% endif %}{% endfor -%}
+
+<section class="panel">
+  <div class="panel-head"><h2>Патека до потврдена интеграција</h2>
+    {% if step4 %}<span class="badge ok">Интеграцијата е потврдена</span>{% else %}<span class="badge run">Во тек</span>{% endif %}
+  </div>
+  <ol class="path-steps">
+    <li class="{{ 'done' if step1 else ('current' if ns.current == 1 else '') }}">
+      <span class="step-no">{{ '✓' if step1 else 1 }}</span>
+      <div>
+        <div class="step-title">Клуч за service account</div>
+        {% if step1 %}
+        <p class="step-text">Поставен: <strong class="break">{{ google.email }}</strong>. Со оваа адреса се споделува фолдерот.</p>
+        {% else %}
+        <p class="step-text">На Render додадете Secret File <code>google-service-account.json</code>. Упатството е во README.</p>
+        {% endif %}
+      </div>
+      {% if step1 and google.email %}<button type="button" class="btn btn-secondary btn-small" data-copy="{{ google.email }}">Копирај</button>{% else %}<span></span>{% endif %}
+    </li>
+    <li class="{{ 'done' if step2 else ('current' if ns.current == 2 else '') }}">
+      <span class="step-no">{{ '✓' if step2 else 2 }}</span>
+      <div>
+        <div class="step-title">Коренски фолдер, споделен само за читање</div>
+        <p class="step-text">{% if step2 %}Внесен е во Поставки.{% else %}Внесете го линкот до коренскиот фолдер на ILIOS во Поставки.{% endif %}</p>
+      </div>
+      {% if can('settings', 'read') %}<a class="btn btn-secondary btn-small" href="{{ url_for('admin.settings') }}">Поставки</a>{% else %}<span></span>{% endif %}
+    </li>
+    <li class="{{ 'done' if step3 else ('current' if ns.current == 3 else '') }}">
+      <span class="step-no">{{ '✓' if step3 else 3 }}</span>
+      <div>
+        <div class="step-title">Discovery и интеграциски извештај</div>
+        <p class="step-text">
+          {% if running %}Discovery е во тек: {{ running.progress.phase or 'започнува' }}.
+          {% elif step3 %}Последен извештај: {{ latest.finished_at|dt }}.
+          {% else %}Апликацијата ги чита фолдерите и Master Mapping и прави извештај.{% endif %}
+        </p>
+      </div>
+      {% if can('discovery') %}<a class="btn btn-secondary btn-small" href="{{ url_for('integration.index') }}">Интеграција</a>{% else %}<span></span>{% endif %}
+    </li>
+    <li class="{{ 'done' if step4 else ('current' if ns.current == 4 else '') }}">
+      <span class="step-no">{{ '✓' if step4 else 4 }}</span>
+      <div>
+        <div class="step-title">Потврда на интеграцијата</div>
+        <p class="step-text">{% if step4 %}Потврдено на {{ approved.approved_at|dt }}. Тоа е основата за ФАЗА 2.{% else %}Овластено лице го прегледува извештајот и ја потврдува почетната интеграција.{% endif %}</p>
+      </div>
+      {% if step3 and can('discovery') %}<a class="btn btn-secondary btn-small" href="{{ url_for('integration.run_report', run_id=latest.id) }}">Извештај</a>{% else %}<span></span>{% endif %}
+    </li>
+  </ol>
+</section>
+
+{% if latest %}
+<section class="panel">
+  <div class="panel-head">
+    <h2>Последен Discovery: {{ stats.root_name or latest.root_folder_name }}</h2>
+    <span class="muted small">{{ latest.finished_at|dt }}</span>
+  </div>
+  <div class="metrics">
+    <div class="metric"><strong>{{ stats.files|n }}</strong><span>датотеки</span></div>
+    <div class="metric"><strong>{{ stats.folders|n }}</strong><span>фолдери</span></div>
+    <div class="metric"><strong>{{ (mapping.rows or 0)|n }}</strong><span>редови во Master Mapping</span></div>
+    <div class="metric"><strong>{{ pct(mapped, mapping.rows) }}</strong><span>редови поврзани со документ</span></div>
+    <div class="metric"><strong>{{ (stats.findings_by_severity or {}).get('critical', 0)|n }}</strong><span>критични наоди</span></div>
+  </div>
+  <div class="grid-2">
+    <div>
+      <h3 class="small muted">Видови датотеки</h3>
+      {% if kinds %}
+      {% set row_h = 26 %}
+      <svg class="bars" viewBox="0 0 600 {{ kinds|length * row_h + 4 }}" role="img" aria-label="Број на датотеки по вид">
+        {% for label, n in kinds %}
+        {% set y = loop.index0 * row_h %}
+        <text x="0" y="{{ y + 17 }}">{{ label }}</text>
+        <rect class="bar" x="150" y="{{ y + 5 }}" height="16" rx="3" width="{{ [ (n / kinds_max) * 380, 2 ]|max }}"></rect>
+        <text class="val" x="{{ 158 + (n / kinds_max) * 380 }}" y="{{ y + 17 }}">{{ n|n }}</text>
+        {% endfor %}
+      </svg>
+      {% else %}<p class="none">Нема датотеки.</p>{% endif %}
+    </div>
+    <div>
+      <h3 class="small muted">Поврзување на Master Mapping со документите</h3>
+      {% if coverage %}
+      <svg class="bars" viewBox="0 0 1000 18" preserveAspectRatio="none" role="img" aria-label="Поврзаност на редовите од Master Mapping">
+        {% for c in coverage %}<rect class="seg-{{ c.key }}" x="{{ c.x }}" y="0" width="{{ c.w }}" height="18"></rect>{% endfor %}
+      </svg>
+      <div class="legend">{% for c in coverage %}<span class="seg-{{ c.key }}">{{ c.label }}: {{ c.n|n }}</span>{% endfor %}</div>
+      {% else %}
+      <p class="none">{% if mapping.status == 'parsed' %}Master Mapping нема препознаени редови.{% else %}Master Mapping не е прочитана во овој Discovery.{% endif %}</p>
+      {% endif %}
+      <p class="small muted">Сите бројки се од последниот завршен Discovery, не се проценки.</p>
+      {% if can('discovery') %}<a class="btn btn-secondary btn-small" href="{{ url_for('integration.run_report', run_id=latest.id) }}">Отвори го извештајот</a>{% endif %}
+    </div>
+  </div>
+</section>
+{% else %}
+<section class="panel">
+  <h2>Сè уште нема податоци</h2>
+  <p class="muted">Контролната табла прикажува само реални податоци од Google Drive. Ќе се пополни по првиот Discovery.</p>
+  {% if can('discovery') %}<a class="btn" href="{{ url_for('integration.index') }}">Оди на интеграција</a>{% endif %}
+</section>
+{% endif %}
+
+{% if approved and can('document_control') %}
+<section class="panel">
+  <div class="panel-head"><h2>Контрола на документи</h2>
+    {% if docs.active %}<span class="badge ok">{{ docs.active|n }} документи во сила</span>{% endif %}
+  </div>
+  {% if not docs.active %}
+  <p>Преземете ги документите од потврдениот извештај. Однапред се избрани редовите поврзани преку линк или код; другите ги проверувате вие.</p>
+  {% if can('document_control', 'create') %}<a class="btn" href="{{ url_for('documents.import_from_discovery') }}">Преземи од Master Mapping</a>{% endif %}
+  {% elif docs.unfrozen %}
+  <p>{{ docs.unfrozen|n }} документи немаат зачувана копија од верзијата во сила. Зачувајте ги сега, додека содржината во Drive е таа што е преземена.</p>
+  <a class="btn" href="{{ url_for('documents.index', tab='unfrozen') }}">Зачувај копии</a>
+  {% else %}
+  <p>Сите документи во сила имаат зачувана копија.</p>
+  <a class="btn btn-secondary" href="{{ url_for('documents.index') }}">Отвори ги документите</a>
+  {% endif %}
+</section>
+{% endif %}
+
+<section class="panel">
+  <div class="panel-head"><h2>План на изградба по фази</h2><span class="muted small">Секоја фаза се тестира и одобрува пред следната</span></div>
+  <div class="table-wrap">
+    <table class="table compact">
+      <thead><tr><th>Фаза</th><th>Модули</th><th>Состојба</th></tr></thead>
+      <tbody>
+      {% for p in phases %}
+        <tr>
+          <td class="nowrap">ФАЗА {{ p.phase }}</td>
+          <td>{{ p.modules|join(', ') }}</td>
+          <td>{% if p.state == 'built' %}<span class="badge ok">Изградено</span>{% elif p.state == 'in_progress' %}<span class="badge run">Во изградба</span>{% else %}<span class="badge">Не е изградено</span>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<p class="small muted">Активни корисници: {{ users_active|n }}. Записи во Audit Trail: {{ audit_count|n }}. Верзија {{ app_version }}.</p>
+{% endblock %}

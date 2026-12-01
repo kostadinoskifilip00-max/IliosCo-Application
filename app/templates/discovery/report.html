@@ -1,0 +1,262 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf, run_badge, severity_badge, drive_link %}
+{% set active_module = 'discovery' %}
+{% set run = r.run %}
+{% block title %}Интеграциски извештај #{{ run.id }}{% endblock %}
+
+{% macro finding_item(f) %}
+<article class="finding {{ f.severity }}">
+  <div class="finding-title"><h3>{{ f.title }}</h3>{{ severity_badge(f.severity, severity_labels) }}</div>
+  {% if f.detail %}<p>{{ f.detail }}</p>{% endif %}
+  {% if f.files %}
+  <details>
+    <summary>Датотеки: {{ f.drive_file_ids|length }}</summary>
+    <ul class="files">
+      {% for it in f.files %}
+      <li><span class="break"><strong>{{ it.name }}</strong> <span class="path">{{ it.path }}</span>{% if it.error %} <span class="badge warn plain">{{ it.error }}</span>{% endif %}</span>{{ drive_link(it.web_view_link) }}</li>
+      {% endfor %}
+      {% if f.more_files %}<li class="muted">… уште {{ f.more_files|n }} во Excel извозот.</li>{% endif %}
+    </ul>
+  </details>
+  {% endif %}
+  {% if f.rows %}
+  <details>
+    <summary>Редови од Master Mapping: {{ f.mapping_row_ids|length }}</summary>
+    <ul class="files">
+      {% for m in f.rows %}
+      <li><span class="break"><strong>{{ m.code or '—' }}</strong> {{ m.title or '' }} <span class="path">{{ m.sheet_title }}, ред {{ m.row_number }}{% if m.note %} — {{ m.note }}{% endif %}</span></span></li>
+      {% endfor %}
+      {% if f.more_rows %}<li class="muted">… уште {{ f.more_rows|n }} во Excel извозот.</li>{% endif %}
+    </ul>
+  </details>
+  {% endif %}
+</article>
+{% endmacro %}
+
+{% macro section_findings(code) %}
+{% set sec = (r.sections|selectattr('code', 'equalto', code)|list)[0] %}
+{% if sec.findings %}
+<div class="findings">{% for f in sec.findings %}{{ finding_item(f) }}{% endfor %}</div>
+{% else %}
+<p class="none">Нема наоди.</p>
+{% endif %}
+{% endmacro %}
+
+{% block content %}
+<div class="crumbs"><a href="{{ url_for('integration.index') }}">Интеграција</a> / Извештај #{{ run.id }}</div>
+<div class="page-head">
+  <div>
+    <h1>Интеграциски извештај #{{ run.id }}</h1>
+    <p class="lead">Коренски фолдер: <strong>{{ run.root_folder_name or run.root_folder_id }}</strong>. Читано {{ run.started_at|dt }}, траење {{ duration(run.started_at, run.finished_at) }}, пуштил {{ run.started_by_name or 'систем' }}.</p>
+  </div>
+  <div class="actions">
+    {{ run_badge(run.status, status_labels) }}
+    {% if run.status == 'completed' %}
+    <a class="btn btn-secondary" href="{{ url_for('integration.export_xlsx', run_id=run.id) }}">Извези во Excel</a>
+    <a class="btn btn-secondary" href="{{ url_for('integration.export_json', run_id=run.id) }}">JSON</a>
+    <button class="btn btn-secondary" type="button" data-print>Печати</button>
+    {% endif %}
+  </div>
+</div>
+
+{% if run.status != 'completed' %}
+<section class="callout">
+  <p><strong>Discovery не заврши успешно.</strong></p>
+  <p>{{ run.error or 'Нема детали.' }}</p>
+  <p class="small">Извештај се прави само од завршен Discovery. Поправете ја причината и пуштете го повторно.</p>
+</section>
+{% else %}
+
+{% if r.critical %}
+<section class="callout" role="alert">
+  <p><strong>{{ r.critical }} критични наоди.</strong> Решете ги пред потврдата на интеграцијата; деталите се во делниците подолу.</p>
+</section>
+{% endif %}
+
+<div class="report">
+<div>
+  <section class="section" id="dokumenti">
+    <div class="section-head"><h2>Број и вид на документи</h2></div>
+    <div class="metrics">
+      <div class="metric"><strong>{{ r.stats.files|n }}</strong><span>датотеки</span></div>
+      <div class="metric"><strong>{{ r.stats.folders|n }}</strong><span>фолдери</span></div>
+      <div class="metric"><strong>{{ r.stats.max_depth|n }}</strong><span>најголема длабочина</span></div>
+      <div class="metric"><strong>{{ r.stats.total_bytes|bytes }}</strong><span>вкупна големина</span></div>
+    </div>
+    <div class="grid-2">
+      <div class="table-wrap">
+        <table class="table compact"><thead><tr><th>Вид</th><th class="num">Број</th></tr></thead>
+          <tbody>{% for label, n in r.kinds %}<tr><td>{{ label }}</td><td class="num">{{ n|n }}</td></tr>{% endfor %}</tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table class="table compact"><thead><tr><th>Категорија според името (предлог)</th><th class="num">Број</th></tr></thead>
+          <tbody>{% for label, n in r.categories %}<tr><td>{{ label }}</td><td class="num">{{ n|n }}</td></tr>{% endfor %}</tbody>
+        </table>
+      </div>
+    </div>
+    <p class="small muted">Категоријата е изведена од името на датотеката и е само предлог за проверка. <a href="{{ url_for('integration.files', run_id=run.id) }}">Прегледај ги сите датотеки</a>.</p>
+  </section>
+
+  <section class="section" id="struktura">
+    <div class="section-head"><h2>Структура на фолдерите</h2><span class="note">до 4 нивоа; целата е во Excel</span></div>
+    <div class="table-wrap">
+      <table class="table compact tree">
+        <thead><tr><th>Фолдер</th><th class="num">Подфолдери</th><th class="num">Датотеки (директно)</th><th class="num">Датотеки (вкупно)</th><th></th></tr></thead>
+        <tbody>
+        {% for t in r.tree %}
+          <tr>
+            <td class="name depth-{{ t.depth }}">{{ t.name }}{% if t.error %} <span class="badge warn plain">{{ t.error }}</span>{% endif %}</td>
+            <td class="num">{{ t.subfolders|n }}</td><td class="num">{{ t.direct_files|n }}</td><td class="num">{{ t.total_files|n }}</td>
+            <td>{{ drive_link(t.web_view_link) }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="master-mapping">
+    <div class="section-head"><h2>Структура на Master Mapping</h2></div>
+    {% set mp = r.mapping %}
+    {% if mp.status == 'parsed' %}
+      <dl class="facts">
+        <dt>Датотека</dt><dd>{{ mp.name }} ({{ mp.format }}) {{ drive_link(mp.web_view_link) }}</dd>
+        <dt>Како е избрана</dt><dd>{{ mp.source_note }}</dd>
+        <dt>Препознаени редови</dt><dd>{{ mp.rows|n }}</dd>
+      </dl>
+      {% for tab in mp.tabs %}
+      <div class="panel">
+        <div class="panel-head"><h3>Таб „{{ tab.title }}“</h3>
+          {% if tab.status == 'parsed' %}<span class="badge {{ 'ok' if tab.roles_source == 'config' else 'warn' }}">{{ 'Колоните се потврдени' if tab.roles_source == 'config' else 'Колоните се предлог' }}</span>
+          {% else %}<span class="badge">Не е мапа</span>{% endif %}
+        </div>
+        {% if tab.status == 'parsed' %}
+          <p class="small muted">Ред со заглавија: {{ tab.header_row }}. Редови со податоци: {{ tab.data_rows|n }}.{% if tab.hidden %} Табот е скриен.{% endif %}</p>
+          <div class="table-wrap">
+            <table class="table compact"><thead><tr><th>Значење (предлог)</th><th>Колона во табелата</th><th>Сигурност</th></tr></thead>
+              <tbody>
+              {% for role, header in tab.roles.items() %}<tr><td>{{ role_labels.get(role, role) }}</td><td>{{ header }}</td><td>{{ tab.roles_confidence.get(role, '') }}</td></tr>{% endfor %}
+              {% if not tab.roles %}<tr><td colspan="3" class="muted">Ниедна колона не е препознаена.</td></tr>{% endif %}
+              </tbody>
+            </table>
+          </div>
+          <p class="small muted">Сите колони: {{ tab.headers|join(', ') }}</p>
+        {% else %}
+          <p class="small muted">{{ tab.note }}</p>
+        {% endif %}
+      </div>
+      {% endfor %}
+      <h3 class="small muted">Поврзување на редовите со документите</h3>
+      <div class="table-wrap">
+        <table class="table compact"><thead><tr><th>Резултат</th><th class="num">Редови</th><th></th></tr></thead>
+          <tbody>
+          {% for m in r.match_rows %}
+            <tr><td>{{ m.label }}</td><td class="num">{{ m.count|n }}</td><td><a href="{{ url_for('integration.mapping_rows', run_id=run.id, status=m.status) }}">Прикажи</a></td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="none">Master Mapping не е прочитана во овој Discovery.</p>
+    {% endif %}
+    {{ section_findings('mapping') }}
+  </section>
+
+  <section class="section" id="bez-mapiranje">
+    <div class="section-head"><h2>Документи без мапирање</h2><span class="note">датотеки што ниеден ред од Master Mapping не ги посочува</span></div>
+    {{ section_findings('unmapped_document') }}
+  </section>
+
+  <section class="section" id="bez-dokument">
+    <div class="section-head"><h2>Записи без соодветен документ</h2><span class="note">редови од Master Mapping без сигурно совпаѓање</span></div>
+    {{ section_findings('mapping_without_document') }}
+  </section>
+
+  <section class="section" id="duplikati">
+    <div class="section-head"><h2>Потенцијални дупликати</h2></div>
+    {{ section_findings('duplicate') }}
+  </section>
+
+  <section class="section" id="neusoglaseni">
+    <div class="section-head"><h2>Неусогласени кодови и називи</h2></div>
+    {{ section_findings('inconsistency') }}
+  </section>
+
+  <section class="section" id="proverka">
+    <div class="section-head"><h2>Документи што бараат проверка</h2></div>
+    {{ section_findings('needs_review') }}
+  </section>
+
+  <section class="section" id="registri">
+    <div class="section-head"><h2>Регистри и формулари</h2><span class="note">кандидати; режимот се одлучува во ФАЗА 3</span></div>
+    {{ section_findings('register_form') }}
+    {% if r.profiled %}
+    <div class="table-wrap">
+      <table class="table compact profiles">
+        <colgroup><col class="c-file"><col class="c-tabs"><col class="c-dates"><col class="c-years"><col class="c-link"></colgroup>
+        <thead><tr><th>Табела</th><th>Табови и колони</th><th>Колони со датум</th><th>Години</th><th></th></tr></thead>
+        <tbody>
+        {% for it in r.profiled %}
+          <tr>
+            <td class="break"><strong>{{ it.name }}</strong><div class="path">{{ it.path }}</div>{% if it.error %}<span class="badge warn plain">{{ it.error }}</span>{% endif %}</td>
+            <td class="small">{% for t in (it.profile or {}).get('tabs', []) %}<div><strong>{{ t.title }}</strong>{% if t.headers %}: {{ t.headers[:8]|join(', ') }}{% if t.headers|length > 8 %} …{% endif %}{% else %} <span class="muted">{{ t.note }}</span>{% endif %}</div>{% endfor %}</td>
+            <td class="small">{% for t in (it.profile or {}).get('tabs', []) %}{{ (t.date_columns or [])|join(', ') }}{% if not loop.last and t.date_columns %}; {% endif %}{% endfor %}</td>
+            <td class="small nowrap">{% for t in (it.profile or {}).get('tabs', []) %}{% set ys = t.years_in_sample %}{% if ys %}<div>{{ ys[0] if ys[0] == ys[-1] else ys|join('–') }}</div>{% endif %}{% endfor %}</td>
+            <td>{{ drive_link(it.web_view_link) }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  </section>
+
+  <section class="section" id="avtomatizacii">
+    <div class="section-head"><h2>Предложени автоматизации</h2><span class="note">ниедна не е вклучена; секоја бара потврда</span></div>
+    {{ section_findings('automation') }}
+  </section>
+
+  <section class="section" id="ogranicuvanja">
+    <div class="section-head"><h2>Технички ограничувања</h2></div>
+    {{ section_findings('limitation') }}
+    <p class="small muted">Повици кон Google API: {{ r.stats.api_requests or '—' }}. Service account: {{ r.stats.service_account or '—' }}.</p>
+  </section>
+
+  <section class="section" id="potvrda">
+    <div class="section-head"><h2>Потврда на интеграцијата</h2></div>
+    {% if run.approved_at %}
+      <div class="panel approval done">
+        <p><span class="badge ok">Потврдено</span> {{ run.approved_at|dt }} — {{ run.approved_by_name }}</p>
+        {% if run.approval_note %}<p>{{ run.approval_note }}</p>{% endif %}
+        <p class="small muted">Потврдениот извештај е заклучен во базата и не може да се менува.</p>
+      </div>
+    {% elif can('discovery', 'approve') %}
+      <div class="panel approval">
+        <p>Со потврдата овластеното лице изјавува дека извештајот е прегледан и дека е соодветна основа за ФАЗА 2. Потврдата не вклучува ниту една автоматизација.</p>
+        <form method="post" action="{{ url_for('integration.approve', run_id=run.id) }}" class="form">
+          {{ csrf() }}
+          <div class="field">
+            <label for="note">Белешка (на пр. отворени прашања, договорени корекции)</label>
+            <textarea id="note" name="note" maxlength="2000"></textarea>
+          </div>
+          <label class="check"><input type="checkbox" name="confirm" value="yes" required> <span>Го прегледав извештајот{% if r.critical %}, вклучително и {{ r.critical }} критични наоди{% endif %}.</span></label>
+          <div class="form-actions"><button class="btn" type="submit">Потврди ја интеграцијата</button></div>
+        </form>
+      </div>
+    {% else %}
+      <p class="none">Немате дозвола за потврда. Потврдата ја дава лице со право „Одобрување“ во модулот Интеграција.</p>
+    {% endif %}
+  </section>
+</div>
+
+<aside class="toc" aria-label="Содржина на извештајот">
+  <ol>
+    {% for t in r.toc %}
+    <li><a href="#{{ t.anchor }}"><span>{{ t.label }}</span>{% if t.count is not none %}<span class="count {{ t.worst }}">{{ t.count }}</span>{% endif %}</a></li>
+    {% endfor %}
+  </ol>
+</aside>
+</div>
+{% endif %}
+{% endblock %}

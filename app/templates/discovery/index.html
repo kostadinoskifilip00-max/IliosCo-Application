@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf, run_badge %}
+{% set active_module = 'discovery' %}
+{% block title %}Интеграција (Discovery){% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Интеграција со Google Drive</h1>
+    <p class="lead">Discovery ги чита фолдерите, документите и Master Mapping само за читање и прави интеграциски извештај. Ништо во Google Drive не се менува.</p>
+  </div>
+  {% if can('discovery', 'create') %}
+  <div class="actions">
+    <form method="post" action="{{ url_for('integration.test_connection') }}">{{ csrf() }}<button class="btn btn-secondary" type="submit">Тестирај ја конекцијата</button></form>
+    <form method="post" action="{{ url_for('integration.run') }}">{{ csrf() }}<button class="btn" type="submit" {% if active %}disabled{% endif %}>Пушти Discovery</button></form>
+  </div>
+  {% endif %}
+</div>
+
+<div class="grid-2">
+  <section class="panel">
+    <h2>Поврзување</h2>
+    <dl class="facts">
+      <dt>Service account</dt>
+      <dd>
+        {% if google.configured %}
+          <span class="break">{{ google.email }}</span>
+          <button type="button" class="linkish small" data-copy="{{ google.email }}">Копирај</button>
+          <div class="small muted">Извор: {{ google.source }}</div>
+        {% else %}
+          <span class="badge crit">Не е поставен</span>
+          <div class="small muted">{{ google.error }}</div>
+        {% endif %}
+      </dd>
+      <dt>Коренски фолдер</dt>
+      <dd>{% if settings['drive.root_folder_id'] %}<code class="break">{{ settings['drive.root_folder_id'] }}</code>{% else %}<span class="badge warn">Не е внесен</span>{% endif %}</dd>
+      <dt>Master Mapping</dt>
+      <dd>{% if settings['drive.master_mapping_file_id'] %}<code class="break">{{ settings['drive.master_mapping_file_id'] }}</code>{% else %}<span class="muted">Се бара по име („Master Mapping“)</span>{% endif %}</dd>
+      <dt>Опсези</dt>
+      <dd class="small">drive.readonly, spreadsheets.readonly</dd>
+    </dl>
+    {% if can('settings', 'read') %}<p class="small"><a href="{{ url_for('admin.settings') }}">Промени во Поставки</a></p>{% endif %}
+  </section>
+  <section class="panel">
+    <h2>Последен тест на конекцијата</h2>
+    {% if last_test %}
+      <p>{% if last_test.after_data and last_test.after_data.ok %}<span class="badge ok">Успешен</span>{% else %}<span class="badge crit">Неуспешен</span>{% endif %}
+         <span class="muted small">{{ last_test.occurred_at|dt }}, {{ last_test.actor_label }}</span></p>
+      <ul class="small">{% for m in (last_test.after_data or {}).get('messages', []) %}<li>{{ m }}</li>{% endfor %}</ul>
+    {% else %}
+      <p class="none">Конекцијата сè уште не е тестирана. Тестот проверува клуч, пристап до коренскиот фолдер и до Master Mapping.</p>
+    {% endif %}
+  </section>
+</div>
+
+<section class="panel">
+  <div class="panel-head"><h2>Discovery извештаи</h2><span class="muted small">Секое извршување е посебна снимка; потврдениот извештај е заклучен</span></div>
+  {% if runs %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>#</th><th>Статус</th><th>Коренски фолдер</th><th class="num">Датотеки</th><th class="num">Фолдери</th><th>Започнат</th><th>Траење</th><th>Пуштил</th><th>Потврда</th></tr></thead>
+      <tbody>
+      {% for r in runs %}
+        <tr>
+          <td><a href="{{ url_for('integration.run_report', run_id=r.id) }}">#{{ r.id }}</a></td>
+          <td>{{ run_badge(r.status, status_labels) }}</td>
+          <td>{{ r.root_folder_name or '—' }}</td>
+          <td class="num">{{ (r.stats or {}).get('files')|n }}</td>
+          <td class="num">{{ (r.stats or {}).get('folders')|n }}</td>
+          <td class="nowrap">{{ (r.started_at or r.created_at)|dt }}</td>
+          <td class="nowrap">{{ duration(r.started_at, r.finished_at) }}</td>
+          <td>{{ r.started_by_name or 'систем' }}</td>
+          <td>{% if r.approved_at %}<span class="badge ok">{{ r.approved_at|d }}</span>{% else %}<span class="muted">—</span>{% endif %}</td>
+        </tr>
+        {% if r.error %}<tr><td></td><td colspan="8" class="small muted">{{ r.error }}</td></tr>{% endif %}
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="none">Сè уште нема Discovery. Прво тестирајте ја конекцијата, па пуштете Discovery.</p>
+  {% endif %}
+</section>
+{% endblock %}

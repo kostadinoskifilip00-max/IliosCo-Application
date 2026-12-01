@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% set active_module = 'settings' %}
+{% block title %}Поставки{% endblock %}
+{% macro v(name, key) -%}{{ form.get(name, '') if form else (values[key] if values[key] is not none else '') }}{%- endmacro %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Поставки и администрација</h1>
+    <p class="lead">Каде е документацијата во Google Drive и како да се чита Master Mapping. Промените важат од следниот Discovery и се запишуваат во Audit Trail.</p>
+  </div>
+</div>
+{% if errors %}<ul class="errors">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+{% set readonly = not can('settings', 'edit') %}
+<form method="post" class="form">
+  {{ csrf() }}
+  <fieldset {{ 'disabled' if readonly }}>
+    <legend>Google Drive</legend>
+    <div class="field"><label for="root_folder">Коренски фолдер</label>
+      <input type="text" id="root_folder" name="root_folder" value="{{ v('root_folder', 'drive.root_folder_id') }}" placeholder="https://drive.google.com/drive/folders/…">
+      <div class="help">Залепете го линкот до фолдерот; апликацијата го зема само неговиот ID. Фолдерот мора да е споделен со service account-от како „Читател“.</div></div>
+    <div class="field"><label for="master_mapping">Master Mapping</label>
+      <input type="text" id="master_mapping" name="master_mapping" value="{{ v('master_mapping', 'drive.master_mapping_file_id') }}" placeholder="https://docs.google.com/spreadsheets/d/…">
+      <div class="help">Ако е празно, Discovery бара табела со име „Master Mapping“. Ако најде повеќе, не избира сама.</div></div>
+  </fieldset>
+
+  <fieldset {{ 'disabled' if readonly }}>
+    <legend>Master Mapping: како да се чита</legend>
+    <p class="small muted">Оставете празно за автоматски предлог. Пополнете откако ќе го видите првиот извештај, за да ги потврдите колоните.</p>
+    <div class="form-row">
+      <div class="field"><label for="sheet_title">Таб</label><input type="text" id="sheet_title" name="sheet_title" value="{{ v('sheet_title', 'mapping.sheet_title') }}">
+        <div class="help">Празно = сите табови со препознаени колони.</div></div>
+      <div class="field"><label for="header_row">Ред со заглавија</label><input type="number" id="header_row" name="header_row" min="1" max="100" value="{{ v('header_row', 'mapping.header_row') }}"></div>
+    </div>
+    <div class="form-row">
+      {% for role, label in role_labels.items() %}
+      <div class="field"><label for="col_{{ role }}">Колона: {{ label }}</label>
+        <input type="text" id="col_{{ role }}" name="col_{{ role }}" value="{{ form.get('col_' ~ role, '') if form else (values['mapping.columns'] or {}).get(role, '') }}" placeholder="назив на колона или буква (на пр. B)"></div>
+      {% endfor %}
+    </div>
+  </fieldset>
+
+  <fieldset {{ 'disabled' if readonly }}>
+    <legend>Discovery</legend>
+    <div class="form-row">
+      <div class="field"><label for="max_items">Најмногу ставки за читање</label><input type="number" id="max_items" name="max_items" min="100" max="200000" value="{{ v('max_items', 'discovery.max_items') }}"></div>
+      <div class="field"><label for="max_depth">Најголема длабочина на фолдери</label><input type="number" id="max_depth" name="max_depth" min="1" max="100" value="{{ v('max_depth', 'discovery.max_depth') }}"></div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label for="register_profile_limit">Најмногу регистри за профилирање</label><input type="number" id="register_profile_limit" name="register_profile_limit" min="0" max="1000" value="{{ v('register_profile_limit', 'discovery.register_profile_limit') }}">
+        <div class="help">Профилирањето чита заглавија од Google Sheets и Excel; секоја табела троши квота на Sheets API.</div></div>
+      <div class="field"><label for="max_excel_mb">Најголема Excel датотека (MB)</label><input type="number" id="max_excel_mb" name="max_excel_mb" min="1" max="100" value="{{ v('max_excel_mb', 'discovery.max_excel_mb') }}"></div>
+    </div>
+    <div class="field"><label for="code_regex">Шаблон за кодови на документи (регуларен израз)</label>
+      <input type="text" id="code_regex" name="code_regex" value="{{ v('code_regex', 'discovery.code_regex') }}">
+      <div class="help">Празно = стандарден шаблон (на пр. „PR-01“, „ПР-04.2“, „IFS-PR-4.2.1“). Внесете свој кога ќе ја потврдите шемата на кодови на ILIOS.</div></div>
+  </fieldset>
+  {% if not readonly %}<div class="form-actions"><button class="btn" type="submit">Зачувај поставки</button></div>{% endif %}
+</form>
+{% endblock %}

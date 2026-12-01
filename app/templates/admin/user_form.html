@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% set active_module = 'users' %}
+{% block title %}{{ user.full_name if user else 'Нов корисник' }}{% endblock %}
+{% block content %}
+<div class="crumbs"><a href="{{ url_for('admin.users') }}">Корисници</a> / {{ user.full_name if user else 'Нов корисник' }}</div>
+<div class="page-head">
+  <div>
+    <h1>{{ user.full_name if user else 'Нов корисник' }}</h1>
+    {% if user %}<p class="lead">{{ user.email }}. Создаден {{ user.created_at|dt }}. Последна најава: {{ user.last_login_at|dt }}.</p>
+    {% else %}<p class="lead">Корисникот ја менува привремената лозинка при првата најава.</p>{% endif %}
+  </div>
+  {% if user and can('users', 'edit') %}
+  <div class="actions">
+    <form method="post" action="{{ url_for('admin.user_reset_password', user_id=user.id) }}" data-confirm="Ќе се создаде нова привремена лозинка и ќе се прекинат сите сесии на корисникот. Продолжи?">
+      {{ csrf() }}<button class="btn btn-secondary" type="submit">Ресетирај лозинка</button>
+    </form>
+    {% if user.id != g.user.id %}
+    <form method="post" action="{{ url_for('admin.user_toggle_active', user_id=user.id) }}" data-confirm="{{ 'Да се деактивира корисникот? Сите негови сесии ќе се прекинат.' if user.is_active else 'Да се активира корисникот повторно?' }}">
+      {{ csrf() }}<button class="btn {{ 'btn-danger' if user.is_active else 'btn-secondary' }}" type="submit">{{ 'Деактивирај' if user.is_active else 'Активирај повторно' }}</button>
+    </form>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+
+<section class="panel">
+  {% if errors %}<ul class="errors">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+  {% if user and not user.is_active %}<p><span class="badge">Деактивиран</span></p>{% endif %}
+  <form method="post" class="form">
+    {{ csrf() }}
+    <div class="form-row">
+      <div class="field"><label for="full_name">Име и презиме</label><input type="text" id="full_name" name="full_name" value="{{ data.full_name }}" required></div>
+      <div class="field"><label for="email">Е-пошта</label>
+        <input type="email" id="email" name="email" value="{{ data.email }}" {% if user %}readonly{% endif %} required>
+        {% if user %}<div class="help">Е-поштата е идентитет на корисникот и не се менува.</div>{% endif %}
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label for="department">Оддел</label><input type="text" id="department" name="department" value="{{ data.department or '' }}"></div>
+      <div class="field"><label for="job_title">Работно место</label><input type="text" id="job_title" name="job_title" value="{{ data.job_title or '' }}"></div>
+    </div>
+    {% if not user %}
+    <div class="field"><label for="password">Привремена лозинка</label>
+      <input type="text" id="password" name="password" autocomplete="off" minlength="10">
+      <div class="help">Оставете празно за автоматски генерирана лозинка (се прикажува еднаш).</div></div>
+    {% endif %}
+    <fieldset>
+      <legend>Улоги</legend>
+      <div class="checks">
+        {% for r in roles %}
+        <label class="check"><input type="checkbox" name="roles" value="{{ r.code }}" {{ 'checked' if r.code in role_codes }}>
+          <span>{{ r.name }}<span class="desc">{{ r.description }}</span></span></label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    {% if not user or can('users', 'edit') %}<div class="form-actions"><button class="btn" type="submit">{{ 'Зачувај промени' if user else 'Создај корисник' }}</button></div>{% endif %}
+  </form>
+</section>
+
+{% if user %}
+<section class="panel" id="odgovornosti">
+  <div class="panel-head"><h2>Одговорности</h2><span class="muted small">Се затвораат со датум, не се бришат</span></div>
+  {% if responsibilities %}
+  <div class="table-wrap">
+    <table class="table compact">
+      <thead><tr><th>Подрачје</th><th>Стандард</th><th>Опис</th><th>Важи</th><th></th></tr></thead>
+      <tbody>
+      {% for r in responsibilities %}
+        <tr>
+          <td>{{ r.area }}</td>
+          <td>{{ standard_labels.get(r.standard, '—') if r.standard else '—' }}</td>
+          <td>{{ r.description or '' }}</td>
+          <td class="nowrap">{{ r.valid_from|d }} – {{ r.valid_to|d if r.valid_to else 'тековно' }}</td>
+          <td>{% if not r.valid_to and can('users', 'edit') %}
+            <form method="post" action="{{ url_for('admin.responsibility_end', rid=r.id) }}" class="inline" data-confirm="Да се затвори одговорноста со денешен датум?">{{ csrf() }}<button class="linkish small" type="submit">Затвори</button></form>
+          {% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}<p class="none">Нема евидентирани одговорности.</p>{% endif %}
+  {% if can('users', 'edit') %}
+  <form method="post" action="{{ url_for('admin.responsibility_add', user_id=user.id) }}" class="form" >
+    {{ csrf() }}
+    <h3 class="small muted">Додај одговорност</h3>
+    <div class="form-row">
+      <div class="field"><label for="area">Подрачје или процес</label><input type="text" id="area" name="area" required placeholder="на пр. Прием на суровини"></div>
+      <div class="field"><label for="standard">Стандард</label>
+        <select id="standard" name="standard"><option value="">—</option>{% for k, v in standard_labels.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></div>
+    </div>
+    <div class="form-row">
+      <div class="field"><label for="description">Опис</label><input type="text" id="description" name="description"></div>
+      <div class="field"><label for="valid_from">Важи од</label><input type="date" id="valid_from" name="valid_from" value="{{ today.isoformat() }}"></div>
+    </div>
+    <div class="form-actions"><button class="btn btn-secondary" type="submit">Додај одговорност</button></div>
+  </form>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

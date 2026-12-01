@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% block title %}Најава{% endblock %}
+{% block body %}
+<div class="auth">
+  <svg class="auth-horizon" aria-hidden="true" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0 160 L0 120 Q720 10 1440 120 L1440 160 Z" fill="#E7F2DF"/><path d="M0 120 Q720 10 1440 120" fill="none" stroke="#8CC63F" stroke-width="3"/></svg>
+  <section class="auth-brand">
+    <img src="{{ url_for('static', filename='img/ilios-logo.png') }}" alt="ILIOS CO, Health Food Nature" width="300" height="251">
+    <h1>Квалитетот на ILIOS, на едно место</h1>
+    <p>Документи, записи, задачи и подготвеност за IFS Food v8 и GlobalG.A.P. Оригиналите остануваат во вашиот Google Drive.</p>
+  </section>
+  <section class="auth-card" aria-labelledby="login-h">
+    <h2 id="login-h">Најава</h2>
+    <p class="muted">Со сметката што ви ја отвори администраторот.</p>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+    {% endwith %}
+    {% if error %}<div class="flash error" role="alert">{{ error }}</div>{% endif %}
+    <form method="post" class="form" action="{{ url_for('auth.login', next=next or None) }}">
+      {{ csrf() }}
+      <div class="field">
+        <label for="email">Е-пошта</label>
+        <input type="email" id="email" name="email" value="{{ email }}" autocomplete="username" required autofocus>
+      </div>
+      <div class="field">
+        <label for="password">Лозинка</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn btn-block" type="submit">Најави се</button>
+    </form>
+    <p class="fine">Заборавена лозинка? Администраторот ќе ви постави нова. Секоја најава се запишува во Audit Trail.</p>
+  </section>
+  <p class="auth-version">Верзија {{ app_version }}</p>
+</div>
+{% endblock %}

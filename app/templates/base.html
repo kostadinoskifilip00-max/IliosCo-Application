@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="mk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} — ILIOS стандарди</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/apple-touch-icon.png') }}">
+  <link rel="preload" href="{{ url_for('static', filename='fonts/FiraSans-Regular.woff') }}" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+</head>
+<body>
+{% block body %}
+{% from "icons.html" import icon %}
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="{{ url_for('dashboard.index') }}">
+      <img src="{{ url_for('static', filename='img/ilios-symbol.png') }}" alt="" width="46" height="38">
+      <span class="brand-name">ILIOS стандарди<span class="brand-sub">IFS Food v8 и GlobalG.A.P.</span></span>
+    </a>
+    <nav class="nav" aria-label="Модули">
+      {% for label, mods in nav() %}
+      <div class="nav-group">
+        <div class="nav-group-label">{{ label }}</div>
+        {% for m in mods %}
+          {% if m.available %}
+          <a href="{{ url_for(m.endpoint) }}"{% if active_module == m.code %} class="active" aria-current="page"{% endif %}>{{ icon(m.code) }}<span class="nav-text">{{ m.name }}</span></a>
+          {% else %}
+          <a href="{{ url_for('modules.placeholder', code=m.code) }}" class="planned{% if active_module == m.code %} active{% endif %}" title="Не е изграден; фаза {{ m.phase }}">{{ icon(m.code) }}<span class="nav-text">{{ m.name }}</span><span class="phase-tag">Ф{{ m.phase }}</span></a>
+          {% endif %}
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </nav>
+  </aside>
+  <div class="main-col">
+    <header class="appbar">
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="sidebar">{{ icon('menu', 22) }}<span>Мени</span></button>
+      <a class="appbar-brand" href="{{ url_for('dashboard.index') }}"><img src="{{ url_for('static', filename='img/ilios-symbol.png') }}" alt="" width="36" height="30"><strong>ILIOS стандарди</strong></a>
+      {% if g.user %}
+      {%- set name_parts = (g.user.full_name or g.user.email).split() -%}
+      <div class="appbar-user">
+        <span class="avatar" aria-hidden="true">{{ (name_parts[0][:1] ~ (name_parts[1][:1] if name_parts|length > 1 else ''))|upper }}</span>
+        <span class="who"><strong>{{ g.user.full_name }}</strong><span>{{ g.user.email }}</span></span>
+        <a class="icon-btn" href="{{ url_for('auth.change_password') }}" title="Промени лозинка">{{ icon('key', 19) }}<span class="visually-hidden">Лозинка</span></a>
+        <form method="post" action="{{ url_for('auth.logout') }}" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="icon-btn" title="Одјава">{{ icon('logout', 19) }}<span class="visually-hidden">Одјава</span></button>
+        </form>
+      </div>
+      {% endif %}
+    </header>
+    <main class="main" id="main">
+      <div class="content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flashes" role="status">
+          {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+  </div>
+</div>
+{% endblock %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

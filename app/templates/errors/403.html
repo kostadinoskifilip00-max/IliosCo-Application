@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Нема пристап{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Немате пристап до оваа страница</h1>
+<p class="lead">Вашата улога нема дозвола за ова. Ако ви треба, побарајте од администраторот да ја прошири улогата.</p></div></div>
+<a class="btn btn-secondary" href="{{ url_for('dashboard.index') }}">Контролна табла</a>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "macros.html" import run_badge %}
+{% set active_module = 'discovery' %}
+{% block title %}Discovery #{{ run.id }}{% endblock %}
+{% block content %}
+{%- set current = (run.progress or {}).get('phase') -%}
+{%- set idx = phases.index(current) if current in phases else 0 -%}
+<div class="crumbs"><a href="{{ url_for('integration.index') }}">Интеграција</a> / Discovery #{{ run.id }}</div>
+<div class="page-head">
+  <div>
+    <h1>Discovery е во тек</h1>
+    <p class="lead">Страницата се освежува сама. Discovery продолжува и ако ја затворите.</p>
+  </div>
+  <div class="actions">{{ run_badge(run.status, status_labels) }}</div>
+</div>
+<section class="panel" data-poll-url="{{ url_for('integration.run_status', run_id=run.id) }}" data-phases='{{ phases|tojson }}'>
+  <div class="sun-progress">
+    <div class="sun" aria-hidden="true">
+      <svg viewBox="0 0 240 170">
+        {% for i in range(7) %}
+          {% set angle = -90 + (i - 3) * 26 %}
+          <g transform="translate(120 130) rotate({{ angle }})">
+            <rect class="ray {{ 'done' if i < idx else ('active' if i == idx else '') }}" x="58" y="-7" width="48" height="14" rx="7"></rect>
+          </g>
+        {% endfor %}
+        <circle class="core" cx="120" cy="130" r="46"></circle>
+        <path class="ground" d="M0 170 L0 151 Q120 121 240 151 L240 170 Z"></path>
+        <path class="horizon" d="M14 150 Q120 122 226 150"></path>
+      </svg>
+    </div>
+    <div>
+      <p class="small muted">Тековен чекор</p>
+      <h2 data-phase>{{ current or 'Започнува' }}</h2>
+      <p class="muted" data-counts>{% if run.progress and run.progress.files is defined %}{{ run.progress.folders }} фолдери, {{ run.progress.files }} датотеки{% endif %}</p>
+      <ol class="steps-list">
+        {% for p in phases %}<li class="{{ 'done' if loop.index0 < idx else ('active' if loop.index0 == idx else '') }}">{{ p }}</li>{% endfor %}
+      </ol>
+      <p class="small muted">Последен знак на живот: <span data-heartbeat>{{ run.heartbeat_at|dt(seconds=true) }}</span></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

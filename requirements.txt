@@ -1,0 +1,17 @@
+# ILIOS стандарди — зависности за продукција (Render).
+# Верзиите се фиксирани на комбинацијата што е тестирана.
+Flask==3.1.3
+Werkzeug==3.1.9
+Jinja2==3.1.6
+MarkupSafe==3.0.3
+itsdangerous==2.2.0
+click==8.5.0
+blinker==1.9.0
+psycopg[binary]==3.3.9
+gunicorn==23.0.0
+requests==2.34.2
+PyJWT==2.15.0
+cryptography==50.0.1
+openpyxl==3.1.5
+XlsxWriter==3.2.9
+tzdata>=2024.1

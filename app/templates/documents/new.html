@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% block title %}Нов документ{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('documents.index') }}">Контрола на документи</a> / Нов документ</div>
+    <h1>Нов документ</h1>
+    <p class="lead">За документ што го нема во Master Mapping. Оригиналот мора веќе да е во Google Drive; апликацијата само го чита.</p>
+  </div>
+</div>
+<section class="panel">
+  <form method="post" class="form">
+    {{ csrf() }}
+    <div class="form-row">
+      <div class="field"><label for="code">Код</label><input type="text" id="code" name="code" value="{{ form.code }}" placeholder="на пр. ПР-14"><div class="help">Постојниот код на ILIOS. Може да остане празно.</div></div>
+      <div class="field"><label for="doc_type">Вид</label><input type="text" id="doc_type" name="doc_type" value="{{ form.doc_type }}" placeholder="Процедура, формулар, план…"></div>
+    </div>
+    <div class="field"><label for="title">Назив</label><input type="text" id="title" name="title" value="{{ form.title }}" required></div>
+    <div class="form-row">
+      <div class="field"><label for="standard">Стандард</label>
+        <select id="standard" name="standard"><option value="">Не е наведен</option>{% for k, v in standards.items() %}<option value="{{ k }}"{% if form.standard == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+      <div class="field"><label for="version_label">Верзија</label><input type="text" id="version_label" name="version_label" value="{{ form.version_label or '01' }}"></div>
+    </div>
+    <div class="field"><label for="drive">Линк до датотеката во Google Drive</label><input type="text" id="drive" name="drive" value="{{ form.drive }}" required placeholder="https://drive.google.com/file/d/…"></div>
+    <div class="field"><label for="summary">Забелешка</label><textarea id="summary" name="summary">{{ form.summary }}</textarea></div>
+    <div class="form-actions"><button class="btn" type="submit">Создај нацрт</button><a class="btn btn-secondary" href="{{ url_for('documents.index') }}">Откажи</a></div>
+  </form>
+</section>
+{% endblock %}

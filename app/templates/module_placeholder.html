@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% set active_module = module.code %}
+{% block title %}{{ module.name }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ module.name }}</h1>
+    <p class="lead">{{ module.description }}</p>
+  </div>
+</div>
+<section class="callout neutral">
+  <p><strong>Овој модул сè уште не е изграден.</strong> Планиран е за фаза {{ module.phase }}.</p>
+  <p>Според точка 29 од спецификацијата, секоја фаза се гради откако претходната е тестирана и одобрена. Затоа тука нема форми, табели ни бројки — ништо не се прикажува како готово пред да постои.</p>
+  <p class="small">Тековна фаза: ФАЗА 1 — Discovery и архитектура.</p>
+</section>
+{% endblock %}

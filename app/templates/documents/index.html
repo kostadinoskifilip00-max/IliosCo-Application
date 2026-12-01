@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% block title %}Контрола на документи{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <span class="phase-chip">Фаза 2</span>
+    <h1>Контрола на документи</h1>
+    <p class="lead">Секој документ има стабилен Document ID, верзии и одобрување. Оригиналите остануваат во Google Drive.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-secondary" href="{{ url_for('documents.archive') }}">Архива А</a>
+    {% if can('master_mapping') %}<a class="btn btn-secondary" href="{{ url_for('documents.master_mapping') }}">Master Mapping</a>{% endif %}
+    {% if can('document_control', 'create') %}
+    <a class="btn {{ 'btn-secondary' if not counts.all else '' }}" href="{{ url_for('documents.new') }}">Нов документ</a>
+    <a class="btn {{ 'btn-secondary' if counts.all else '' }}" href="{{ url_for('documents.import_from_discovery') }}">Преземи од Master Mapping</a>
+    {% endif %}
+  </div>
+</div>
+
+{% if not approved_run and not counts.all %}
+<div class="callout">
+  Документите се преземаат од <strong>потврден</strong> интеграциски извештај, за да не се гради врз претпоставки.
+  Прво пуштете Discovery врз вашиот Drive и потврдете го извештајот во <a href="{{ url_for('integration.index') }}">Интеграција</a>.
+</div>
+{% endif %}
+
+<nav class="role-tabs" aria-label="Филтер по статус">
+  {% for key, label in tabs.items() %}
+  <a href="{{ url_for('documents.index', tab=key, q=q or None) }}"{% if tab == key %} class="active" aria-current="page"{% endif %}>{{ label }} {{ counts[key]|n }}</a>
+  {% endfor %}
+</nav>
+
+<form class="filters" method="get" action="{{ url_for('documents.index') }}">
+  <input type="hidden" name="tab" value="{{ tab }}">
+  <div class="field grow"><label for="q">Барај</label><input type="search" id="q" name="q" value="{{ q }}" placeholder="Код, назив или Document ID"></div>
+  <button class="btn btn-secondary" type="submit">Барај</button>
+</form>
+
+{% if tab == 'unfrozen' and counts.unfrozen and can('document_control', 'edit') %}
+<form method="post" action="{{ url_for('documents.freeze_pending') }}" class="callout neutral">
+  {{ csrf() }}
+  Овие верзии во сила немаат зачувана копија. Drive не ги чува старите ревизии засекогаш, па копијата е доказот како изгледала верзијата.
+  <div class="form-actions"><button class="btn" type="submit">Зачувај копии (до 25 одеднаш)</button></div>
+</form>
+{% endif %}
+
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Код</th><th>Назив</th><th>Верзија</th><th>Статус</th><th>Преглед до</th><th>Копија</th><th>Drive</th></tr></thead>
+    <tbody>
+    {% for d in rows %}
+      <tr>
+        <td class="nowrap"><strong>{{ d.original_code or '—' }}</strong></td>
+        <td><a href="{{ url_for('documents.detail', doc_id=d.id) }}">{{ d.title }}</a><div class="path">{{ d.public_id }}</div></td>
+        <td class="nowrap">{{ d.active_label or '—' }}{% if d.pending_label %}<div class="path">во подготовка: {{ d.pending_label }}</div>{% endif %}</td>
+        <td>
+          {% if d.status == 'withdrawn' %}<span class="badge crit">Повлечен</span>
+          {% elif d.pending_status == 'in_approval' %}<span class="badge run">Чека одобрување</span>
+          {% elif d.active_label %}<span class="badge ok">Во сила</span>
+          {% else %}<span class="badge">Нацрт</span>{% endif %}
+        </td>
+        <td class="nowrap">{{ d.review_due|d if d.review_due else '—' }}</td>
+        <td>{% if d.frozen_at %}<span class="badge ok plain">Зачувана</span>{% elif d.active_label %}<span class="badge warn plain">Нема</span>{% if d.freeze_error %}<div class="path">{{ d.freeze_error }}</div>{% endif %}{% else %}—{% endif %}</td>
+        <td>{% if d.web_view_link %}<a href="{{ d.web_view_link }}" rel="noopener" target="_blank">Отвори</a>{% else %}—{% endif %}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="7" class="empty">{% if q %}Нема документ што одговара на „{{ q }}“.{% else %}{{ empty_messages[tab] }}{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

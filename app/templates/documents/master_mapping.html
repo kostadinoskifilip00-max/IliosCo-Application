@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Master Mapping{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <span class="phase-chip">Фаза 2</span>
+    <h1>Master Mapping</h1>
+    <p class="lead">Само документите што се во сила, со важечката верзија и врската до оригиналот. Апликацијата ја води листата; табелата во Drive ќе се усогласува откако ќе дадете дозвола за уредување.</p>
+  </div>
+  <div class="actions">
+    {% if rows %}<a class="btn btn-secondary" href="{{ url_for('documents.master_mapping_xlsx') }}">Преземи Excel</a>{% endif %}
+  </div>
+</div>
+
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Код</th><th>Назив</th><th>Вид</th><th>Стандард</th><th>Верзија</th><th>Во сила од</th><th>Преглед до</th><th>Оригинал</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td class="nowrap"><strong>{{ r.original_code or '—' }}</strong></td>
+        <td>{% if can('document_control') %}<a href="{{ url_for('documents.detail', doc_id=r.document_id) }}">{{ r.title }}</a>{% else %}{{ r.title }}{% endif %}<div class="path">{{ r.public_id }}</div></td>
+        <td>{{ r.doc_type or '—' }}</td>
+        <td>{{ standards.get(r.standard or '', '—') }}</td>
+        <td class="nowrap">{{ r.version_label }}</td>
+        <td class="nowrap">{{ r.effective_from|d }}</td>
+        <td class="nowrap">{{ r.review_due|d if r.review_due else '—' }}</td>
+        <td>{% if r.web_view_link %}<a href="{{ r.web_view_link }}" target="_blank" rel="noopener">Отвори во Drive</a>{% else %}—{% endif %}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="8" class="empty">Нема документи во сила. Преземете ги од потврдениот интеграциски извештај во <a href="{{ url_for('documents.index') }}">Контрола на документи</a>.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

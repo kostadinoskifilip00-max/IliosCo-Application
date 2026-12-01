@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Не е пронајдено{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Страницата не постои</h1>
+<p class="lead">Линкот е погрешен или записот не постои.</p></div></div>
+<a class="btn btn-secondary" href="{{ url_for('dashboard.index') }}">Контролна табла</a>
+{% endblock %}

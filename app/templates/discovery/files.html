@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "macros.html" import pager, drive_link %}
+{% set active_module = 'discovery' %}
+{% block title %}Датотеки — Discovery #{{ run.id }}{% endblock %}
+{% block content %}
+<div class="crumbs"><a href="{{ url_for('integration.index') }}">Интеграција</a> / <a href="{{ url_for('integration.run_report', run_id=run.id) }}">Извештај #{{ run.id }}</a> / Датотеки</div>
+<div class="page-head">
+  <div>
+    <h1>Датотеки во снимката</h1>
+    <p class="lead">Сите датотеки пронајдени под „{{ run.root_folder_name or run.root_folder_id }}“ во моментот на Discovery. Категоријата и кодот се предлози изведени од името.</p>
+  </div>
+</div>
+<form method="get" class="filters">
+  <div class="field grow"><label for="q">Барај (име, патека, код)</label><input type="search" id="q" name="q" value="{{ q }}"></div>
+  <div class="field"><label for="kind">Вид</label>
+    <select id="kind" name="kind"><option value="">Сите</option>{% for k, label in kind_labels.items() if k != 'folder' %}<option value="{{ k }}" {{ 'selected' if kind == k }}>{{ label }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="category">Категорија</label>
+    <select id="category" name="category"><option value="">Сите</option>{% for k, label in category_labels.items() %}<option value="{{ k }}" {{ 'selected' if category == k }}>{{ label }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="mapped">Во Master Mapping</label>
+    <select id="mapped" name="mapped"><option value="">Сите</option><option value="yes" {{ 'selected' if mapped == 'yes' }}>Да</option><option value="no" {{ 'selected' if mapped == 'no' }}>Не</option></select></div>
+  <div class="field"><button class="btn btn-secondary" type="submit">Филтрирај</button></div>
+</form>
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Датотека</th><th>Вид</th><th>Категорија</th><th>Код</th><th>Изменето</th><th>Во мапа</th><th></th></tr></thead>
+    <tbody>
+    {% for i in rows %}
+      <tr>
+        <td class="break"><strong>{{ i.name }}</strong><div class="path">{{ i.path }}</div>{% if i.error %}<span class="badge warn plain">{{ i.error }}</span>{% endif %}</td>
+        <td class="nowrap">{{ kind_labels.get(i.kind, i.kind) }}</td>
+        <td>{{ category_labels.get(i.category or '', '—') }}</td>
+        <td class="nowrap">{{ i.extracted_code or '—' }}</td>
+        <td class="nowrap">{{ i.modified_at|d }}</td>
+        <td>{% if i.is_mapped %}<span class="badge ok">Да</span>{% else %}<span class="badge">Не</span>{% endif %}</td>
+        <td>{{ drive_link(i.web_view_link) }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="7" class="empty">Нема датотеки за избраниот филтер.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{{ pager(page, per_page, total, 'integration.files', {'run_id': run.id, 'q': q, 'kind': kind, 'category': category, 'mapped': mapped}) }}
+{% endblock %}

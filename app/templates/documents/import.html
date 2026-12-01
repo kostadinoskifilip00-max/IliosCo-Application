@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% block title %}Преземи од Master Mapping{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('documents.index') }}">Контрола на документи</a> / Преземање</div>
+    <h1>Преземи од Master Mapping</h1>
+    <p class="lead">Секој избран ред станува документ со стабилен Document ID и верзија во сила. Ништо во Drive не се менува.</p>
+  </div>
+</div>
+
+{% if not run %}
+<section class="panel">
+  <h2>Прво потврдете го интеграцискиот извештај</h2>
+  <p>Преземањето е дозволено само од потврден Discovery, за документите да се врзат за проверени датотеки, а не за претпоставки.</p>
+  {% if can('discovery') %}<a class="btn" href="{{ url_for('integration.index') }}">Оди на интеграција</a>{% endif %}
+</section>
+{% else %}
+<p class="muted">Извор: Discovery бр. {{ run.id }}, потврден {{ run.approved_at|dt }}.
+  {% for key, label in states.items() %}{% if summary.get(key) %} {{ label }}: {{ summary[key]|n }}.{% endif %}{% endfor %}</p>
+<div class="callout neutral">Однапред се избрани редовите поврзани преку линк или код. Редовите поврзани само по назив проверете ги пред да ги изберете.</div>
+<form method="post">
+  {{ csrf() }}
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th><span class="visually-hidden">Избери</span></th><th>Ред</th><th>Код</th><th>Назив</th><th>Верзија</th><th>Поврзано преку</th><th>Датотека во Drive</th><th>Состојба</th></tr></thead>
+      <tbody>
+      {% for c in cands %}
+        <tr>
+          <td>{% if c.state == 'ready' %}<input type="checkbox" name="row" value="{{ c.key }}" id="r{{ loop.index }}" aria-label="Преземи ред {{ c.row_number }}"{% if c.preselect %} checked{% endif %}>{% endif %}</td>
+          <td class="nowrap">{{ c.sheet_title }} / {{ c.row_number }}</td>
+          <td class="nowrap"><strong>{{ c.code or '—' }}</strong></td>
+          <td>{{ c.title or '—' }}</td>
+          <td>{{ c.version or '—' }}</td>
+          <td class="nowrap">{{ c.match_label }}</td>
+          <td>{% if c.file_name %}{{ c.file_name }}<div class="path">{{ c.file_path }}</div>{% else %}—{% endif %}</td>
+          <td>{% if c.state == 'ready' %}<span class="badge ok">{{ c.state_label }}</span>{% elif c.state == 'imported' %}<span class="badge plain">{{ c.state_label }}</span>{% else %}<span class="badge warn">{{ c.state_label }}</span>{% endif %}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="8" class="empty">Потврдениот извештај нема прочитани редови од Master Mapping.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if summary.get('ready') %}
+  <div class="form-actions"><button class="btn" type="submit">Преземи ги избраните</button><a class="btn btn-secondary" href="{{ url_for('documents.index') }}">Откажи</a></div>
+  {% endif %}
+</form>
+{% endif %}
+{% endblock %}
