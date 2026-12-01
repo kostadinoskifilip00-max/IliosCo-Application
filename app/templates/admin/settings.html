@@ -19,26 +19,31 @@
     <div class="field"><label for="root_folder">Коренски фолдер</label>
       <input type="text" id="root_folder" name="root_folder" value="{{ v('root_folder', 'drive.root_folder_id') }}" placeholder="https://drive.google.com/drive/folders/…">
       <div class="help">Залепете го линкот до фолдерот; апликацијата го зема само неговиот ID. Фолдерот мора да е споделен со service account-от како „Читател“.</div></div>
-    <div class="field"><label for="master_mapping">Master Mapping</label>
+    <div class="field"><label for="master_mapping">Master Mapping (IFS Food v8)</label>
       <input type="text" id="master_mapping" name="master_mapping" value="{{ v('master_mapping', 'drive.master_mapping_file_id') }}" placeholder="https://docs.google.com/spreadsheets/d/…">
       <div class="help">Ако е празно, Discovery бара табела со име „Master Mapping“. Ако најде повеќе, не избира сама.</div></div>
+    <div class="field"><label for="gg_master_mapping">Master Mapping (GlobalG.A.P.)</label>
+      <input type="text" id="gg_master_mapping" name="gg_master_mapping" value="{{ v('gg_master_mapping', 'drive.gg_mapping_file_id') }}" placeholder="https://docs.google.com/spreadsheets/d/…">
+      <div class="help">Посебна листа на документи за GlobalG.A.P. Ако е празно, се чита само Master Mapping за IFS.</div></div>
   </fieldset>
 
+  {% for f, prefix, name in (('', 'mapping', 'Master Mapping (IFS Food v8)'), ('gg_', 'gg_mapping', 'Master Mapping (GlobalG.A.P.)')) %}
   <fieldset {{ 'disabled' if readonly }}>
-    <legend>Master Mapping: како да се чита</legend>
+    <legend>{{ name }}: како да се чита</legend>
     <p class="small muted">Оставете празно за автоматски предлог. Пополнете откако ќе го видите првиот извештај, за да ги потврдите колоните.</p>
     <div class="form-row">
-      <div class="field"><label for="sheet_title">Таб</label><input type="text" id="sheet_title" name="sheet_title" value="{{ v('sheet_title', 'mapping.sheet_title') }}">
+      <div class="field"><label for="{{ f }}sheet_title">Таб</label><input type="text" id="{{ f }}sheet_title" name="{{ f }}sheet_title" value="{{ v(f ~ 'sheet_title', prefix ~ '.sheet_title') }}">
         <div class="help">Празно = сите табови со препознаени колони.</div></div>
-      <div class="field"><label for="header_row">Ред со заглавија</label><input type="number" id="header_row" name="header_row" min="1" max="100" value="{{ v('header_row', 'mapping.header_row') }}"></div>
+      <div class="field"><label for="{{ f }}header_row">Ред со заглавија</label><input type="number" id="{{ f }}header_row" name="{{ f }}header_row" min="1" max="100" value="{{ v(f ~ 'header_row', prefix ~ '.header_row') }}"></div>
     </div>
     <div class="form-row">
       {% for role, label in role_labels.items() %}
-      <div class="field"><label for="col_{{ role }}">Колона: {{ label }}</label>
-        <input type="text" id="col_{{ role }}" name="col_{{ role }}" value="{{ form.get('col_' ~ role, '') if form else (values['mapping.columns'] or {}).get(role, '') }}" placeholder="назив на колона или буква (на пр. B)"></div>
+      <div class="field"><label for="{{ f }}col_{{ role }}">Колона: {{ label }}</label>
+        <input type="text" id="{{ f }}col_{{ role }}" name="{{ f }}col_{{ role }}" value="{{ form.get(f ~ 'col_' ~ role, '') if form else (values[prefix ~ '.columns'] or {}).get(role, '') }}" placeholder="назив на колона или буква (на пр. B)"></div>
       {% endfor %}
     </div>
   </fieldset>
+  {% endfor %}
 
   <fieldset {{ 'disabled' if readonly }}>
     <legend>Discovery</legend>

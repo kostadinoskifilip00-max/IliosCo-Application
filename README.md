@@ -161,7 +161,7 @@ app/
   bootstrap.py         миграции, модули, почетен администратор (при старт)
   config.py            конфигурација од околината
   db.py                psycopg 3, трансакции, миграции
-  migrations/          0001_core.sql, 0002_discovery.sql, 0003_document_control.sql
+  migrations/          0001_core.sql, 0002_discovery.sql, 0003_document_control.sql, 0004_multi_mapping.sql
   security.py          најава, сесии, CSRF, дозволи
   audit.py             Audit Trail
   catalog.py           модули (точка 9) и почетни дозволи (точка 25)
@@ -172,6 +172,7 @@ app/
   views/               страници и JSON API (/api/v1); documents.py за ФАЗА 2
   templates/, static/  интерфејс на македонски (фонт Fira Sans, OFL)
 docs/schema-predlog.sql  предлог-шема за следните фази (делот за документи е во 0003)
+docs/SPEC.md             спецификацијата од клиентот (MASTER PROMPT, точки 1–31)
 tests/                 тестови и симулиран Google Drive
 render.yaml            Render Blueprint
 ```

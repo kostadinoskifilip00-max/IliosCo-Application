@@ -22,7 +22,7 @@
     <tbody>
     {% for m in rows %}
       <tr>
-        <td class="nowrap">{{ m.sheet_title }} / {{ m.row_number }}</td>
+        <td class="nowrap">{{ m.sheet_title }} / {{ m.row_number }}<div class="path">{{ source_labels.get(m.source, m.source) }}</div></td>
         <td class="nowrap">{{ m.code or '—' }}</td>
         <td class="break">{{ m.title or '—' }}{% if m.note %}<div class="path">{{ m.note }}</div>{% endif %}</td>
         <td>{{ m.version or '—' }}</td>

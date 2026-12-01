@@ -5,7 +5,7 @@ from collections import defaultdict
 
 from .. import db
 from . import analysis as A
-from .engine import FINDING_CATEGORIES, MATCH_LABELS
+from .engine import FINDING_CATEGORIES, MATCH_LABELS, SOURCE_LABELS
 
 SEVERITY_ORDER = "CASE severity WHEN 'critical' THEN 0 WHEN 'warning' THEN 1 ELSE 2 END"
 SEVERITY_LABELS = {"critical": "Критично", "warning": "Внимание", "info": "Информација"}
@@ -156,12 +156,16 @@ def build(run_id: int, show_per_finding: int = SHOW_PER_FINDING) -> dict | None:
     mapping = stats.get("mapping") or {}
     match = mapping.get("match") or {}
     mapped_total = sum(match.get(k, 0) for k in ("link", "code", "title"))
+    # Извештаите пред две мапи имаат само „mapping“ (IFS).
+    mappings = [{"source": src, "label": SOURCE_LABELS.get(src, src), **info,
+                 "match_rows": [{"status": k, "label": MATCH_LABELS.get(k, k), "count": n}
+                                for k in MATCH_LABELS if (n := (info.get("match") or {}).get(k))]}
+                for src, info in (stats.get("mappings") or {"ifs": mapping}).items()]
     return {
         "run": run,
         "stats": stats,
         "mapping": mapping,
-        "match_rows": [{"status": k, "label": MATCH_LABELS.get(k, k), "count": match.get(k, 0)}
-                       for k in MATCH_LABELS if match.get(k)],
+        "mappings": mappings,
         "mapped_total": mapped_total,
         "kinds": sorted(((A.KIND_LABELS.get(k, k), n) for k, n in (stats.get("by_kind") or {}).items()
                          if k != "folder"),

@@ -8,7 +8,7 @@ import xlsxwriter
 
 from .. import db, timefmt
 from . import analysis as A
-from .engine import FINDING_CATEGORIES, MATCH_LABELS
+from .engine import FINDING_CATEGORIES, MATCH_LABELS, SOURCE_LABELS
 from .report import (
     SEVERITY_LABELS,
     SEVERITY_ORDER,
@@ -57,7 +57,7 @@ def to_xlsx(run_id: int) -> bytes:
     ws.set_column(0, 0, 42)
     ws.set_column(1, 1, 70)
     ws.write(0, 0, f"ILIOS стандарди — интеграциски извештај #{run_id}", title_fmt)
-    mapping = stats.get("mapping") or {}
+    mappings = stats.get("mappings") or {"ifs": stats.get("mapping") or {}}
     summary = [
         ("Статус", STATUS_LABELS.get(run["status"], run["status"])),
         ("Коренски фолдер", f"{run['root_folder_name'] or ''} ({run['root_folder_id']})"),
@@ -69,8 +69,9 @@ def to_xlsx(run_id: int) -> bytes:
         ("Фолдери", stats.get("folders", 0)),
         ("Датотеки", stats.get("files", 0)),
         ("Кратенки", stats.get("shortcuts", 0)),
-        ("Master Mapping", f"{mapping.get('name', '—')} ({mapping.get('format', '')})"),
-        ("Редови во Master Mapping", mapping.get("rows", 0)),
+        *[row for src, m in mappings.items() for row in (
+            (f"Master Mapping ({SOURCE_LABELS.get(src, src)})", f"{m.get('name', '—')} ({m.get('format', '')})"),
+            (f"Редови во Master Mapping ({SOURCE_LABELS.get(src, src)})", m.get("rows", 0)))],
         ("Профилирани табели", stats.get("profiled_tables", 0)),
         ("Грешки при читање", stats.get("read_errors", 0)),
         ("Service account", stats.get("service_account") or ""),
@@ -86,12 +87,13 @@ def to_xlsx(run_id: int) -> bytes:
         ws.write(r, 0, A.KIND_LABELS.get(k, k))
         ws.write(r, 1, n)
     r += 2
-    ws.write(r, 0, "Поврзување на Master Mapping", bold)
-    for k, n in (mapping.get("match") or {}).items():
-        r += 1
-        ws.write(r, 0, MATCH_LABELS.get(k, k))
-        ws.write(r, 1, n)
-    r += 2
+    for src, m in mappings.items():
+        ws.write(r, 0, f"Поврзување на Master Mapping ({SOURCE_LABELS.get(src, src)})", bold)
+        for k, n in (m.get("match") or {}).items():
+            r += 1
+            ws.write(r, 0, MATCH_LABELS.get(k, k))
+            ws.write(r, 1, n)
+        r += 2
     ws.write(r, 0, "Сите податоци се прочитани во режим само за читање; ништо во Google Drive не е изменето.")
 
     # 2. Структура
@@ -121,14 +123,15 @@ def to_xlsx(run_id: int) -> bytes:
         SELECT m.*, i.name AS file_name, i.web_view_link AS file_link, i.path AS file_path
           FROM discovery_mapping_rows m
           LEFT JOIN discovery_items i ON i.run_id = m.run_id AND i.drive_file_id = m.matched_drive_file_id
-         WHERE m.run_id = %s ORDER BY m.sheet_title, m.row_number
+         WHERE m.run_id = %s ORDER BY m.source, m.sheet_title, m.row_number
         """, (run_id,))
-    table(ws, ["Таб", "Ред", *[label for _f, label in ROLE_FIELDS], "Поврзување", "Датотека", "Патека", "Линк",
-               "Белешка"],
-          [(m["sheet_title"], m["row_number"], *[m[f] or "" for f, _l in ROLE_FIELDS],
+    table(ws, ["Извор", "Таб", "Ред", *[label for _f, label in ROLE_FIELDS], "Поврзување", "Датотека", "Патека",
+               "Линк", "Белешка"],
+          [(SOURCE_LABELS.get(m["source"], m["source"]), m["sheet_title"], m["row_number"],
+            *[m[f] or "" for f, _l in ROLE_FIELDS],
             MATCH_LABELS.get(m["match_status"], m["match_status"]), m["file_name"] or "", m["file_path"] or "",
             (m["file_link"], "Отвори"), m["note"] or "") for m in rows],
-          [18, 6, 14, 40, 16, 14, 10, 20, 14, 24, 40, 50, 10, 50])
+          [14, 18, 6, 14, 40, 16, 14, 10, 20, 14, 24, 40, 50, 10, 50])
 
     # 5. Наоди
     ws = wb.add_worksheet("Наоди")
@@ -188,7 +191,7 @@ def to_json(run_id: int) -> bytes:
         "findings": db.to_jsonable(db.fetch_all(
             f"SELECT * FROM discovery_findings WHERE run_id = %s ORDER BY {SEVERITY_ORDER}, id", (run_id,))),
         "mapping_rows": db.to_jsonable(db.fetch_all(
-            "SELECT * FROM discovery_mapping_rows WHERE run_id = %s ORDER BY sheet_title, row_number", (run_id,))),
+            "SELECT * FROM discovery_mapping_rows WHERE run_id = %s ORDER BY source, sheet_title, row_number", (run_id,))),
         "items": db.to_jsonable(db.fetch_all(
             "SELECT * FROM discovery_items WHERE run_id = %s ORDER BY path", (run_id,))),
     }

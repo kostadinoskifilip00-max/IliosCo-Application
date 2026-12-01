@@ -18,7 +18,7 @@ from flask import (
 from .. import audit, db, security, settings_store, timefmt
 from ..discovery import analysis as A
 from ..discovery import export, jobs, report
-from ..discovery.engine import MATCH_LABELS, PHASES
+from ..discovery.engine import MATCH_LABELS, PHASES, SOURCE_LABELS
 from ..google import (
     GoogleApiError,
     GoogleAuthError,
@@ -271,13 +271,17 @@ def mapping_rows(run_id: int):
     if status in MATCH_LABELS:
         where += " AND m.match_status = %(st)s"
         params["st"] = status
+    source = request.args.get("source") or ""
+    if source in SOURCE_LABELS:
+        where += " AND m.source = %(src)s"
+        params["src"] = source
     rows = db.fetch_all(
         f"""
         SELECT m.*, i.name AS file_name, i.path AS file_path, i.web_view_link AS file_link
           FROM discovery_mapping_rows m
           LEFT JOIN discovery_items i ON i.run_id = m.run_id AND i.drive_file_id = m.matched_drive_file_id
          WHERE {where}
-         ORDER BY m.sheet_title, m.row_number
+         ORDER BY m.source, m.sheet_title, m.row_number
          LIMIT 2000
         """,
         params,
@@ -286,7 +290,7 @@ def mapping_rows(run_id: int):
         "SELECT match_status, count(*) AS n FROM discovery_mapping_rows WHERE run_id = %s GROUP BY match_status",
         (run_id,))}
     return render_template("discovery/mapping.html", run=run, rows=rows, status=status, counts=counts,
-                           match_labels=MATCH_LABELS)
+                           match_labels=MATCH_LABELS, source_labels=SOURCE_LABELS)
 
 
 def normalize_id_input(value: str) -> str | None:

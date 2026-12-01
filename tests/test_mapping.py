@@ -50,6 +50,13 @@ def test_configured_columns_by_letter_and_header():
     assert parsed["tabs"][0]["roles_source"] == "config"
 
 
+def test_configured_tab_matches_title_with_trailing_space():
+    tabs = _tabs([["Код", "Назив"], ["GG-01", "Наводнување"]])
+    tabs[0]["title"] = "GG регистар "
+    parsed = M.parse_mapping(tabs, {"sheet_title": "GG регистар"})
+    assert [r["code"] for r in parsed["rows"]] == ["GG-01"]
+
+
 def test_tab_without_roles_is_skipped():
     parsed = M.parse_mapping(_tabs([["Белешка", "Друго"], ["а", "б"]]), {})
     assert parsed["rows"] == []

@@ -359,22 +359,29 @@ def settings():
         if root_raw and not (root and valid_id(root)):
             errors.append("Коренскиот фолдер: внесете линк до фолдерот или неговиот ID.")
         changes["drive.root_folder_id"] = root or ""
-        mm_raw = (form.get("master_mapping") or "").strip()
-        mm = A.parse_drive_id(mm_raw) if mm_raw else ""
-        if mm_raw and not (mm and valid_id(mm)):
-            errors.append("Master Mapping: внесете линк до табелата или нејзиниот ID.")
-        changes["drive.master_mapping_file_id"] = mm or ""
-        changes["mapping.sheet_title"] = (form.get("sheet_title") or "").strip()
-        hr = (form.get("header_row") or "").strip()
-        if hr and not (hr.isdigit() and 1 <= int(hr) <= 100):
-            errors.append("Редот со заглавија мора да е број од 1 до 100.")
-        changes["mapping.header_row"] = int(hr) if hr.isdigit() else None
-        cols = {}
-        for role in A.ROLE_LABELS:
-            v = (form.get(f"col_{role}") or "").strip()
-            if v:
-                cols[role] = v
-        changes["mapping.columns"] = cols
+        # Иста форма за двете мапи: IFS (постојните полиња) и GlobalG.A.P. (полиња со „gg_“).
+        for f, file_key, prefix, lbl in (("", "drive.master_mapping_file_id", "mapping", "Master Mapping"),
+                                         ("gg_", "drive.gg_mapping_file_id", "gg_mapping",
+                                          "Master Mapping GlobalG.A.P.")):
+            mm_raw = (form.get(f"{f}master_mapping") or "").strip()
+            mm = A.parse_drive_id(mm_raw) if mm_raw else ""
+            if mm_raw and not (mm and valid_id(mm)):
+                errors.append(f"{lbl}: внесете линк до табелата или нејзиниот ID.")
+            changes[file_key] = mm or ""
+            changes[f"{prefix}.sheet_title"] = (form.get(f"{f}sheet_title") or "").strip()
+            hr = (form.get(f"{f}header_row") or "").strip()
+            if hr and not (hr.isdigit() and 1 <= int(hr) <= 100):
+                errors.append(f"{lbl}: редот со заглавија мора да е број од 1 до 100.")
+            changes[f"{prefix}.header_row"] = int(hr) if hr.isdigit() else None
+            cols = {}
+            for role in A.ROLE_LABELS:
+                v = (form.get(f"{f}col_{role}") or "").strip()
+                if v:
+                    cols[role] = v
+            changes[f"{prefix}.columns"] = cols
+        if changes["drive.gg_mapping_file_id"] and \
+                changes["drive.gg_mapping_file_id"] == changes["drive.master_mapping_file_id"]:
+            errors.append("Master Mapping за IFS и за GlobalG.A.P. не смее да биде истата табела.")
         regex = (form.get("code_regex") or "").strip()
         if regex:
             try:

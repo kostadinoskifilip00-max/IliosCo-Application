@@ -40,6 +40,11 @@ MATCH_LABELS = {
     "no_key": "Ред без код, назив и линк",
 }
 MAX_FINDINGS = 3000
+# (извор, поставка за датотеката, префикс на поставките за читање)
+MAPPING_SOURCES = (("ifs", "drive.master_mapping_file_id", "mapping"),
+                   ("globalgap", "drive.gg_mapping_file_id", "gg_mapping"))
+SOURCE_LABELS = {"ifs": "IFS Food v8", "globalgap": "GlobalG.A.P."}
+MAPPING_TITLES = {"ifs": "Master Mapping", "globalgap": "Master Mapping (GlobalG.A.P.)"}
 PHASES = (
     "Поврзување со коренскиот фолдер",
     "Читање на структурата на фолдерите",
@@ -86,8 +91,9 @@ class Engine:
         self.items_by_id: dict[str, dict] = {}
         self.findings: list[dict] = []
         self.mapping_rows: list[dict] = []
-        self.mapping_info: dict = {"status": "not_read"}
+        self.mapping_infos: dict[str, dict] = {}
         self.mapping_file_id: str | None = None
+        self.mapping_file_ids: set[str] = set()
         self.read_errors = 0
         self.cap_reached = False
         self.depth_limited = 0
@@ -238,8 +244,17 @@ class Engine:
         return [i for i in self.items if i["kind"] not in ("folder", "shortcut")]
 
     def _read_mapping(self):
-        self._beat("Читање на Master Mapping", force=True)
-        mm_id = (self.s.get("drive.master_mapping_file_id") or "").strip()
+        # IFS е постојната мапа (стари поставки); GlobalG.A.P. се чита само ако е избрана во Поставки.
+        self.mapping_file_ids = {fid for fid in (
+            (self.s.get(key) or "").strip() for _src, key, _p in MAPPING_SOURCES) if fid}
+        for source, file_key, prefix in MAPPING_SOURCES:
+            mm_id = (self.s.get(file_key) or "").strip()
+            if source == "ifs" or mm_id:
+                self._read_source(source, mm_id, prefix)
+
+    def _read_source(self, source: str, mm_id: str, prefix: str):
+        lbl = MAPPING_TITLES[source]
+        self._beat(f"Читање на {lbl}", force=True)
         source_note = "избрана во Поставки"
         if mm_id:
             mm = self.items_by_id.get(mm_id)
@@ -249,29 +264,31 @@ class Engine:
                     mm = self._item_from(f, None, "(надвор од коренскиот фолдер)", 0)
                     source_note = "избрана во Поставки, надвор од коренскиот фолдер"
                 except GoogleApiError as exc:
-                    self.mapping_info = {"status": "unreadable", "error": exc.human}
-                    self._finding("mapping", "critical", "Master Mapping не може да се отвори",
+                    self.mapping_infos[source] = {"status": "unreadable", "error": exc.human}
+                    self._finding("mapping", "critical", f"{lbl} не може да се отвори",
                                   f"Датотеката од Поставки не е достапна: {exc.human}", [mm_id])
                     return
         else:
             cands = [i for i in self._files() if M.is_mapping_candidate(i["name"], i["kind"])]
             if not cands:
-                self.mapping_info = {"status": "not_found"}
+                self.mapping_infos[source] = {"status": "not_found"}
                 self._finding("mapping", "critical", "Master Mapping не е пронајдена",
                               "Ниту една табела под коренот не се вика „Master Mapping“. "
                               "Внесете ја датотеката во Поставки и пуштете Discovery повторно.")
                 return
             if len(cands) > 1:
-                self.mapping_info = {"status": "ambiguous", "candidates": [c["drive_file_id"] for c in cands]}
+                self.mapping_infos[source] = {"status": "ambiguous", "candidates": [c["drive_file_id"] for c in cands]}
                 self._finding("mapping", "critical", f"Пронајдени се {len(cands)} кандидати за Master Mapping",
                               "Апликацијата не избира сама. Изберете ја вистинската табела во Поставки.",
                               [c["drive_file_id"] for c in cands])
                 return
             mm = cands[0]
             source_note = "пронајдена автоматски по името — потврдете ја во Поставки"
-        self.mapping_file_id = mm["drive_file_id"]
-        cfg = {"sheet_title": self.s.get("mapping.sheet_title"), "header_row": self.s.get("mapping.header_row"),
-               "columns": self.s.get("mapping.columns") or {}}
+        if source == "ifs":
+            self.mapping_file_id = mm["drive_file_id"]
+        self.mapping_file_ids.add(mm["drive_file_id"])
+        cfg = {"sheet_title": self.s.get(f"{prefix}.sheet_title"), "header_row": self.s.get(f"{prefix}.header_row"),
+               "columns": self.s.get(f"{prefix}.columns") or {}}
         try:
             if mm["kind"] == "gsheet":
                 tabs_meta = self.client.spreadsheet_tabs(mm["drive_file_id"])
@@ -286,31 +303,33 @@ class Engine:
                 tabs = M.xlsx_to_tabs(data)
                 fmt = "Excel"
             else:
-                self.mapping_info = {"status": "unsupported", "name": mm["name"]}
-                self._finding("mapping", "critical", "Форматот на Master Mapping не е поддржан",
+                self.mapping_infos[source] = {"status": "unsupported", "name": mm["name"]}
+                self._finding("mapping", "critical", f"Форматот на {lbl} не е поддржан",
                               f"„{mm['name']}“ ({mm['mime_type']}). Поддржани се Google Sheet и .xlsx.",
                               [mm["drive_file_id"]])
                 return
         except GoogleApiError as exc:
             self.read_errors += 1
-            self.mapping_info = {"status": "unreadable", "error": exc.human}
-            self._finding("mapping", "critical", "Master Mapping не може да се прочита", exc.human,
+            self.mapping_infos[source] = {"status": "unreadable", "error": exc.human}
+            self._finding("mapping", "critical", f"{lbl} не може да се прочита", exc.human,
                           [mm["drive_file_id"]])
             return
         except Exception as exc:  # noqa: BLE001 — оштетена Excel датотека и сл.
-            self.mapping_info = {"status": "unreadable", "error": str(exc)[:300]}
-            self._finding("mapping", "critical", "Master Mapping не може да се прочита",
+            self.mapping_infos[source] = {"status": "unreadable", "error": str(exc)[:300]}
+            self._finding("mapping", "critical", f"{lbl} не може да се прочита",
                           f"Датотеката не може да се отвори: {exc.__class__.__name__}.", [mm["drive_file_id"]])
             return
 
         parsed = M.parse_mapping(tabs, cfg)
         rows = parsed["rows"]
-        files = [f for f in self._files() if f["drive_file_id"] != self.mapping_file_id]
+        for r in rows:
+            r["source"] = source
+        files = [f for f in self._files() if f["drive_file_id"] not in self.mapping_file_ids]
         self._beat("Поврзување на записите со документите", force=True)
         M.match_rows(rows, files)
         self._resolve_unknown_links(rows)
-        self.mapping_rows = rows
-        self.mapping_info = {
+        self.mapping_rows += rows
+        self.mapping_infos[source] = {
             "status": "parsed",
             "file_id": mm["drive_file_id"],
             "name": mm["name"],
@@ -324,16 +343,17 @@ class Engine:
         }
         self._insert_mapping_rows(rows)
         if not rows:
-            self._finding("mapping", "critical", "Во Master Mapping не се препознаени редови со документи",
+            self._finding("mapping", "critical", f"Во {lbl} не се препознаени редови со документи",
                           "Проверете го табот и редот со заглавија во Поставки.", [mm["drive_file_id"]])
         for tab in parsed["tabs"]:
             if tab["status"] in ("no_header", "no_roles"):
                 self._finding("mapping", "info", f"Табот „{tab['title']}“ не е прочитан како мапа", tab.get("note"),
-                              [mm["drive_file_id"]], data={"tab": tab["title"]})
+                              [mm["drive_file_id"]], data={"tab": tab["title"], "source": source})
             elif tab["status"] == "parsed" and tab["roles_source"] == "suggested":
                 self._finding("mapping", "warning", f"Колоните во „{tab['title']}“ се препознаени автоматски",
                               "Значењето на колоните е предлог. Потврдете го или поправете го во Поставки.",
-                              [mm["drive_file_id"]], data={"tab": tab["title"], "roles": tab["roles"]})
+                              [mm["drive_file_id"]], data={"tab": tab["title"], "roles": tab["roles"],
+                                                           "source": source})
         if source_note.startswith("пронајдена автоматски"):
             self._finding("mapping", "warning", "Master Mapping е пронајдена по името",
                           f"Користена е „{mm['name']}“. Потврдете ја во Поставки.", [mm["drive_file_id"]])
@@ -364,15 +384,15 @@ class Engine:
             return
         sql = """
             INSERT INTO discovery_mapping_rows
-              (run_id, sheet_title, row_number, cells, links, code, title, doc_type, standard, version,
+              (run_id, source, sheet_title, row_number, cells, links, code, title, doc_type, standard, version,
                responsible, status, match_status, matched_drive_file_id, candidates, note)
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             RETURNING id
         """
         with self.conn.transaction():
             for r in rows:
                 rid = self.conn.execute(sql, (
-                    self.run_id, r["sheet_title"], r["row_number"], db.jsonb(r["cells"]), db.jsonb(r["links"]),
+                    self.run_id, r["source"], r["sheet_title"], r["row_number"], db.jsonb(r["cells"]), db.jsonb(r["links"]),
                     r["code"], r["title"], r["doc_type"], r["standard"], r["version"], r["responsible"],
                     r["status"], r["match_status"], r["matched_drive_file_id"], db.jsonb(r["candidates"]),
                     r["note"],
@@ -384,7 +404,7 @@ class Engine:
         limit = int(self.s.get("discovery.register_profile_limit") or 100)
         max_bytes = int(self.s.get("discovery.max_excel_mb") or 15) * 1024 * 1024
         cands = [i for i in self._files()
-                 if i["kind"] in ("gsheet", "excel") and i["drive_file_id"] != self.mapping_file_id
+                 if i["kind"] in ("gsheet", "excel") and i["drive_file_id"] not in self.mapping_file_ids
                  and i["category"] in ("register", "form", "table", "plan", "record")]
         cands.sort(key=lambda i: (i["category"] != "register", i["category"] != "form", i["path"]))
         skipped = cands[limit:]
@@ -442,12 +462,13 @@ class Engine:
         archive_ids = {i["drive_file_id"] for i in self.items if A.looks_archived(i["path"])}
 
         # --- документи без мапирање
-        if self.mapping_info.get("status") == "parsed":
+        parsed_sources = [src for src, info in self.mapping_infos.items() if info.get("status") == "parsed"]
+        if parsed_sources:
             mapped = {r["matched_drive_file_id"] for r in self.mapping_rows if r["matched_drive_file_id"]}
             mapped |= {c for r in self.mapping_rows if r["match_status"] == "ambiguous" for c in r["candidates"]}
             groups: dict[str, list[str]] = defaultdict(list)
             for f in files:
-                if f["drive_file_id"] in mapped or f["drive_file_id"] == self.mapping_file_id:
+                if f["drive_file_id"] in mapped or f["drive_file_id"] in self.mapping_file_ids:
                     continue
                 key = "archive" if f["drive_file_id"] in archive_ids else f["category"]
                 groups[key].append(f["drive_file_id"])
@@ -466,42 +487,58 @@ class Engine:
                         ids, data={"group": key},
                     )
 
-            # --- записи без соодветен документ
-            by_status: dict[str, list[dict]] = defaultdict(list)
-            for r in self.mapping_rows:
-                by_status[r["match_status"]].append(r)
-            for status, sev in (("not_found", "warning"), ("inaccessible", "warning"),
-                                ("outside_root", "info"), ("ambiguous", "warning"), ("no_key", "info")):
-                rows = by_status.get(status) or []
-                if rows:
-                    self._finding("mapping_without_document", sev, f"{MATCH_LABELS[status]}: {plural(len(rows), 'ред', 'редови')}",
-                                  None, row_ids=[r["id"] for r in rows], data={"status": status})
+            for source in parsed_sources:
+                src_rows = [r for r in self.mapping_rows if r["source"] == source]
+                lbl = MAPPING_TITLES[source]
+                sfx = f" ({SOURCE_LABELS[source]})" if len(parsed_sources) > 1 else ""
+                # --- записи без соодветен документ
+                by_status: dict[str, list[dict]] = defaultdict(list)
+                for r in src_rows:
+                    by_status[r["match_status"]].append(r)
+                for status, sev in (("not_found", "warning"), ("inaccessible", "warning"),
+                                    ("outside_root", "info"), ("ambiguous", "warning"), ("no_key", "info")):
+                    rows = by_status.get(status) or []
+                    if rows:
+                        self._finding("mapping_without_document", sev, f"{MATCH_LABELS[status]}: {plural(len(rows), 'ред', 'редови')}{sfx}",
+                                      None, row_ids=[r["id"] for r in rows], data={"status": status})
 
-            # --- неактивни документи во Master Mapping (точка 4)
-            inactive = [r for r in self.mapping_rows if M.is_inactive_status(r.get("status"))]
-            if inactive:
-                self._finding("mapping", "warning",
-                              f"Master Mapping содржи {plural(len(inactive), 'неактивен ред', 'неактивни редови')}",
-                              "Според точка 4, Master Mapping треба да содржи само активни документи.",
-                              row_ids=[r["id"] for r in inactive])
+                # --- неактивни документи во Master Mapping (точка 4)
+                inactive = [r for r in src_rows if M.is_inactive_status(r.get("status"))]
+                if inactive:
+                    self._finding("mapping", "warning",
+                                  f"{lbl} содржи {plural(len(inactive), 'неактивен ред', 'неактивни редови')}",
+                                  "Според точка 4, Master Mapping треба да содржи само активни документи.",
+                                  row_ids=[r["id"] for r in inactive])
 
-            # --- дупликати во Master Mapping
-            by_code: dict[str, list[dict]] = defaultdict(list)
+                # --- дупликати во Master Mapping
+                by_code: dict[str, list[dict]] = defaultdict(list)
+                for r in src_rows:
+                    if r.get("code"):
+                        by_code[A.translit_code(r["code"])].append(r)
+                for code, rows in by_code.items():
+                    if len(rows) > 1:
+                        self._finding("duplicate", "warning", f"Ист код во повеќе редови на {lbl}: {rows[0]['code']}",
+                                      None, row_ids=[r["id"] for r in rows], data={"kind": "mapping_code", "code": code})
+                by_file: dict[str, list[dict]] = defaultdict(list)
+                for r in src_rows:
+                    if r["matched_drive_file_id"]:
+                        by_file[r["matched_drive_file_id"]].append(r)
+                for fid, rows in by_file.items():
+                    if len(rows) > 1:
+                        self._finding("duplicate", "warning", f"{len(rows)} редови во {lbl} водат кон иста датотека",
+                                      None, [fid], [r["id"] for r in rows], data={"kind": "mapping_same_file"})
+
+            # --- ист код во двете Master Mapping табели
+            codes_by_source: dict[str, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
             for r in self.mapping_rows:
                 if r.get("code"):
-                    by_code[A.translit_code(r["code"])].append(r)
-            for code, rows in by_code.items():
-                if len(rows) > 1:
-                    self._finding("duplicate", "warning", f"Ист код во повеќе редови на Master Mapping: {rows[0]['code']}",
-                                  None, row_ids=[r["id"] for r in rows], data={"kind": "mapping_code", "code": code})
-            by_file: dict[str, list[dict]] = defaultdict(list)
-            for r in self.mapping_rows:
-                if r["matched_drive_file_id"]:
-                    by_file[r["matched_drive_file_id"]].append(r)
-            for fid, rows in by_file.items():
-                if len(rows) > 1:
-                    self._finding("duplicate", "warning", f"{len(rows)} редови во Master Mapping водат кон иста датотека",
-                                  None, [fid], [r["id"] for r in rows], data={"kind": "mapping_same_file"})
+                    codes_by_source[A.translit_code(r["code"])][r["source"]].append(r)
+            for code, by_src in codes_by_source.items():
+                if len(by_src) > 1:
+                    rows = [r for src_list in by_src.values() for r in src_list]
+                    self._finding("duplicate", "warning", f"Ист код во IFS и GlobalG.A.P. Master Mapping: {rows[0]['code']}",
+                                  "Проверете дали е ист документ за двата стандарди или два различни документи со ист код.",
+                                  row_ids=[r["id"] for r in rows], data={"kind": "mapping_cross_source", "code": code})
 
             # --- неусогласености меѓу редот и датотеката
             for r in self.mapping_rows:
@@ -631,7 +668,7 @@ class Engine:
             self._finding("automation", "info", f"Планови и програми како кандидати за календарот: {len(plans)}",
                           "Предлог за ФАЗА 4. Периодичноста и роковите се внесуваат само од самиот документ, по проверка.",
                           [f["drive_file_id"] for f in plans])
-        mm_linked = self.mapping_info.get("match", {}).get("link", 0)
+        mm_linked = sum(i.get("match", {}).get("link", 0) for i in self.mapping_infos.values())
         if mm_linked:
             self._finding("automation", "info", (f"{plural(mm_linked, 'ред', 'редови')} од Master Mapping "
                            + ("има" if mm_linked % 10 == 1 and mm_linked % 100 != 11 else "имаат") + " линк до документот"),
@@ -686,7 +723,8 @@ class Engine:
             "by_category": dict(by_category),
             "max_depth": max((i["depth"] for i in self.items), default=0),
             "total_bytes": sum(f["size_bytes"] or 0 for f in files),
-            "mapping": self.mapping_info,
+            "mapping": self.mapping_infos.get("ifs", {"status": "not_read"}),
+            "mappings": self.mapping_infos,
             "findings_by_severity": dict(sev),
             "findings_by_category": dict(cat),
             "profiled_tables": self.profiled,

@@ -114,7 +114,8 @@ def parse_mapping(tabs: list[dict], cfg: dict) -> dict:
     out_tabs, out_rows = [], []
     for tab in tabs:
         title = tab["title"]
-        if sheet_title and title != sheet_title:
+        # Табовите во Sheets често завршуваат со празно место, а поставката се зачувува без него.
+        if sheet_title and title.strip() != sheet_title:
             out_tabs.append({"title": title, "status": "skipped", "note": "Не е табот избран во Поставки."})
             continue
         texts = [[c["v"] for c in row] for row in tab["rows"]]

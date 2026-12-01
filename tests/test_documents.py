@@ -92,10 +92,10 @@ def test_import_needs_an_approved_discovery(admin_client, app, fake_google):
     assert "Прво потврдете го интеграцискиот извештај" in page
     run_id = _run(admin_client, ids, approve=False)
     assert "Прво потврдете го интеграцискиот извештај" in admin_client.get("/documents/import").get_data(as_text=True)
-    post(admin_client, "/documents/import", {"row": ["Мапа#3"]}, page="/documents/")
+    post(admin_client, "/documents/import", {"row": ["ifs:Мапа#3"]}, page="/documents/")
     with app.test_request_context():
         with pytest.raises(D.DocError, match="потврден интеграциски извештај"):
-            D.import_rows(run_id, ["Мапа#3"], None)
+            D.import_rows(run_id, ["ifs:Мапа#3"], None)
         assert db.fetch_val("SELECT count(*) FROM documents") == 0
     assert "потврден</strong> интеграциски извештај" in admin_client.get("/documents/").get_data(as_text=True)
 
@@ -105,8 +105,8 @@ def test_import_preselects_reliable_rows_and_creates_documents(admin_client, app
     run_id = _run(admin_client, ids)
     page = admin_client.get("/documents/import").get_data(as_text=True)
     # линк или код: однапред избрани; по назив: избор на корисникот; останатите не може да се изберат
-    assert sorted(_CHECKED.findall(page)) == sorted(f"Мапа#{n}" for n in (3, 4, 6, 7, 8))
-    assert sorted(_ROW.findall(page)) == sorted(f"Мапа#{n}" for n in (3, 4, 5, 6, 7, 8, 9))
+    assert sorted(_CHECKED.findall(page)) == sorted(f"ifs:Мапа#{n}" for n in (3, 4, 6, 7, 8))
+    assert sorted(_ROW.findall(page)) == sorted(f"ifs:Мапа#{n}" for n in (3, 4, 5, 6, 7, 8, 9))
     for label in ("Неактивен во Master Mapping", "Нема сигурна датотека", "Назив"):
         assert label in page
 
@@ -138,7 +138,7 @@ def test_import_preselects_reliable_rows_and_creates_documents(admin_client, app
     # повторно: преземените редови не може да се изберат, а ништо не се дуплира
     page = admin_client.get("/documents/import").get_data(as_text=True)
     assert _CHECKED.findall(page) == [] and page.count('<span class="badge plain">Веќе преземено</span>') == 5
-    r = _import(admin_client, keys=["Мапа#3", "Мапа#4"], follow_redirects=True)
+    r = _import(admin_client, keys=["ifs:Мапа#3", "ifs:Мапа#4"], follow_redirects=True)
     assert "Не е избран ниту еден ред што може да се преземе." in r.get_data(as_text=True)
     with app.app_context():
         assert db.fetch_val("SELECT count(*) FROM documents") == 5
@@ -281,7 +281,7 @@ def test_google_files_are_exported_as_pdf_and_original_format(admin_client, app,
     google.blobs[f"{ids['evid']}:{PDF}"] = b"%PDF-1.4 evidencija"
     google.blobs[f"{ids['evid']}:{XLSX}"] = b"PK evidencija xlsx"
     _run(admin_client, ids)
-    _import(admin_client, keys=["Мапа#9"])
+    _import(admin_client, keys=["ifs:Мапа#9"])
     with app.app_context():
         doc = db.fetch_one("SELECT * FROM documents")
     assert doc["original_code"] is None and doc["title"] == "Евиденција на прием 2025"

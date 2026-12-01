@@ -239,9 +239,9 @@ def import_candidates(run_id: int) -> list[dict]:
                   i.head_revision_id, i.modified_at AS file_modified_at
              FROM discovery_mapping_rows r
              LEFT JOIN discovery_items i ON i.run_id = r.run_id AND i.drive_file_id = r.matched_drive_file_id
-            WHERE r.run_id = %s ORDER BY r.sheet_title, r.row_number""", (run_id,))
-    imported = {f"{e['sheet_title']}#{e['sheet_row']}" for e in db.fetch_all(
-        "SELECT sheet_title, sheet_row FROM master_mapping_entries WHERE discovery_run_id = %s", (run_id,))}
+            WHERE r.run_id = %s ORDER BY r.source, r.sheet_title, r.row_number""", (run_id,))
+    imported = {f"{e['source']}:{e['sheet_title']}#{e['sheet_row']}" for e in db.fetch_all(
+        "SELECT source, sheet_title, sheet_row FROM master_mapping_entries WHERE discovery_run_id = %s", (run_id,))}
     active_codes = {r["code"] for r in db.fetch_all(
         "SELECT upper(original_code) AS code FROM documents WHERE status = 'active' AND original_code IS NOT NULL")}
     files_in_use = {r["drive_file_id"] for r in db.fetch_all(
@@ -251,7 +251,7 @@ def import_candidates(run_id: int) -> list[dict]:
     out = []
     for r in rows:
         c = dict(r)
-        c["key"] = f"{r['sheet_title']}#{r['row_number']}"
+        c["key"] = f"{r['source']}:{r['sheet_title']}#{r['row_number']}"
         if c["key"] in imported:
             state = "imported"
         elif is_inactive_status(r["status"]):
@@ -313,7 +313,8 @@ def import_rows(run_id: int, keys: list[str], user) -> list[dict]:
                     "INSERT INTO documents (original_code, title, doc_type, standard, created_by) "
                     "VALUES (%s, %s, %s, %s, %s) RETURNING id, public_id",
                     ((c["code"] or "").strip() or None, (c["title"] or c["file_name"]).strip(),
-                     (c["doc_type"] or "").strip() or None, normalize_standard(c["standard"]), _uid(user)))
+                     (c["doc_type"] or "").strip() or None,
+                     normalize_standard(c["standard"]) or c["source"], _uid(user)))
                 label = (c["version"] or "").strip() or "без ознака"
                 note = f"Преземено од Master Mapping ({c['sheet_title']}, ред {c['row_number']}), Discovery бр. {run_id}."
                 vid = db.fetch_val(
@@ -329,13 +330,15 @@ def import_rows(run_id: int, keys: list[str], user) -> list[dict]:
                     (vid, c["matched_drive_file_id"], c["file_name"], c["mime_type"], c["head_revision_id"],
                      c["md5"], c["file_modified_at"], c["web_view_link"], c["file_path"]))
                 db.execute(
-                    """INSERT INTO master_mapping_entries (document_id, discovery_run_id, sheet_title, sheet_row,
-                           match_status, confirmed_by) VALUES (%s, %s, %s, %s, %s, %s)""",
-                    (doc["id"], run_id, c["sheet_title"], c["row_number"], c["match_status"], _uid(user)))
+                    """INSERT INTO master_mapping_entries (document_id, discovery_run_id, source, sheet_title,
+                           sheet_row, match_status, confirmed_by) VALUES (%s, %s, %s, %s, %s, %s, %s)""",
+                    (doc["id"], run_id, c["source"], c["sheet_title"], c["row_number"], c["match_status"],
+                     _uid(user)))
                 audit.log("document.imported", entity_type="document", entity_id=doc["id"],
                           summary=" ".join(x for x in (doc["public_id"], (c["code"] or "").strip(),
                                                        (c["title"] or "").strip()) if x),
-                          after={"sheet": c["sheet_title"], "row": c["row_number"], "run": run_id,
+                          after={"source": c["source"], "sheet": c["sheet_title"], "row": c["row_number"],
+                                 "run": run_id,
                                  "drive_file_id": c["matched_drive_file_id"], "version": label})
                 created.append({"id": doc["id"], "public_id": doc["public_id"]})
     except psycopg.errors.UniqueViolation as exc:

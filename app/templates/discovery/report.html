@@ -118,7 +118,8 @@
 
   <section class="section" id="master-mapping">
     <div class="section-head"><h2>Структура на Master Mapping</h2></div>
-    {% set mp = r.mapping %}
+    {% for mp in r.mappings %}
+    {% if r.mappings|length > 1 %}<h3>{{ mp.label }}</h3>{% endif %}
     {% if mp.status == 'parsed' %}
       <dl class="facts">
         <dt>Датотека</dt><dd>{{ mp.name }} ({{ mp.format }}) {{ drive_link(mp.web_view_link) }}</dd>
@@ -151,15 +152,16 @@
       <div class="table-wrap">
         <table class="table compact"><thead><tr><th>Резултат</th><th class="num">Редови</th><th></th></tr></thead>
           <tbody>
-          {% for m in r.match_rows %}
-            <tr><td>{{ m.label }}</td><td class="num">{{ m.count|n }}</td><td><a href="{{ url_for('integration.mapping_rows', run_id=run.id, status=m.status) }}">Прикажи</a></td></tr>
+          {% for m in mp.match_rows %}
+            <tr><td>{{ m.label }}</td><td class="num">{{ m.count|n }}</td><td><a href="{{ url_for('integration.mapping_rows', run_id=run.id, status=m.status, source=mp.source) }}">Прикажи</a></td></tr>
           {% endfor %}
           </tbody>
         </table>
       </div>
     {% else %}
-      <p class="none">Master Mapping не е прочитана во овој Discovery.</p>
+      <p class="none">Master Mapping{% if r.mappings|length > 1 %} ({{ mp.label }}){% endif %} не е прочитана во овој Discovery.</p>
     {% endif %}
+    {% endfor %}
     {{ section_findings('mapping') }}
   </section>
 
