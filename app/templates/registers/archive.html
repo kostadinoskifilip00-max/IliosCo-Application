@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% set active_module = 'annual_archive' %}
+{% block title %}Годишна архива{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <span class="phase-chip">Фаза 3</span>
+    <h1>Годишна архива (Архива Б)</h1>
+    <p class="lead">Затворени години (IFS) и сезони (GlobalG.A.P.). При затворање, записите од периодот се заклучуваат и се чува замрзната Excel копија од секој регистар. Оригиналите во Drive не се преместуваат.</p>
+  </div>
+</div>
+<form class="filters" method="get" action="{{ url_for('registers.prepare') }}">
+  <div class="field"><label for="standard">Стандард</label><select id="standard" name="standard">{% for k, v in standards.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="year">Година (почеток на периодот)</label><input type="number" id="year" name="year" min="2000" max="2100" value="{{ this_year - 1 }}"></div>
+  <button class="btn btn-secondary" type="submit">Подготви извештај за затворање</button>
+</form>
+{% for p in periods %}
+<section class="panel">
+  <div class="panel-head"><h2>{{ standards[p.standard] }} {{ p.label }}</h2></div>
+  <p class="muted small">{{ p.start_date|d }} – {{ p.end_date|d }} · затворил {{ p.closed_by_name or '—' }}, {{ p.closed_at|dt }}{% if p.note %} · {{ p.note }}{% endif %}</p>
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Регистар</th><th>Записи</th><th>Замрзната копија</th></tr></thead>
+    <tbody>
+    {% for f in files if f.period_id == p.id %}
+      <tr><td>{{ f.name }}</td><td>{{ f.row_count|n }}</td><td><a href="{{ url_for('registers.frozen', period_id=p.id, reg_id=f.register_id) }}">Excel</a> <span class="path">SHA-256 {{ f.sha256[:12] }}…</span></td></tr>
+    {% else %}
+      <tr><td colspan="3" class="empty">Нема заклучени записи во овој период.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</section>
+{% else %}
+<p class="empty">Уште нема затворен период.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% set active_module = 'registers' %}
+{% block title %}Регистри{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <span class="phase-chip">Фаза 3</span>
+    <h1>Регистри</h1>
+    <p class="lead">Официјалните регистри на ILIOS. Остануваат во Google Drive; апликацијата ги чита (синхронизација, само читање) и ги прикажува со филтри по години.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-secondary" href="{{ url_for('registers.archive') }}">Годишна архива</a>
+    <form method="post" action="{{ url_for('registers.sync') }}">{{ csrf() }}<button class="btn btn-secondary" type="submit">Синхронизирај</button></form>
+    {% if can('registers', 'create') %}<a class="btn" href="{{ url_for('registers.new') }}">Нов регистар</a>{% endif %}
+  </div>
+</div>
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Регистар</th><th>Стандард</th><th>Режим</th><th>Извори</th><th>Редови</th><th>Синхронизирано</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td><a href="{{ url_for('registers.detail', reg_id=r.id) }}"><strong>{{ r.name }}</strong></a>
+          {% if r.restricted %} <span class="badge warn">Ограничен пристап</span>{% endif %}
+          {% if r.n_notices %} <span class="badge crit">{{ r.n_notices }} известување</span>{% endif %}
+          {% if r.note %}<div class="path">{{ r.note }}</div>{% endif %}</td>
+        <td>{{ standards[r.standard] }}</td>
+        <td>{{ modes[r.mode] }}{% if r.mode == 'sync' and not r.date_column %}<div class="path">без колона за датум</div>{% endif %}</td>
+        <td class="nowrap">{{ r.n_sources|n }}</td>
+        <td class="nowrap">{{ r.n_rows|n if r.mode == 'sync' else '—' }}</td>
+        <td class="nowrap">{{ r.synced_at|dt if r.synced_at else '—' }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="empty">Нема регистри. Администраторот ги додава (или ги внесува со <code>flask seed-registers</code>).</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

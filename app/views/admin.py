@@ -398,6 +398,12 @@ def settings():
                 errors.append(f"{settings_store.LABELS[key]}: внесете број од {lo} до {hi}.")
             else:
                 changes[key] = int(raw)
+        for key in ("periods.ifs_start_month", "periods.gg_start_month", "periods.gg_season_end_month"):
+            raw = (form.get(key.split(".")[1]) or "").strip()
+            if raw and not (raw.isdigit() and 1 <= int(raw) <= 12):
+                errors.append(f"{settings_store.LABELS[key]}: внесете месец од 1 до 12.")
+            else:
+                changes[key] = int(raw) if raw else None
         if not errors:
             changed = settings_store.save(changes, g.user)
             flash("Поставките се зачувани." if changed else "Нема промени.", "success" if changed else "info")

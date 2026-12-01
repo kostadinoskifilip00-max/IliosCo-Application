@@ -56,6 +56,26 @@ def register(app):
         c = reconcile.run(None, build_client(app.config), limit=None, budget_s=None)
         click.echo(" ".join(f"{k}={v}" for k, v in c.items()))
 
+    @app.cli.command("sync-registers")
+    def sync_registers_cmd():
+        """Ги чита сите регистри во режим „синхронизација“ од Drive (на пр. Render Cron Job)."""
+        from . import registers
+        from .google import build_client
+
+        c = registers.sync(None, build_client(app.config), limit=None, budget_s=None)
+        click.echo(" ".join(f"{k}={v}" for k, v in c.items()))
+
+    @app.cli.command("seed-registers")
+    def seed_registers_cmd():
+        """Почетен каталог на регистри од предлогот за Фаза 3 (повторно пуштање не дуплира)."""
+        from . import registers
+
+        for r in registers.seed(None):
+            click.echo(f"{r['name']}: {r['result']}"
+                       + (f" | датум: {r['date_column']}" if r.get("date_column") else "")
+                       + (f" | извори: {r['sources']}" if "sources" in r else "")
+                       + (f" | {'; '.join(r['notes'])}" if r.get("notes") else ""))
+
     @app.cli.command("verify-audit")
     def verify_audit_cmd():
         """Проверка на интегритетот на Audit Trail."""

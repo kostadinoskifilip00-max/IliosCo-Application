@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% set active_module = 'annual_archive' %}
+{% block title %}Годишно затворање {{ report.label }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('registers.archive') }}">Годишна архива</a> / {{ standards[report.standard] }} {{ report.label }}</div>
+    <h1>Извештај за годишно затворање: {{ standards[report.standard] }} {{ report.label }}</h1>
+    <p class="lead">Период {{ report.start }} – {{ report.end }}. Отворените ставки не се архивираат: остануваат видливи и следната година со оригиналниот датум.</p>
+  </div>
+</div>
+{% if report.already_closed %}<div class="callout">Периодот се преклопува со веќе затворениот {{ report.already_closed }}.</div>{% endif %}
+{% if not report.ended %}<div class="callout">Периодот уште не е завршен: затворањето е можно по {{ report.end }}.</div>{% endif %}
+<div class="table-wrap"><table class="table">
+  <thead><tr><th>Регистар</th><th>Записи во периодот</th><th>Без датум</th><th>Датум во иднина</th><th>Отворени ставки</th>{% if report.standard == 'globalgap' %}<th>Надвор од сезона</th>{% endif %}<th>Несинхронизирани извори</th></tr></thead>
+  <tbody>
+  {% for r in report.registers %}
+    {% if r.mode == 'sync' %}
+    <tr><td>{{ r.name }}</td><td>{{ r.rows|n }}</td>
+      <td>{% if r.no_date %}<span class="badge warn">{{ r.no_date|n }}</span>{% else %}0{% endif %}</td>
+      <td>{% if r.future %}<span class="badge warn">{{ r.future|n }}</span>{% else %}0{% endif %}</td>
+      <td>{% if r.no_closed_column %}<span class="muted">нема колона за затворање</span>{% elif r.open %}<span class="badge warn">{{ r.open|n }}</span>{% else %}0{% endif %}</td>
+      {% if report.standard == 'globalgap' %}<td>{% if r.off_season %}<span class="badge warn">{{ r.off_season|n }}</span>{% else %}0{% endif %}</td>{% endif %}
+      <td>{% if r.stale %}<span class="badge crit">{{ r.stale|n }}</span>{% else %}0{% endif %}</td></tr>
+    {% else %}
+    <tr><td>{{ r.name }}</td><td colspan="{{ 6 if report.standard == 'globalgap' else 5 }}" class="muted">Надворешен регистар: не се чита, нема замрзната копија.</td></tr>
+    {% endif %}
+  {% endfor %}
+  </tbody>
+</table></div>
+{% if can('annual_archive', 'approve') and report.ended and not report.already_closed %}
+<form method="post" action="{{ url_for('registers.close') }}" class="form">{{ csrf() }}
+  <input type="hidden" name="standard" value="{{ report.standard }}"><input type="hidden" name="year" value="{{ report.year }}">
+  <div class="field"><label for="note">Белешка за одобрувањето</label><textarea id="note" name="note"></textarea></div>
+  <div class="field"><label><input type="checkbox" name="confirm" value="yes" required> Го одобрувам затворањето на {{ report.label }}. Записите од периодот ќе бидат заклучени.</label></div>
+  <button class="btn" type="submit">Затвори го периодот</button>
+</form>
+{% elif not can('annual_archive', 'approve') %}<p class="muted">Затворањето го одобрува раководството (Management).</p>{% endif %}
+{% endblock %}

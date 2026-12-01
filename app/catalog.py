@@ -50,8 +50,11 @@ MODULES: tuple[Module, ...] = (
         "Стабилен Document ID, верзии, одобрување, датум на стапување во сила и Архива А.")),
     Module("master_mapping", "Master Mapping", "2", "documents", True, "documents.master_mapping", description=(
         "Оперативна мапа само на активните документи, поврзана со оригиналите во Google Drive.")),
-    Module("registers", "Регистри", "3", "documents", description=(
-        "Постојните регистри (EXTERNAL / MIRROR / MIGRATED) со филтри по години и извоз.")),
+    Module("registers", "Регистри", "3", "documents", True, "registers.index", description=(
+        "Постојните регистри (надворешни или синхронизирани од Drive) со филтри по години и извоз.")),
+    # Без група: не е во менито, само дозвола (на пр. здравствени книшки).
+    Module("registers_restricted", "Регистри со ограничен пристап", "3", "restricted", description=(
+        "Право да се гледаат регистрите означени со ограничен пристап.")),
     Module("calendar", "Календар и активности", "4", "operations", description=(
         "Планирани активности генерирани од постојните процедури и планови.")),
     Module("tasks", "Центар за задачи", "4", "operations", description=(
@@ -68,7 +71,7 @@ MODULES: tuple[Module, ...] = (
         "Неусогласености, корективни и превентивни активности и проверка на ефективност.")),
     Module("kpi", "KPI и аналитика", "8", "analysis", description=(
         "KPI пресметани само од реални записи, со методологија и извор.")),
-    Module("annual_archive", "Годишна архива", "3", "analysis", description=(
+    Module("annual_archive", "Годишна архива", "3", "analysis", True, "registers.archive", description=(
         "Затворени години по стандард, годишно затворање со проверки и одобрение.")),
     Module("audit_pack", "Audit Pack", "8", "analysis", description=(
         "Организиран пакет документи и записи за интерен или екстерен аудит.")),
@@ -85,7 +88,7 @@ MODULES: tuple[Module, ...] = (
 MODULES_BY_CODE = {m.code: m for m in MODULES}
 
 # Состојба на изградбата. Фазата е „изградена“ откако корисникот ќе ја одобри.
-PHASE_STATE = {"1": "built", "2": "in_progress"}
+PHASE_STATE = {"1": "built", "2": "in_progress", "3": "in_progress"}
 
 OPERATIONAL = (
     "ifs", "globalgap", "document_control", "master_mapping", "registers", "calendar", "tasks",
@@ -98,6 +101,8 @@ def default_actions(role_code: str, module_code: str) -> set[str]:
     all_actions = set(ACTIONS)
     if role_code == "administrator":
         return all_actions
+    if module_code == "registers_restricted" and role_code not in ("quality_manager",):
+        return set()  # ограничен пристап: по основно само администратор и Quality Manager
     if role_code == "management":
         acts = {"read"}
         if module_code in ("discovery", "annual_archive", "document_control", "capa"):
@@ -107,10 +112,8 @@ def default_actions(role_code: str, module_code: str) -> set[str]:
         return acts
     if role_code == "quality_manager":
         if module_code in OPERATIONAL:
-            acts = {"read", "create", "edit", "approve"}
-            if module_code == "annual_archive":
-                acts.add("archive")
-            return acts
+            # Годишното затворање го одобрува само раководството (одлука од 01.12.2026).
+            return {"read", "create", "edit"} if module_code == "annual_archive" else {"read", "create", "edit", "approve"}
         if module_code == "discovery":
             return {"read", "create", "approve"}
         return {"read"}  # dashboard, users, audit_trail, settings

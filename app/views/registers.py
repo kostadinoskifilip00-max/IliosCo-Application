@@ -1,0 +1,225 @@
+"""ФАЗА 3: регистри (точка 7) и годишна архива (точки 6Б и 8)."""
+from __future__ import annotations
+
+import datetime as dt
+from urllib.parse import quote
+
+from flask import (
+    Blueprint,
+    Response,
+    abort,
+    flash,
+    g,
+    redirect,
+    render_template,
+    request,
+    url_for,
+)
+
+from .. import audit, db, security, timefmt
+from .. import doccontrol as D
+from .. import registers as R
+from ..google import GoogleAuthError
+from .documents import _client
+
+bp = Blueprint("registers", __name__, url_prefix="/registers")
+XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+
+
+def _register(reg_id: int) -> dict:
+    reg = db.fetch_one("SELECT * FROM registers WHERE id = %s", (reg_id,))
+    if not reg:
+        abort(404)
+    if reg["restricted"] and not security.can("registers_restricted", "read"):
+        abort(403)
+    return reg
+
+
+def _filters() -> dict:
+    a = request.args
+    year = a.get("year") or ""
+    this = timefmt.today().year
+    y = {"current": this, "previous": this - 1}.get(year) or (int(year) if year.isdigit() else None)
+
+    def day(key):
+        try:
+            return dt.date.fromisoformat(a.get(key) or "")
+        except ValueError:
+            return None
+    return {"year": y, "year_raw": year, "from": day("from"), "to": day("to"), "status": a.get("status") or "",
+            "responsible": a.get("responsible") or "", "q": (a.get("q") or "").strip(), "nodate": a.get("tab") == "nodate"}
+
+
+@bp.route("/")
+@security.require("registers")
+def index():
+    return render_template("registers/index.html", rows=R.visible_registers(security.can("registers_restricted")),
+                           standards=R.STANDARDS, modes=R.MODES)
+
+
+@bp.route("/new", methods=["GET", "POST"])
+@security.require("registers", "create")
+def new():
+    if request.method == "POST":
+        try:
+            rid = R.save_register(request.form, g.user)
+        except D.DocError as exc:
+            flash(str(exc), "error")
+        else:
+            flash("Регистарот е додаден. Додадете извор (датотека и таб во Drive).", "success")
+            return redirect(url_for("registers.detail", reg_id=rid))
+    return render_template("registers/form.html", reg=None, form=request.form, standards=R.STANDARDS, modes=R.MODES)
+
+
+@bp.route("/<int:reg_id>/edit", methods=["GET", "POST"])
+@security.require("registers", "edit")
+def edit(reg_id: int):
+    reg = _register(reg_id)
+    if request.method == "POST":
+        try:
+            R.save_register(request.form, g.user, reg_id)
+        except D.DocError as exc:
+            flash(str(exc), "error")
+        else:
+            flash("Регистарот е зачуван. Промената на колоните важи од следната синхронизација.", "success")
+            return redirect(url_for("registers.detail", reg_id=reg_id))
+    doc = db.fetch_val("SELECT public_id FROM documents WHERE id = %s", (reg["document_id"],)) if reg["document_id"] else ""
+    return render_template("registers/form.html", reg=reg, form=request.form or {**reg, "document": doc},
+                           standards=R.STANDARDS, modes=R.MODES)
+
+
+@bp.post("/<int:reg_id>/sources")
+@security.require("registers", "edit")
+def add_source(reg_id: int):
+    _register(reg_id)
+    try:
+        R.add_source(reg_id, request.form.get("drive"), request.form.get("sheet_title"),
+                     (request.form.get("header_row") or "").strip() or None, _client())
+    except D.DocError as exc:
+        flash(str(exc), "error")
+    else:
+        flash("Изворот е додаден.", "success")
+    return redirect(url_for("registers.detail", reg_id=reg_id))
+
+
+@bp.route("/<int:reg_id>")
+@security.require("registers")
+def detail(reg_id: int):
+    reg = _register(reg_id)
+    f = _filters()
+    rows = R.records(reg, f)
+    choices = {k: [r[k] for r in db.fetch_all(f"SELECT DISTINCT {k} FROM register_records WHERE register_id = %s "
+                                               f"AND {k} IS NOT NULL ORDER BY 1", (reg_id,))]
+               for k in ("status", "responsible") if reg[f"{k}_column"]}
+    years = [int(r["y"]) for r in db.fetch_all("SELECT DISTINCT extract(year FROM occurred_on) AS y FROM register_records "
+                                               "WHERE register_id = %s AND occurred_on IS NOT NULL ORDER BY 1 DESC", (reg_id,))]
+    return render_template(
+        "registers/detail.html", reg=reg, f=f, rows=rows[:500], total=len(rows), headers=R.headers_of(rows[:500]),
+        choices=choices, years=years, standards=R.STANDARDS, modes=R.MODES,
+        sources=db.fetch_all("SELECT * FROM register_sources WHERE register_id = %s ORDER BY id", (reg_id,)),
+        nodate=db.fetch_val("SELECT count(*) FROM register_records WHERE register_id = %s AND occurred_on IS NULL",
+                            (reg_id,)),
+        notices=db.fetch_all("""SELECT n.*, p.label FROM register_notices n JOIN periods p ON p.id = n.period_id
+                                 WHERE n.register_id = %s AND n.status = 'open' ORDER BY n.id""", (reg_id,)),
+        doc=db.fetch_one("SELECT id, public_id, title FROM documents WHERE id = %s", (reg["document_id"],))
+        if reg["document_id"] else None)
+
+
+@bp.route("/<int:reg_id>/export.xlsx")
+@security.require("registers")
+def export(reg_id: int):
+    reg = _register(reg_id)
+    rows = R.records(reg, _filters())
+    audit.log("register.exported", entity_type="register", entity_id=reg_id, summary=f"{reg['name']}: Excel, {len(rows)} редови",
+              after={k: str(v) for k, v in _filters().items() if v})
+    return Response(R.to_xlsx(reg, rows), mimetype=XLSX_MIME,
+                    headers={"Content-Disposition": f"attachment; filename=register-{reg_id}.xlsx; "
+                                                    f"filename*=UTF-8''{quote(reg['name'][:80])}.xlsx"})
+
+
+# Синхронизацијата само чита од Drive и го освежува огледалото, па ја пушта и ревизорот (читање).
+@bp.post("/sync")
+@security.require("registers")
+def sync():
+    reg_id = request.form.get("register", type=int)
+    try:
+        res = R.sync(g.user, _client(), register_id=reg_id)
+    except (D.DocError, GoogleAuthError) as exc:
+        flash(f"Синхронизацијата не успеа: {exc}", "error")
+    else:
+        flash(f"Синхронизирани извори: {res['sources']}, редови: {res['rows']}."
+              + (f" Со грешка: {res['errors']} (види кај изворите)." if res["errors"] else "")
+              + (f" Нови известувања за затворен период: {res['notices']}." if res["notices"] else "")
+              + (f" Уште {res['left']} извори: кликнете повторно." if res["left"] else ""),
+              "warning" if res["errors"] or res["notices"] or res["left"] else "success")
+    return redirect(url_for("registers.detail", reg_id=reg_id) if reg_id else url_for("registers.index"))
+
+
+@bp.post("/notices/<int:notice_id>/close")
+@security.require("registers", "approve")
+def close_notice(notice_id: int):
+    reg_id = db.fetch_val("SELECT register_id FROM register_notices WHERE id = %s", (notice_id,)) or abort(404)
+    _register(reg_id)
+    try:
+        R.close_notice(notice_id, request.form.get("comment"), g.user)
+    except D.DocError as exc:
+        flash(str(exc), "error")
+    else:
+        flash("Известувањето е затворено.", "success")
+    return redirect(url_for("registers.detail", reg_id=reg_id))
+
+
+# ------------------------------------------------------------------ годишна архива (Архива Б)
+@bp.route("/archive")
+@security.require("annual_archive")
+def archive():
+    periods = db.fetch_all("SELECT p.*, u.full_name AS closed_by_name FROM periods p "
+                           "LEFT JOIN users u ON u.id = p.closed_by ORDER BY p.standard, p.start_date DESC")
+    files = db.fetch_all("""SELECT f.*, r.name, r.restricted FROM register_period_files f
+                              JOIN registers r ON r.id = f.register_id ORDER BY r.name""")
+    ok = security.can("registers_restricted")
+    return render_template("registers/archive.html", periods=periods, standards=R.STANDARDS,
+                           files=[x for x in files if ok or not x["restricted"]], this_year=timefmt.today().year)
+
+
+@bp.route("/archive/prepare")
+@security.require("annual_archive")
+def prepare():
+    standard, year = request.args.get("standard"), request.args.get("year", type=int)
+    if standard not in R.STANDARDS or not year:
+        flash("Изберете стандард и година.", "error")
+        return redirect(url_for("registers.archive"))
+    try:
+        report = R.closing_report(standard, year)
+    except D.DocError as exc:
+        flash(str(exc), "error")
+        return redirect(url_for("registers.archive"))
+    return render_template("registers/closing.html", report=report, standards=R.STANDARDS)
+
+
+@bp.post("/archive/close")
+@security.require("annual_archive", "approve")
+def close():
+    standard, year = request.form.get("standard"), request.form.get("year", type=int)
+    if standard not in R.STANDARDS or not year or request.form.get("confirm") != "yes":
+        flash("Потврдете го затворањето.", "error")
+        return redirect(url_for("registers.archive"))
+    try:
+        R.close_period(standard, year, (request.form.get("note") or "").strip() or None, g.user)
+    except D.DocError as exc:
+        flash(str(exc), "error")
+        return redirect(url_for("registers.prepare", standard=standard, year=year))
+    flash("Периодот е затворен. Редовите се заклучени, а копиите се зачувани.", "success")
+    return redirect(url_for("registers.archive"))
+
+
+@bp.route("/archive/<int:period_id>/<int:reg_id>.xlsx")
+@security.require("annual_archive")
+def frozen(period_id: int, reg_id: int):
+    reg = _register(reg_id)
+    sha = db.fetch_val("SELECT sha256 FROM register_period_files WHERE period_id = %s AND register_id = %s",
+                       (period_id, reg_id)) or abort(404)
+    f = D.stored_file(sha)
+    return Response(bytes(f["content"]), mimetype=XLSX_MIME,
+                    headers={"Content-Disposition": f"attachment; filename=arhiva-{period_id}-{reg_id}.xlsx; "
+                                                    f"filename*=UTF-8''{quote(reg['name'][:80])}.xlsx"})
