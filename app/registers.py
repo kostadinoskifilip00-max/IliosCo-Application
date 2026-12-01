@@ -30,8 +30,10 @@ MODES = {"external": "Надворешен", "sync": "Синхронизациј
 ALL_TABS = "*"
 BATCH = 10
 BUDGET_S = 45.0
-STALE_DAYS = 7
+FRESH_HOURS = 24                        # пред затворање секој извор мора да е успешно синхронизиран во овој рок
 MAX_ROWS, MAX_COLS = 5000, 52
+# Синхронизацијата зема заеднички, а затворањето ексклузивен клуч: не се преклопуваат.
+LOCK_CLASS, LOCK_SOURCE = 7303, 7304
 XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 GSHEET = "application/vnd.google-apps.spreadsheet"
 Err = D.DocError
@@ -50,8 +52,10 @@ def parse_date(text: str | None) -> dt.date | None:
         m = _DMY.match(t)
         if not m:
             return None
+        # Претпоставка: и „/“ се чита дд/мм (македонски формат), никогаш мм/дд.
         d, mo, y = (int(x) for x in m.groups())
-        y += 2000 if y < 100 else 0
+        if y < 100:  # две цифри: 20гг, освен ако би било повеќе од година во иднината
+            y += 2000 if 2000 + y <= timefmt.today().year + 1 else 1900
     try:
         return dt.date(y, mo, d)
     except ValueError:
@@ -90,15 +94,19 @@ def _norm(v) -> str:
     return A.normalize_text(str(v or ""))
 
 
-def _read_tabs(client, src: dict) -> list[tuple[str, list[list[str]]]]:
+def _read_tabs(client, src: dict) -> tuple[list[tuple[str, list[list[str]]]], list[str]]:
+    """Табовите (до MAX_ROWS × MAX_COLS) и проблемите. Преку границата не се сече тивко: се пријавува."""
     meta = client.get_file(src["drive_file_id"])
     if meta.get("trashed"):
         raise Err("Датотеката е во корпата на Drive.")
+    want = src["sheet_title"].strip()
+
+    def wanted(title):
+        return want == ALL_TABS or title.strip() == want
     if meta.get("mimeType") == GSHEET:
-        titles = [t["title"] for t in client.spreadsheet_tabs(src["drive_file_id"])]
-        if src["sheet_title"] != ALL_TABS:
-            titles = [t for t in titles if t == src["sheet_title"]]
-        grids = client.sheet_grids(src["drive_file_id"], titles, max_rows=MAX_ROWS) if titles else {}
+        titles = [t["title"] for t in client.spreadsheet_tabs(src["drive_file_id"]) if wanted(t["title"])]
+        grids = client.sheet_grids(src["drive_file_id"], titles, max_rows=MAX_ROWS + 1, max_col="BA") \
+            if titles else {}  # BA = MAX_COLS + 1: еден ред/колона повеќе за да се открие сечењето
         tabs = [(t, [[c["v"] for c in row] for row in grids.get(t, [])]) for t in titles]
     elif meta.get("mimeType") == XLSX:
         limit = int(settings_store.get("discovery.max_excel_mb") or 15) * 1024 * 1024
@@ -106,14 +114,21 @@ def _read_tabs(client, src: dict) -> list[tuple[str, list[list[str]]]]:
                            read_only=True, data_only=True)
         # Колоните A–AZ како кај Sheets: форматирани празни колони (до XFD) инаку траат минути.
         tabs = [(ws.title, [[M._cell_text(v) for v in row]
-                            for row in ws.iter_rows(max_row=MAX_ROWS, max_col=MAX_COLS, values_only=True)])
-                for ws in wb.worksheets if src["sheet_title"] in (ALL_TABS, ws.title)]
+                            for row in ws.iter_rows(max_row=MAX_ROWS + 1, max_col=MAX_COLS + 1, values_only=True)])
+                for ws in wb.worksheets if wanted(ws.title)]
         wb.close()
     else:
         raise Err(f"Форматот не е поддржан ({meta.get('mimeType')}). Поддржани се Google Sheet и .xlsx.")
-    if src["sheet_title"] != ALL_TABS and not tabs:
-        raise Err(f"Табот „{src['sheet_title']}“ не постои во датотеката.")
-    return tabs
+    if want != ALL_TABS and not tabs:
+        raise Err(f"Табот „{want}“ не постои во датотеката.")
+    problems, out = [], []
+    for title, rows in tabs:
+        if len(rows) > MAX_ROWS:
+            problems.append(f"Табот „{title}“ има повеќе од {MAX_ROWS} реда: прочитани се само првите {MAX_ROWS}.")
+        if any(len(r) > MAX_COLS and (r[MAX_COLS] or "").strip() for r in rows):
+            problems.append(f"Табот „{title}“ има податоци десно од колоната AZ ({MAX_COLS}): тие не се прочитани.")
+        out.append((title, [r[:MAX_COLS] for r in rows[:MAX_ROWS]]))
+    return out, problems
 
 
 def _header_index(rows: list[list[str]], src: dict, reg: dict) -> int | None:
@@ -131,15 +146,20 @@ def _rows(reg: dict, src: dict, tabs) -> tuple[list[dict], int, list[str]]:
     for title, rows in tabs:
         h = _header_index(rows, src, reg)
         if h is None:
-            if src["sheet_title"] != ALL_TABS:  # кај „сите табови“ табовите без заглавие се прескокнуваат
-                problems.append(f"Табот „{title}“: не е пронајдено заглавие"
-                                + (f" со колоната „{reg['date_column']}“." if reg["date_column"] else "."))
+            problems.append(f"Табот „{title}“: не е пронајдено заглавие"
+                            + (f" со колоната „{reg['date_column']}“; табот е прескокнат." if reg["date_column"]
+                               else "; табот е прескокнат."))
             continue
-        headers, seen = [], Counter()
-        for i, c in enumerate(rows[h]):
-            name = (c or "").strip() or f"Колона {i + 1}"
-            seen[name] += 1
-            headers.append(name if seen[name] == 1 else f"{name} ({seen[name]})")
+        # Уникатни имиња на колони (и за ќелиите десно од заглавието), за ниедна вредност да не се изгуби.
+        headers, used = [], set()
+        for i in range(max(len(r) for r in rows[h:])):
+            base = ((rows[h][i] if i < len(rows[h]) else "") or "").strip() or f"Колона {i + 1}"
+            name, n = base, 1
+            while name in used:
+                n += 1
+                name = f"{base} ({n})"
+            used.add(name)
+            headers.append(name)
         idx = {_norm(x): i for i, x in reversed(list(enumerate(headers)))}
         missing = [c for c in (reg["date_column"], reg["status_column"], reg["responsible_column"],
                                reg["closed_column"]) if c and _norm(c) not in idx]
@@ -172,24 +192,48 @@ def _is_open(reg: dict, r: dict) -> bool:
     return bool(reg["closed_column"]) and not r["closed_value"]
 
 
+def label(reg: dict) -> str:
+    """Назив за Audit Trail и пораки: ограничениот регистар (на пр. здравствени книшки) само со број."""
+    return f"Ограничен регистар #{reg['id']}" if reg.get("restricted") and reg.get("id") else reg["name"]
+
+
 def sync_source(src: dict, reg: dict, client) -> dict:
-    """Ги освежува огледалните редови на еден извор. Заклучените (затворен период) не се допираат."""
+    """Ги освежува огледалните редови на еден извор. Заклучените (затворен период) не се допираат.
+
+    Ред од затворен период што не е идентичен со заклучен ред (пренесена ставка што подоцна е
+    затворена, доцна пристигнат или изменет ред) останува во огледалото, означен „надвор од архивата“,
+    и влегува во известувањето: ниеден ред од Drive не исчезнува.
+    """
     try:
-        rows, sparse, problems = _rows(reg, src, _read_tabs(client, src))
+        tabs, problems = _read_tabs(client, src)
+        rows, sparse, more = _rows(reg, src, tabs)
+        problems += more
     except (GoogleApiError, Err) as exc:
         msg = exc.human if isinstance(exc, GoogleApiError) else str(exc)
-        db.execute("UPDATE register_sources SET last_error = %s WHERE id = %s", (msg, src["id"]))
+        # last_synced_at се поместува и при грешка, за неуспешните извори да не ги блокираат другите.
+        db.execute("UPDATE register_sources SET last_synced_at = now(), last_error = %s WHERE id = %s",
+                   (msg, src["id"]))
         return {"error": msg}
     periods = db.fetch_all("SELECT * FROM periods WHERE standard = %s", (reg["standard"],))
-    in_period: dict[int, list[str]] = {p["id"]: [] for p in periods}
+    in_period: dict[int, Counter] = {p["id"]: Counter() for p in periods}
     with db.tx():
+        if not db.fetch_val("SELECT pg_try_advisory_xact_lock_shared(%s, 0)", (LOCK_CLASS,)):
+            return {"error": "Годишно затворање е во тек: синхронизацијата е прескокната, обидете се повторно."}
+        db.execute("SELECT pg_advisory_xact_lock(%s, %s)", (LOCK_SOURCE, src["id"]))
+        locked = {p["id"]: Counter(_fp(x["cells"]) for x in db.fetch_all(
+            "SELECT cells FROM register_records WHERE source_id = %s AND period_id = %s", (src["id"], p["id"])))
+            for p in periods}
+        spare = {k: v.copy() for k, v in locked.items()}
         db.execute("DELETE FROM register_records WHERE source_id = %s AND period_id IS NULL", (src["id"],))
         for r in rows:
             p = next((p for p in periods if r["occurred_on"] and p["start_date"] <= r["occurred_on"] <= p["end_date"]),
                      None)
             if p and not _is_open(reg, r):
-                in_period[p["id"]].append(_fp(r["cells"]))
-                continue
+                fp = _fp(r["cells"])
+                in_period[p["id"]][fp] += 1
+                if spare[p["id"]][fp] > 0:  # ист како заклучен ред: веќе е во архивата
+                    spare[p["id"]][fp] -= 1
+                    continue
             db.execute("""INSERT INTO register_records (register_id, source_id, sheet_title, row_number, cells,
                               occurred_on, status, responsible, closed_value)
                           VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)""",
@@ -197,52 +241,66 @@ def sync_source(src: dict, reg: dict, client) -> dict:
                         r["occurred_on"], r["status"], r["responsible"], r["closed_value"]))
         notices = 0
         for p in periods:
-            locked = Counter(_fp(x["cells"]) for x in db.fetch_all(
-                "SELECT cells FROM register_records WHERE source_id = %s AND period_id = %s", (src["id"], p["id"])))
-            now = Counter(in_period[p["id"]])
-            added, removed = sum((now - locked).values()), sum((locked - now).values())
+            new, gone = in_period[p["id"]] - locked[p["id"]], locked[p["id"]] - in_period[p["id"]]
+            added, removed = sum(new.values()), sum(gone.values())
             if added or removed:
-                notices += _notice(reg, p, f"{src['file_name']}: во Drive има {added} нови или изменети и {removed} "
-                                           f"отстранети или изменети редови од затворениот период {p['label']}. "
-                                           "Замрзнатата копија останува важечка.")
-        db.execute("""UPDATE register_sources SET last_synced_at = now(), last_rows = %s, last_error = %s
-                       WHERE id = %s""", (len(rows), " ".join(problems) or None, src["id"]))
+                state = _fp([sorted(new.items()), sorted(gone.items())])
+                notices += _notice(reg, p, src, state,
+                                   f"{src['file_name']}: во Drive има {added} нови или изменети и {removed} "
+                                   f"отстранети или изменети редови од затворениот период {p['label']}. "
+                                   "Замрзнатата копија останува важечка; новите редови се прикажани како "
+                                   "„надвор од архивата“.")
+        db.execute("""UPDATE register_sources SET last_synced_at = now(), last_rows = %s, last_sparse = %s,
+                             last_error = %s WHERE id = %s""",
+                   (len(rows), sparse, " ".join(problems) or None, src["id"]))
     return {"rows": len(rows), "sparse": sparse, "problems": problems, "notices": notices}
 
 
-def _notice(reg: dict, p: dict, detail: str) -> int:
-    nid = db.fetch_val("""INSERT INTO register_notices (register_id, period_id, detail) VALUES (%s, %s, %s)
-                          ON CONFLICT (register_id, period_id) WHERE status = 'open'
-                          DO UPDATE SET detail = EXCLUDED.detail RETURNING (xmax = 0)""",
-                       (reg["id"], p["id"], detail))
+def _notice(reg: dict, p: dict, src: dict, state: str, detail: str) -> int:
+    """Едно отворено известување по извор и период; затворено не се отвора додека разликата е иста."""
+    last = db.fetch_one("""SELECT status, drive_state FROM register_notices
+                            WHERE register_id = %s AND period_id = %s AND source_id = %s ORDER BY id DESC LIMIT 1""",
+                        (reg["id"], p["id"], src["id"]))
+    if last and last["status"] == "closed" and last["drive_state"] == state:
+        return 0
+    nid = db.fetch_val("""INSERT INTO register_notices (register_id, period_id, source_id, drive_state, detail)
+                          VALUES (%s, %s, %s, %s, %s)
+                          ON CONFLICT (register_id, period_id, source_id) WHERE status = 'open'
+                          DO UPDATE SET detail = EXCLUDED.detail, drive_state = EXCLUDED.drive_state
+                          RETURNING (xmax = 0)""",
+                       (reg["id"], p["id"], src["id"], state, detail))
     if nid:
         audit.log("register.notice_opened", entity_type="register", entity_id=reg["id"],
-                  summary=f"{reg['name']}: промена во затворен период {p['label']}", after={"detail": detail})
+                  summary=f"{label(reg)}: промена во затворен период {p['label']}",
+                  after=None if reg["restricted"] else {"detail": detail})
     return int(bool(nid))
 
 
 def sync(user, client, limit: int | None = BATCH, budget_s: float | None = BUDGET_S,
-         register_id: int | None = None) -> dict:
+         register_id: int | None = None, include_restricted: bool = True) -> dict:
     """Синхронизира до `limit` извори, најпрво најдолго несинхронизираните. None: сите (за Cron)."""
     deadline = time.monotonic() + budget_s if budget_s else None
-    sources = db.fetch_all(
-        """SELECT s.* FROM register_sources s JOIN registers r ON r.id = s.register_id
-            WHERE r.mode = 'sync' AND (%(reg)s::bigint IS NULL OR r.id = %(reg)s)
-            ORDER BY s.last_synced_at NULLS FIRST, s.id LIMIT %(lim)s""", {"reg": register_id, "lim": limit})
+    where = """FROM register_sources s JOIN registers r ON r.id = s.register_id
+                WHERE r.mode = 'sync' AND (%(reg)s::bigint IS NULL OR r.id = %(reg)s) AND (%(rx)s OR NOT r.restricted)"""
+    args = {"reg": register_id, "lim": limit, "rx": include_restricted}
+    total = db.fetch_val(f"SELECT count(*) {where}", args)
+    sources = db.fetch_all(f"SELECT s.* {where} ORDER BY s.last_synced_at NULLS FIRST, s.id LIMIT %(lim)s", args)
     regs = {r["id"]: r for r in db.fetch_all("SELECT * FROM registers")}
-    res = {"sources": 0, "rows": 0, "errors": 0, "notices": 0, "left": 0}
-    for i, src in enumerate(sources):
+    res = {"sources": 0, "rows": 0, "errors": 0, "notices": 0, "left": 0, "messages": []}
+    for src in sources:
         if deadline and time.monotonic() > deadline:
-            res["left"] = len(sources) - i
             break
         r = sync_source(src, regs[src["register_id"]], client)
         res["sources"] += 1
         res["rows"] += r.get("rows", 0)
         res["errors"] += bool(r.get("error") or r.get("problems"))
         res["notices"] += r.get("notices", 0)
+        res["messages"] += [r["error"]] if r.get("error") else r.get("problems", [])
+    res["left"] = total - res["sources"]
     audit.log("registers.synced", entity_type="registers",
               summary=f"Синхронизирани извори: {res['sources']}, редови: {res['rows']}, со грешка: {res['errors']}",
-              after=res, actor=user, actor_label=None if user else "систем")
+              after={k: v for k, v in res.items() if k != "messages"}, actor=user,
+              actor_label=None if user else "систем")
     return res
 
 
@@ -258,7 +316,7 @@ def visible_registers(can_restricted: bool) -> list[dict]:
 
 def records(reg: dict, f: dict) -> list[dict]:
     """Филтри по точка 7. Отворените ставки од претходни години остануваат видливи (точка 30.10)."""
-    where, p = ["x.register_id = %(reg)s"], {"reg": reg["id"]}
+    where, p = ["x.register_id = %(reg)s"], {"reg": reg["id"], "std": reg["standard"]}
     if f.get("nodate"):
         where.append("x.occurred_on IS NULL")
     elif f.get("year"):
@@ -278,7 +336,10 @@ def records(reg: dict, f: dict) -> list[dict]:
         p["q"] = f"%{f['q']}%"
         where.append("x.cells::text ILIKE %(q)s")
     return db.fetch_all(
-        f"""SELECT x.*, s.file_name, s.path, pr.label AS period_label FROM register_records x
+        f"""SELECT x.*, s.file_name, s.path, pr.label AS period_label,
+                   (x.period_id IS NULL AND EXISTS (SELECT 1 FROM periods c WHERE c.standard = %(std)s
+                        AND x.occurred_on BETWEEN c.start_date AND c.end_date)) AS outside_archive
+              FROM register_records x
               JOIN register_sources s ON s.id = x.source_id LEFT JOIN periods pr ON pr.id = x.period_id
              WHERE {' AND '.join(where)} ORDER BY x.occurred_on NULLS LAST, s.id, x.sheet_title, x.row_number""", p)
 
@@ -289,7 +350,8 @@ def headers_of(rows: list[dict]) -> list[str]:
 
 def to_xlsx(reg: dict, rows: list[dict]) -> bytes:
     buf = io.BytesIO()
-    wb = xlsxwriter.Workbook(buf, {"in_memory": True, "strings_to_urls": False})
+    # Текстот од Drive останува текст: „=…“ не смее да стане формула во извозот ни во архивата.
+    wb = xlsxwriter.Workbook(buf, {"in_memory": True, "strings_to_urls": False, "strings_to_formulas": False})
     head = wb.add_format({"bold": True, "bg_color": "#E8F3E3", "border": 1, "text_wrap": True, "valign": "top"})
     ws = wb.add_worksheet("Записи")
     cols = headers_of(rows)
@@ -319,7 +381,7 @@ def closing_report(standard: str, year: int) -> dict:
     regs, total = [], Counter()
     for reg in db.fetch_all("SELECT * FROM registers WHERE standard = %s ORDER BY name", (standard,)):
         if reg["mode"] != "sync":
-            regs.append({"id": reg["id"], "name": reg["name"], "mode": reg["mode"]})
+            regs.append({"id": reg["id"], "name": reg["name"], "mode": reg["mode"], "restricted": reg["restricted"]})
             continue
         rows = db.fetch_all("SELECT occurred_on, closed_value FROM register_records WHERE register_id = %s",
                             (reg["id"],))
@@ -332,37 +394,58 @@ def closing_report(standard: str, year: int) -> dict:
              "open": sum(_is_open(reg, r) for r in rows if r["occurred_on"] and r["occurred_on"] <= end),
              "off_season": sum(_off_season(r["occurred_on"], standard) for r in in_p),
              "stale": sum(1 for s in srcs if s["last_error"] or not s["last_synced_at"]
-                          or (timefmt.today() - s["last_synced_at"].date()).days > STALE_DAYS)}
+                          or s["last_synced_at"] < dt.datetime.now(dt.UTC) - dt.timedelta(hours=FRESH_HOURS))}
         total.update(c)
-        regs.append({"id": reg["id"], "name": reg["name"], "mode": "sync", **c,
+        regs.append({"id": reg["id"], "name": reg["name"], "mode": "sync", "restricted": reg["restricted"], **c,
                      "no_closed_column": not reg["closed_column"]})
     return {"standard": standard, "year": year, "label": label, "start": start.isoformat(), "end": end.isoformat(),
             "ended": end < today, "already_closed": overlap["label"] if overlap else None,
             "registers": regs, "totals": dict(total)}
 
 
+def redacted(report: dict) -> dict:
+    """Извештај без називите на ограничените регистри (за Audit Trail и корисници без право)."""
+    return {**report, "registers": [{**r, "name": label(r)} for r in report["registers"]]}
+
+
 def close_period(standard: str, year: int, note: str | None, user) -> int:
     """Затворање по одобрение: замрзната xlsx копија по регистар и заклучени редови."""
-    report = closing_report(standard, year)
-    if report["already_closed"]:
-        raise Err(f"Периодот се преклопува со веќе затворениот {report['already_closed']}.")
-    if not report["ended"]:
-        raise Err(f"Периодот {report['label']} уште не е завршен (до {timefmt.fmt_date(dt.date.fromisoformat(report['end']))}).")
-    start, end = dt.date.fromisoformat(report["start"]), dt.date.fromisoformat(report["end"])
-    with db.tx():
-        pid = db.fetch_val("""INSERT INTO periods (standard, label, start_date, end_date, report, note, closed_by)
-                              VALUES (%s, %s, %s, %s, %s, %s, %s) RETURNING id""",
-                           (standard, report["label"], start, end, db.jsonb(report), note, D._uid(user)))
-        for reg in db.fetch_all("SELECT * FROM registers WHERE standard = %s AND mode = 'sync'", (standard,)):
-            rows = [r for r in records(reg, {"from": start, "to": end}) if not _is_open(reg, r)]
-            if not rows:
-                continue
-            digest = D.store_file(to_xlsx(reg, rows), XLSX, user)
-            db.execute("INSERT INTO register_period_files (period_id, register_id, sha256, row_count) "
-                       "VALUES (%s, %s, %s, %s)", (pid, reg["id"], digest, len(rows)))
-            db.execute("UPDATE register_records SET period_id = %s WHERE id = ANY(%s)", (pid, [r["id"] for r in rows]))
-        audit.log("period.closed", entity_type="period", entity_id=pid,
-                  summary=f"{STANDARDS[standard]} {report['label']}: затворен период", after=report, actor=user)
+    try:
+        with db.tx():
+            # Ексклузивно: ниедна синхронизација не ги менува редовите додека се замрзнуваат.
+            db.execute("SELECT pg_advisory_xact_lock(%s, 0)", (LOCK_CLASS,))
+            report = closing_report(standard, year)
+            if report["already_closed"]:
+                raise Err(f"Периодот се преклопува со веќе затворениот {report['already_closed']}.")
+            if not report["ended"]:
+                raise Err(f"Периодот {report['label']} уште не е завршен "
+                          f"(до {timefmt.fmt_date(dt.date.fromisoformat(report['end']))}).")
+            if report["totals"].get("stale"):
+                raise Err(f"Пред затворањето секој извор мора да е успешно синхронизиран во последните {FRESH_HOURS} "
+                          f"часа, без грешка: {report['totals']['stale']} извори не се. Синхронизирајте и проверете "
+                          "ги грешките кај изворите.")
+            start, end = dt.date.fromisoformat(report["start"]), dt.date.fromisoformat(report["end"])
+            pid = db.fetch_val("""INSERT INTO periods (standard, label, start_date, end_date, report, note, closed_by)
+                                  VALUES (%s, %s, %s, %s, %s, %s, %s) RETURNING id""",
+                               (standard, report["label"], start, end, db.jsonb(redacted(report)), note,
+                                D._uid(user)))
+            for reg in db.fetch_all("SELECT * FROM registers WHERE standard = %s AND mode = 'sync'", (standard,)):
+                rows = [r for r in records(reg, {"from": start, "to": end}) if not _is_open(reg, r)]
+                if not rows:
+                    continue
+                digest = D.store_file(to_xlsx(reg, rows), XLSX, user)
+                db.execute("INSERT INTO register_period_files (period_id, register_id, sha256, row_count) "
+                           "VALUES (%s, %s, %s, %s)", (pid, reg["id"], digest, len(rows)))
+                n = db.execute("UPDATE register_records SET period_id = %s WHERE id = ANY(%s) AND period_id IS NULL",
+                               (pid, [r["id"] for r in rows]))
+                if n != len(rows):
+                    raise Err(f"Затворањето е прекинато: {label(reg)} се промени за време на затворањето "
+                              f"({n} од {len(rows)} редови). Обидете се повторно.")
+            audit.log("period.closed", entity_type="period", entity_id=pid,
+                      summary=f"{STANDARDS[standard]} {report['label']}: затворен период", after=redacted(report),
+                      actor=user)
+    except psycopg.errors.UniqueViolation as exc:
+        raise Err("Периодот е веќе затворен (го затвори друг корисник во меѓувреме).") from exc
     return pid
 
 
@@ -400,15 +483,25 @@ def save_register(form, user, reg_id: int | None = None) -> int:
         with db.tx():
             if reg_id:
                 before = db.fetch_one("SELECT * FROM registers WHERE id = %s", (reg_id,))
+                if before["standard"] != standard and db.fetch_val(
+                        "SELECT 1 FROM register_records WHERE register_id = %s AND period_id IS NOT NULL LIMIT 1",
+                        (reg_id,)):
+                    raise Err("Стандардот не може да се смени: регистарот има заклучени редови од затворен период.")
                 db.execute(f"UPDATE registers SET {', '.join(f'{k} = %({k})s' for k in vals)} WHERE id = %(id)s",
                            {**vals, "id": reg_id})
                 b, a = audit.diff({k: before[k] for k in vals}, vals)
-                audit.log("register.updated", entity_type="register", entity_id=reg_id, summary=name, before=b, after=a)
+                hide = before["restricted"] or vals["restricted"]
+                audit.log("register.updated", entity_type="register", entity_id=reg_id,
+                          summary=label({**vals, "id": reg_id, "restricted": hide}),
+                          before={k: v for k, v in b.items() if k != "name"} if hide else b,
+                          after={k: v for k, v in a.items() if k != "name"} if hide else a)
             else:
                 reg_id = db.fetch_val(
                     f"INSERT INTO registers ({', '.join(vals)}, created_by) VALUES "
                     f"({', '.join(f'%({k})s' for k in vals)}, %(uid)s) RETURNING id", {**vals, "uid": D._uid(user)})
-                audit.log("register.created", entity_type="register", entity_id=reg_id, summary=name, after=vals)
+                shown = {**vals, "id": reg_id}
+                audit.log("register.created", entity_type="register", entity_id=reg_id, summary=label(shown),
+                          after={**vals, "name": label(shown)})
     except psycopg.errors.UniqueViolation as exc:
         raise Err(f"Регистар со називот „{name}“ веќе постои.") from exc
     return reg_id
@@ -421,21 +514,24 @@ def add_source(reg_id: int, drive_ref: str, sheet_title: str, header_row, client
     tab = (sheet_title or "").strip() or ALL_TABS
     if header_row and not (str(header_row).isdigit() and 1 <= int(header_row) <= 100):
         raise Err("Редот со заглавија мора да е број од 1 до 100.")
-    other = db.fetch_one("""SELECT r.name FROM register_sources s JOIN registers r ON r.id = s.register_id
+    other = db.fetch_one("""SELECT r.name, r.restricted FROM register_sources s JOIN registers r ON r.id = s.register_id
                              WHERE s.drive_file_id = %s AND (s.sheet_title = %s OR %s = '*' OR s.sheet_title = '*')""",
                          (fid, tab, tab))
     if other:  # точка 30.2: еден таб е извор на само еден регистар
-        raise Err(f"Овој таб веќе е извор на регистарот „{other['name']}“. Паралелни регистри не се дозволени.")
+        raise Err(("Овој таб веќе е извор на друг регистар" if other["restricted"]
+                   else f"Овој таб веќе е извор на регистарот „{other['name']}“") + ". Паралелни регистри не се дозволени.")
     try:
         meta = client.get_file(fid)
     except GoogleApiError as exc:
         raise Err(f"Датотеката не може да се отвори: {exc.human}") from exc
+    reg = db.fetch_one("SELECT id, name, restricted FROM registers WHERE id = %s", (reg_id,))
     with db.tx():
         sid = db.fetch_val("""INSERT INTO register_sources (register_id, drive_file_id, file_name, sheet_title, header_row)
                               VALUES (%s, %s, %s, %s, %s) RETURNING id""",
                            (reg_id, fid, meta.get("name") or fid, tab, int(header_row) if header_row else None))
         audit.log("register.source_added", entity_type="register", entity_id=reg_id,
-                  summary=f"{meta.get('name')} / {tab}", after={"drive_file_id": fid, "sheet_title": tab})
+                  summary=label(reg) if reg["restricted"] else f"{meta.get('name')} / {tab}",
+                  after={"drive_file_id": fid, "sheet_title": tab})
     return sid
 
 
@@ -580,7 +676,8 @@ def seed(user) -> list[dict]:
                                   header_row) VALUES (%s, %s, %s, %s, %s, %s) ON CONFLICT DO NOTHING""",
                            (rid, item["drive_file_id"], item["name"], item["path"], tab,
                             int(hr) if hr and tab != ALL_TABS else None))
-            audit.log("register.created", entity_type="register", entity_id=rid, summary=f"{name} (почетен каталог)",
+            audit.log("register.created", entity_type="register", entity_id=rid,
+                      summary=f"{label({'id': rid, 'name': name, 'restricted': restricted})} (почетен каталог)",
                       after={"mode": mode, "date_column": date_col, "sources": len(found), "notes": notes},
                       actor=user, actor_label=None if user else "систем")
         out.append({"name": name, "result": MODES[mode], "date_column": date_col, "sources": len(found),

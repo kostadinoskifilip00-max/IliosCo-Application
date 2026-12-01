@@ -63,7 +63,9 @@ def register(app):
         from .google import build_client
 
         c = registers.sync(None, build_client(app.config), limit=None, budget_s=None)
-        click.echo(" ".join(f"{k}={v}" for k, v in c.items()))
+        click.echo(" ".join(f"{k}={v}" for k, v in c.items() if k != "messages"))
+        for m in dict.fromkeys(c["messages"]):
+            click.echo(f"  ! {m}")
 
     @app.cli.command("seed-registers")
     def seed_registers_cmd():

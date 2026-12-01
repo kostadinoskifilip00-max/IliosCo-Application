@@ -27,6 +27,7 @@
     <tr><td>{{ r.name }}</td><td colspan="{{ 6 if report.standard == 'globalgap' else 5 }}" class="muted">Надворешен регистар: не се чита, нема замрзната копија.</td></tr>
     {% endif %}
   {% endfor %}
+  {% if hidden %}<tr><td colspan="{{ 7 if report.standard == 'globalgap' else 6 }}" class="muted">{{ hidden|n }} ограничени регистри (видливи само со посебна дозвола).</td></tr>{% endif %}
   </tbody>
 </table></div>
 {% if can('annual_archive', 'approve') and report.ended and not report.already_closed %}

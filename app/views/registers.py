@@ -35,11 +35,15 @@ def _register(reg_id: int) -> dict:
     return reg
 
 
+def _valid_year(value) -> bool:
+    return str(value or "").isascii() and str(value).isdigit() and 2000 <= int(value) <= 2100
+
+
 def _filters() -> dict:
     a = request.args
     year = a.get("year") or ""
     this = timefmt.today().year
-    y = {"current": this, "previous": this - 1}.get(year) or (int(year) if year.isdigit() else None)
+    y = {"current": this, "previous": this - 1}.get(year) or (int(year) if _valid_year(year) else None)
 
     def day(key):
         try:
@@ -130,7 +134,7 @@ def detail(reg_id: int):
 def export(reg_id: int):
     reg = _register(reg_id)
     rows = R.records(reg, _filters())
-    audit.log("register.exported", entity_type="register", entity_id=reg_id, summary=f"{reg['name']}: Excel, {len(rows)} редови",
+    audit.log("register.exported", entity_type="register", entity_id=reg_id, summary=f"{R.label(reg)}: Excel, {len(rows)} редови",
               after={k: str(v) for k, v in _filters().items() if v})
     return Response(R.to_xlsx(reg, rows), mimetype=XLSX_MIME,
                     headers={"Content-Disposition": f"attachment; filename=register-{reg_id}.xlsx; "
@@ -142,13 +146,18 @@ def export(reg_id: int):
 @security.require("registers")
 def sync():
     reg_id = request.form.get("register", type=int)
+    if reg_id:
+        _register(reg_id)  # ограничен регистар: само со право registers_restricted
     try:
-        res = R.sync(g.user, _client(), register_id=reg_id)
+        res = R.sync(g.user, _client(), register_id=reg_id,
+                     include_restricted=security.can("registers_restricted"))
     except (D.DocError, GoogleAuthError) as exc:
         flash(f"Синхронизацијата не успеа: {exc}", "error")
     else:
+        msgs = list(dict.fromkeys(res["messages"]))
         flash(f"Синхронизирани извори: {res['sources']}, редови: {res['rows']}."
-              + (f" Со грешка: {res['errors']} (види кај изворите)." if res["errors"] else "")
+              + (f" Со грешка: {res['errors']} (види кај изворите): " + " ".join(msgs[:3])
+                 + (f" … и уште {len(msgs) - 3}." if len(msgs) > 3 else "") if res["errors"] else "")
               + (f" Нови известувања за затворен период: {res['notices']}." if res["notices"] else "")
               + (f" Уште {res['left']} извори: кликнете повторно." if res["left"] else ""),
               "warning" if res["errors"] or res["notices"] or res["left"] else "success")
@@ -185,27 +194,31 @@ def archive():
 @bp.route("/archive/prepare")
 @security.require("annual_archive")
 def prepare():
-    standard, year = request.args.get("standard"), request.args.get("year", type=int)
-    if standard not in R.STANDARDS or not year:
-        flash("Изберете стандард и година.", "error")
+    standard, year = request.args.get("standard"), request.args.get("year")
+    if standard not in R.STANDARDS or not _valid_year(year):
+        flash("Изберете стандард и година (2000–2100).", "error")
         return redirect(url_for("registers.archive"))
     try:
-        report = R.closing_report(standard, year)
+        report = R.closing_report(standard, int(year))
     except D.DocError as exc:
         flash(str(exc), "error")
         return redirect(url_for("registers.archive"))
-    return render_template("registers/closing.html", report=report, standards=R.STANDARDS)
+    # Без право за ограничени регистри: само нивниот број, без називи и бројки.
+    hidden = 0 if security.can("registers_restricted") else sum(r["restricted"] for r in report["registers"])
+    if hidden:
+        report = {**report, "registers": [r for r in report["registers"] if not r["restricted"]]}
+    return render_template("registers/closing.html", report=report, standards=R.STANDARDS, hidden=hidden)
 
 
 @bp.post("/archive/close")
 @security.require("annual_archive", "approve")
 def close():
-    standard, year = request.form.get("standard"), request.form.get("year", type=int)
-    if standard not in R.STANDARDS or not year or request.form.get("confirm") != "yes":
+    standard, year = request.form.get("standard"), request.form.get("year")
+    if standard not in R.STANDARDS or not _valid_year(year) or request.form.get("confirm") != "yes":
         flash("Потврдете го затворањето.", "error")
         return redirect(url_for("registers.archive"))
     try:
-        R.close_period(standard, year, (request.form.get("note") or "").strip() or None, g.user)
+        R.close_period(standard, int(year), (request.form.get("note") or "").strip() or None, g.user)
     except D.DocError as exc:
         flash(str(exc), "error")
         return redirect(url_for("registers.prepare", standard=standard, year=year))

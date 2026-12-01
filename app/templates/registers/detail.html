@@ -60,7 +60,8 @@
       <tr>
         <td class="nowrap">{{ r.occurred_on|d if r.occurred_on else 'без датум' }}
           {% if r.period_label %}<div><span class="badge plain">заклучено {{ r.period_label }}</span></div>{% endif %}
-          {% if f.year and r.occurred_on and r.occurred_on.year < f.year %}<div><span class="badge warn">отворено, пренесено</span></div>{% endif %}</td>
+          {% if f.year and r.occurred_on and r.occurred_on.year < f.year %}<div><span class="badge warn">отворено, пренесено</span></div>{% endif %}
+          {% if r.outside_archive and (not reg.closed_column or r.closed_value) %}<div><span class="badge warn">надвор од архивата</span></div>{% endif %}</td>
         <td class="path">{{ r.file_name }} / {{ r.sheet_title }} / ред {{ r.row_number }}</td>
         {% for h in headers %}<td>{{ cells.get(h, '') }}</td>{% endfor %}
       </tr>
@@ -80,7 +81,7 @@
     {% for s in sources %}
       <tr><td>{{ s.file_name }}{% if s.path %}<div class="path">{{ s.path }}</div>{% endif %}</td>
         <td>{{ 'сите табови' if s.sheet_title == '*' else s.sheet_title }}</td><td>{{ s.header_row or 'автоматски' }}</td>
-        <td>{{ s.last_synced_at|dt if s.last_synced_at else '—' }}{% if s.last_rows is not none %}, {{ s.last_rows|n }} редови{% endif %}
+        <td>{{ s.last_synced_at|dt if s.last_synced_at else '—' }}{% if s.last_rows is not none %}, {{ s.last_rows|n }} редови{% endif %}{% if s.last_sparse %}, {{ s.last_sparse|n }} реда со една ќелија (не се записи){% endif %}
           {% if s.last_error %}<div><span class="badge crit">{{ s.last_error }}</span></div>{% endif %}</td></tr>
     {% else %}
       <tr><td colspan="4" class="empty">Нема извор.</td></tr>
