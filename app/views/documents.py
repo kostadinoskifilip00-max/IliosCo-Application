@@ -18,7 +18,7 @@ from flask import (
     url_for,
 )
 
-from .. import audit, db, security
+from .. import audit, db, reconcile, security
 from .. import doccontrol as D
 from ..google import GoogleAuthError, build_client
 
@@ -247,6 +247,42 @@ def import_from_discovery():
         summary[c["state"]] = summary.get(c["state"], 0) + 1
     return render_template("documents/import.html", run=run, cands=cands, summary=summary,
                            states=D.IMPORT_STATES, active_module="document_control")
+
+
+@bp.route("/changes")
+@security.require("document_control")
+def changes():
+    last = db.fetch_one("SELECT * FROM reconcile_runs ORDER BY id DESC LIMIT 1")
+    return render_template("documents/changes.html", rows=reconcile.open_notices(), kinds=reconcile.KINDS,
+                           last=last, active_module="document_control")
+
+
+# Проверката само чита од Drive и запишува што видела, па ја пушта и ревизорот (читање);
+# затворањето е одлука дека промената е во ред, како одобрување.
+@bp.post("/changes/run")
+@security.require("document_control")
+def changes_run():
+    try:
+        c = reconcile.run(g.user, _client())
+    except D.DocError as exc:
+        flash(str(exc), "error")
+    else:
+        flash(f"Проверени {c['checked']} од {c['total']} датотеки во сила. Нови известувања: {c['new_notices']}."
+              + (f" Привремени грешки кај Google: {c['error']}." if c["error"] else ""),
+              "warning" if c["new_notices"] or c["error"] else "success")
+    return redirect(url_for("documents.changes"))
+
+
+@bp.post("/changes/<int:notice_id>/close")
+@security.require("document_control", "approve")
+def changes_close(notice_id: int):
+    try:
+        reconcile.close_notice(notice_id, request.form.get("comment"), g.user)
+    except D.DocError as exc:
+        flash(str(exc), "error")
+    else:
+        flash("Известувањето е затворено.", "success")
+    return redirect(url_for("documents.changes"))
 
 
 @bp.route("/archive")

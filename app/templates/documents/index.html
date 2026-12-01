@@ -10,6 +10,7 @@
   </div>
   <div class="actions">
     <a class="btn btn-secondary" href="{{ url_for('documents.archive') }}">Архива А</a>
+    <a class="btn btn-secondary" href="{{ url_for('documents.changes') }}">Промени во Drive</a>
     {% if can('master_mapping') %}<a class="btn btn-secondary" href="{{ url_for('documents.master_mapping') }}">Master Mapping</a>{% endif %}
     {% if can('document_control', 'create') %}
     <a class="btn {{ 'btn-secondary' if not counts.all else '' }}" href="{{ url_for('documents.new') }}">Нов документ</a>
