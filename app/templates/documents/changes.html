@@ -13,7 +13,7 @@
   </div>
 </div>
 
-<p class="muted small">{% if last %}Последна проверка: {{ last.started_at|dt }}, проверени {{ (last.counts.checked or 0)|n }} од {{ (last.counts.total or 0)|n }} датотеки{% if last.error %}. <strong>{{ last.error }}</strong>{% endif %}.{% else %}Сè уште нема проверка.{% endif %}</p>
+<p class="muted small">{% if last and not last.finished_at %}Последната проверка ({{ last.started_at|dt }}) не е завршена: сè уште трае или процесот е прекинат.{% elif last %}Последна проверка: {{ last.started_at|dt }}, проверени {{ (last.counts.checked or 0)|n }} од {{ (last.counts.total or 0)|n }} датотеки{% if last.error %}. <strong>{{ last.error }}</strong>{% endif %}.{% else %}Сè уште нема проверка.{% endif %}</p>
 
 <div class="table-wrap">
   <table class="table">

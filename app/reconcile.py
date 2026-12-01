@@ -20,6 +20,7 @@ KINDS = {
     "missing": "Избришана, во корпа или без пристап",
     "unknown": "Не може да се утврди дали е изменета",
 }
+_NO_ACCESS = {"insufficientFilePermissions", "forbidden", "appNotAuthorizedToFile", "notFound"}
 
 _FILES_SQL = """
 SELECT f.*, v.document_id, v.version_label, d.public_id,
@@ -52,8 +53,9 @@ def check_file(f: dict, base: dict, client) -> tuple[dict[str, str], str | None,
     try:
         meta = client.get_file(f["drive_file_id"])
     except GoogleApiError as exc:
-        # 403/404: датотеката ја нема за апликацијата; останатото е привремено и не е наод.
-        return {"missing" if exc.status in (403, 404) else "error": exc.human}, None, {}
+        # 404 или 403 за пристап до датотеката: ја нема. Квота, исклучен API и сл. се привремени, не наод.
+        gone = exc.status == 404 or (exc.status == 403 and exc.reason in _NO_ACCESS)
+        return {"missing" if gone else "error": exc.human}, None, {}
     seen = {"name": meta.get("name"), "parents": meta.get("parents") or [], "md5": meta.get("md5Checksum"),
             "drive_revision_id": meta.get("headRevisionId"),
             "drive_modified_at": D._parse_time(meta.get("modifiedTime"))}
@@ -65,6 +67,8 @@ def check_file(f: dict, base: dict, client) -> tuple[dict[str, str], str | None,
         later = D._later_use({"document_id": f["document_id"], "id": f["document_version_id"]}, f["drive_file_id"])
         if later:
             note = f"Изменета за верзијата {later}, која е во подготовка."
+            # Отпечатокот останува стариот: ако нацртот се откаже, промената мора да се пријави.
+            seen.update({k: base[k] for k in ("md5", "drive_revision_id", "drive_modified_at")})
         else:
             found["content_changed"] = (f"Содржината во Drive е изменета (последна измена "
                                         f"{meta.get('modifiedTime') or '—'}), а во апликацијата во сила е "
@@ -89,8 +93,13 @@ def _notify(f: dict, kind: str, detail: str, run_id: int, repeated: bool) -> boo
         return False
     if repeated:                         # истиот наод веќе бил пријавен и затворен
         return False
+    # Паралелна проверка можеби веќе го отворила истото известување.
     nid = db.fetch_val("""INSERT INTO reconcile_notices (document_file_id, kind, detail, first_run_id, last_run_id)
-                          VALUES (%s, %s, %s, %s, %s) RETURNING id""", (f["id"], kind, detail, run_id, run_id))
+                          VALUES (%s, %s, %s, %s, %s)
+                          ON CONFLICT (document_file_id, kind) WHERE status = 'open' DO NOTHING RETURNING id""",
+                       (f["id"], kind, detail, run_id, run_id))
+    if nid is None:
+        return False
     audit.log("reconcile.notice_opened", entity_type="document", entity_id=f["document_id"],
               summary=f"{f['public_id']}: {KINDS[kind]}", after={"notice_id": nid, "detail": detail,
                                                                   "drive_file_id": f["drive_file_id"]})
@@ -124,9 +133,13 @@ def run(user, client, limit: int | None = BATCH, budget_s: float | None = BUDGET
                         counts["new_notices"] += _notify(f, kind, detail, run_id, repeated)
             counts["checked"] += 1
             counts["unchanged"] += not found
-    except Exception as exc:
-        db.execute("UPDATE reconcile_runs SET finished_at = now(), counts = %s, error = %s WHERE id = %s",
-                   (db.jsonb(counts), f"Прекинато: {exc}", run_id))
+    except BaseException as exc:          # и SIGTERM/KeyboardInterrupt: проверката не смее да остане „отворена“
+        with db.tx():
+            db.execute("UPDATE reconcile_runs SET finished_at = now(), counts = %s, error = %s WHERE id = %s",
+                       (db.jsonb(counts), f"Прекинато: {exc or exc.__class__.__name__}", run_id))
+            audit.log("reconcile.interrupted", entity_type="reconcile_run", entity_id=run_id,
+                      summary=f"Проверката е прекината по {counts['checked']} датотеки: {exc or exc.__class__.__name__}",
+                      after=counts, actor=user, actor_label=None if user else "систем")
         raise
     counts["total"] = db.fetch_val(f"SELECT count(*) FROM ({_FILES_SQL}) x") or 0
     with db.tx():

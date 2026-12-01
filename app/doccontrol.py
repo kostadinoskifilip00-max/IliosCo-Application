@@ -268,19 +268,24 @@ def import_candidates(run_id: int) -> list[dict]:
         c["match_label"] = MATCH_SHORT.get(r["match_status"], r["match_status"])
         out.append(c)
     # Ист код или иста датотека во повеќе редови: избор е само најсигурно поврзаниот ред.
+    # Ист документ во двете листи (IFS и GlobalG.A.P.): еден документ за двата стандарди, по редот од IFS.
     for field, dup_state in (("code", "duplicate_row"), ("matched_drive_file_id", "duplicate_file")):
         best: dict[str, tuple] = {}
+        sources: dict[str, set] = {}
         for c in out:
             key = (c[field] or "").strip().upper()
             if c["state"] != "ready" or not key:
                 continue
-            rank = (_MATCH_RANK.get(c["match_status"], 9), c["sheet_title"], c["row_number"])
+            sources.setdefault(key, set()).add(c["source"])
+            rank = (_MATCH_RANK.get(c["match_status"], 9), c["source"] != "ifs", c["sheet_title"], c["row_number"])
             if key not in best or rank < best[key][0]:
                 best[key] = (rank, c)
         for c in out:
             key = (c[field] or "").strip().upper()
             if c["state"] == "ready" and key and best[key][1] is not c:
                 c["state"] = dup_state
+            elif c["state"] == "ready" and key and len(sources[key]) > 1:
+                c["both_sources"] = True
     for c in out:
         c["state_label"] = IMPORT_STATES[c["state"]]
         c["preselect"] = c["state"] == "ready" and c["match_status"] in ("link", "code")
@@ -314,7 +319,8 @@ def import_rows(run_id: int, keys: list[str], user) -> list[dict]:
                     "VALUES (%s, %s, %s, %s, %s) RETURNING id, public_id",
                     ((c["code"] or "").strip() or None, (c["title"] or c["file_name"]).strip(),
                      (c["doc_type"] or "").strip() or None,
-                     normalize_standard(c["standard"]) or c["source"], _uid(user)))
+                     "both" if c.get("both_sources") else normalize_standard(c["standard"]) or c["source"],
+                     _uid(user)))
                 label = (c["version"] or "").strip() or "без ознака"
                 note = f"Преземено од Master Mapping ({c['sheet_title']}, ред {c['row_number']}), Discovery бр. {run_id}."
                 vid = db.fetch_val(

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from collections import Counter
+
 from flask import Blueprint, current_app, render_template
 
 from .. import db, security, settings_store
@@ -22,12 +24,14 @@ def index():
     )
     settings = settings_store.get_all()
     stats = (latest or {}).get("stats") or {}
-    mapping = stats.get("mapping") or {}
-    match = mapping.get("match") or {}
+    # Збир на сите Master Mapping извори (IFS + GlobalG.A.P.); старите извештаи имаат само „mapping“.
+    sources = list((stats.get("mappings") or {}).values()) or [stats.get("mapping") or {}]
+    match = sum((Counter(m.get("match") or {}) for m in sources), Counter())
+    mapping = {**(stats.get("mapping") or {}), "rows": sum(m.get("rows") or 0 for m in sources), "match": dict(match)}
     mapped = sum(match.get(k, 0) for k in ("link", "code", "title"))
     kinds = sorted(((KIND_LABELS.get(k, k), n) for k, n in (stats.get("by_kind") or {}).items() if k != "folder"),
                    key=lambda kv: -kv[1])
-    total_rows = mapping.get("rows") or 0
+    total_rows = mapping["rows"]
     coverage = []
     if total_rows:
         x = 0.0

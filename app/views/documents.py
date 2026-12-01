@@ -266,6 +266,8 @@ def changes_run():
         c = reconcile.run(g.user, _client())
     except D.DocError as exc:
         flash(str(exc), "error")
+    except GoogleAuthError as exc:
+        flash(f"Проверката е прекината: врската со Google не успеа ({exc}). Обидете се повторно.", "error")
     else:
         flash(f"Проверени {c['checked']} од {c['total']} датотеки во сила. Нови известувања: {c['new_notices']}."
               + (f" Привремени грешки кај Google: {c['error']}." if c["error"] else ""),

@@ -42,6 +42,7 @@ ACTION_LABELS = {
     "reconcile.completed": "Проверка на документите во сила со Drive",
     "reconcile.notice_opened": "Известување: документ во сила е сменет во Drive",
     "reconcile.notice_closed": "Затворено известување за промена во Drive",
+    "reconcile.interrupted": "Прекината проверка на документите во сила",
     "discovery.exported": "Извезен интеграциски извештај",
     "audit.verified": "Проверка на интегритет на Audit Trail",
     "system.bootstrap_admin": "Создаден почетен администратор",

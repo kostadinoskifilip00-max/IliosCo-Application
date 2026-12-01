@@ -269,7 +269,9 @@ class Engine:
                                   f"Датотеката од Поставки не е достапна: {exc.human}", [mm_id])
                     return
         else:
-            cands = [i for i in self._files() if M.is_mapping_candidate(i["name"], i["kind"])]
+            # Табела што е веќе избрана за друг извор (на пр. GlobalG.A.P.) не е кандидат.
+            cands = [i for i in self._files() if M.is_mapping_candidate(i["name"], i["kind"])
+                     and i["drive_file_id"] not in self.mapping_file_ids]
             if not cands:
                 self.mapping_infos[source] = {"status": "not_found"}
                 self._finding("mapping", "critical", "Master Mapping не е пронајдена",
