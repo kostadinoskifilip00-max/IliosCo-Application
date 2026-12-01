@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% block title %}Промени во Drive{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('documents.index') }}">Контрола на документи</a> / Промени во Drive</div>
+    <h1>Промени во Drive</h1>
+    <p class="lead">Датотеките на верзиите во сила споредени со Google Drive, само со читање. Секое известување го затвора овластено лице со коментар; ништо не се брише.</p>
+  </div>
+  <div class="actions">
+    <form method="post" action="{{ url_for('documents.changes_run') }}">{{ csrf() }}<button class="btn" type="submit">Провери сега</button></form>
+  </div>
+</div>
+
+<p class="muted small">{% if last %}Последна проверка: {{ last.started_at|dt }}, проверени {{ (last.counts.checked or 0)|n }} од {{ (last.counts.total or 0)|n }} датотеки{% if last.error %}. <strong>{{ last.error }}</strong>{% endif %}.{% else %}Сè уште нема проверка.{% endif %}</p>
+
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Документ</th><th>Наод</th><th>Од</th><th>Затвори</th></tr></thead>
+    <tbody>
+    {% for n in rows %}
+      <tr>
+        <td><a href="{{ url_for('documents.detail', doc_id=n.document_id) }}"><strong>{{ n.original_code or n.public_id }}</strong> {{ n.title }}</a>
+          <div class="path">верзија {{ n.version_label }}{% if n.web_view_link %}, <a href="{{ n.web_view_link }}" rel="noopener" target="_blank">{{ n.file_name or 'отвори во Drive' }}</a>{% endif %}</div></td>
+        <td><span class="badge {{ 'crit' if n.kind == 'missing' else 'warn' }}">{{ kinds[n.kind] }}</span><div>{{ n.detail }}</div></td>
+        <td class="nowrap">{{ n.created_at|dt }}</td>
+        <td>
+          {% if can('document_control', 'approve') %}
+          <form method="post" action="{{ url_for('documents.changes_close', notice_id=n.id) }}" class="form">
+            {{ csrf() }}
+            <div class="field"><label for="c{{ n.id }}">Коментар</label><textarea id="c{{ n.id }}" name="comment" required placeholder="на пр. додадена нова верзија в03"></textarea></div>
+            <button class="btn btn-secondary btn-small" type="submit">Затвори</button>
+          </form>
+          {% else %}—{% endif %}
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4" class="empty">Нема отворени известувања.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -47,6 +47,15 @@ def register(app):
             row = db.fetch_one("SELECT status, error FROM discovery_runs WHERE id = %s", (run_id,), conn=conn)
         click.echo(f"Discovery #{run_id}: {row['status']} {row['error'] or ''}")
 
+    @app.cli.command("reconcile")
+    def reconcile_cmd():
+        """Ги споредува документите во сила со Drive (на пр. Render Cron Job)."""
+        from . import reconcile
+        from .google import build_client
+
+        c = reconcile.run(None, build_client(app.config), limit=None, budget_s=None)
+        click.echo(" ".join(f"{k}={v}" for k, v in c.items()))
+
     @app.cli.command("verify-audit")
     def verify_audit_cmd():
         """Проверка на интегритетот на Audit Trail."""

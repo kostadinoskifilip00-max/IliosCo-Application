@@ -72,4 +72,5 @@ def index():
         audit_count=db.fetch_val("SELECT count(*) FROM audit_log"),
         phases=phases,
         docs=docs,
+        drive_changes=db.fetch_val("SELECT count(*) FROM reconcile_notices WHERE status = 'open'"),
     )
