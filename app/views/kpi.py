@@ -1,7 +1,7 @@
 """ФАЗА 8: KPI и аналитика (точка 22), Audit Pack (точка 23)."""
 from __future__ import annotations
 
-from urllib.parse import quote
+import os
 
 from flask import (
     Blueprint,
@@ -11,6 +11,7 @@ from flask import (
     redirect,
     render_template,
     request,
+    send_file,
     url_for,
 )
 
@@ -29,7 +30,7 @@ def _selection() -> tuple[str, int]:
         raise D.DocError("Непознат стандард.")
     raw = (request.values.get("year") or "").strip()
     if raw:
-        if not raw.isdigit() or not 2000 <= int(raw) <= 2100:
+        if not (raw.isascii() and raw.isdigit()) or not 2000 <= int(raw) <= 2100:
             raise D.DocError("Годината не е важечка.")
         return standard, int(raw)
     today = timefmt.today()
@@ -98,10 +99,10 @@ def pack():
                                restricted=security.can("registers_restricted"))
     try:
         standard, year = _selection()
-        name, data = K.build_pack(standard, year, request.form.get("process", ""), g.user)
+        name, path = K.build_pack(standard, year, request.form.get("process", ""), g.user)
     except D.DocError as exc:
         flash(str(exc), "error")
         return redirect(url_for("kpi.pack"))
-    return Response(data, mimetype="application/zip",
-                    headers={"Content-Disposition": f"attachment; filename=audit-pack-{standard}-{year}.zip; "
-                                                    f"filename*=UTF-8''{quote(name)}"})
+    fh = open(path, "rb")  # noqa: SIM115 — ја затвора send_file по одговорот
+    os.unlink(path)          # POSIX: датотеката останува отворена додека трае одговорот, па исчезнува
+    return send_file(fh, mimetype="application/zip", as_attachment=True, download_name=name)

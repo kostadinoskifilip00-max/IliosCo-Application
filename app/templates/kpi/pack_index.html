@@ -7,7 +7,7 @@
 {% for section, items in entries|groupby('section') %}
 <h2>{{ section }}</h2>
 <table><thead><tr><th>Наслов</th><th>Датотека</th><th>SHA-256</th><th>Забелешка</th></tr></thead><tbody>
-{% for e in items %}<tr><td>{{ e.title }}</td><td>{% if e.path %}<a href="{{ e.path }}">{{ e.path }}</a>{% elif e.link %}<a href="{{ e.link }}">Drive</a>{% else %}—{% endif %}</td><td><code>{{ e.sha }}</code></td><td>{{ e.note }}</td></tr>{% endfor %}
+{% for e in items %}<tr><td>{{ e.title }}</td><td>{% if e.path %}<a href="{{ e.path|urlencode }}">{{ e.path }}</a>{% elif e.link %}<a href="{{ e.link }}">Drive</a>{% else %}—{% endif %}</td><td><code>{{ e.sha }}</code></td><td>{{ e.note }}</td></tr>{% endfor %}
 </tbody></table>
 {% endfor %}
 </body></html>

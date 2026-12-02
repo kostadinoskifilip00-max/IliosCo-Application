@@ -8,8 +8,10 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import io
+import os
 import re
 import statistics
+import tempfile
 import zipfile
 
 import xlsxwriter
@@ -56,7 +58,7 @@ KPIS = {
             "Календар и задачи (Фаза 4)", "%", False),
     "K12": ("Задоцнети активности", "Отворени задачи со рок пред денес.", "Календар и задачи (Фаза 4)", "број", True),
     "K14": ("Реализација на интерни проверки",
-            "Завршени ÷ планирани интерни проверки за годината на периодот.",
+            "Завршени ÷ планирани интерни проверки со планиран месец во периодот (година или GG сезона).",
             "Интерни проверки (Фаза 7)", "%", False),
     "GG1": ("Дневна проверка на оранжериите",
             "Денови со запис во G2 ÷ денови во сезоната до денес (се очекува секој ден).",
@@ -149,20 +151,25 @@ def compute(standard: str, year: int) -> dict:
     out["K1"] = _kpi("K1", _pct(r["ok"], r["n"]), r["n"], f"со истечен рок: {r['n'] - r['ok']}" if r["n"] else "")
     n = db.fetch_val("""SELECT count(*) FROM reconcile_notices x JOIN document_files f ON f.id = x.document_file_id
                           JOIN document_versions v ON v.id = f.document_version_id JOIN documents d ON d.id = v.document_id
-                         WHERE x.status = 'open' AND d.standard = ANY(%s)""", (list(std),))
+                         WHERE x.status = 'open' AND d.status = 'active' AND v.status = 'active'
+                           AND d.standard = ANY(%s)""", (list(std),))
     docs = db.fetch_val("SELECT count(*) FROM documents WHERE status = 'active' AND standard = ANY(%s)", (list(std),))
     out["K2"] = _kpi("K2", n if docs else None, docs)
 
     regs = _capa_regs(standard)
     rows = _rows([g["id"] for g in regs])
     names = {g["id"]: g["name"] for g in regs}
+    # Регистар без редови и без успешна синхронизација нема податоци; синхронизиран со 0 редови е вистинска 0.
+    synced = {x["register_id"] for x in rows} | {r["register_id"] for r in db.fetch_all(
+        "SELECT DISTINCT register_id FROM register_sources WHERE register_id = ANY(%s) "
+        "AND last_synced_at IS NOT NULL AND last_error IS NULL", ([g["id"] for g in regs],))}
     in_p = [x for x in rows if x["occurred_on"] and start <= x["occurred_on"] <= end]
     per = {}
     for x in in_p:
         per[names[x["register_id"]]] = per.get(names[x["register_id"]], 0) + 1
-    out["K3"] = _kpi("K3", len(in_p) if regs else None, len(in_p),
+    out["K3"] = _kpi("K3", len(in_p) if synced else None, len(in_p),
                      "; ".join(f"{k}: {v}" for k, v in sorted(per.items())),
-                     _series([x["occurred_on"] for x in in_p], start, end) if regs else None)
+                     _series([x["occurred_on"] for x in in_p], start, end) if synced else None)
     closed = [(x, R.parse_date(x["closed_value"])) for x in rows if x["closed_value"]]
     closed = [(x, c) for x, c in closed if c and start <= c <= end]
     days = [(c - x["occurred_on"]).days for x, c in closed if x["occurred_on"] and c >= x["occurred_on"]]
@@ -178,19 +185,20 @@ def compute(standard: str, year: int) -> dict:
                           JOIN audits a ON a.id = x.audit_id WHERE x.status = 'open' AND a.standard = %s""",
                      (today, standard))
     total_open = len(open_rows) + f["n"]
-    out["K6"] = _kpi("K6", total_open if regs or f["n"] else None, total_open,
+    out["K6"] = _kpi("K6", total_open if synced or f["n"] else None, total_open,
                      f"задоцнети: {late_rows + f['late']} (регистри: {len(open_rows)}, наоди: {f['n']})")
 
     if standard == "ifs":
-        an = db.fetch_all("SELECT id, sampled_on FROM lab_analyses WHERE sampled_on BETWEEN %s AND %s", (start, end))
+        an = db.fetch_all("SELECT id, sampled_on FROM lab_analyses WHERE confirmed_at IS NOT NULL "
+                        "AND sampled_on BETWEEN %s AND %s", (start, end))
         g = db.fetch_one("""SELECT count(*) FILTER (WHERE conformity IS NOT NULL) AS graded,
                                    count(*) FILTER (WHERE conformity = 'non_conforming') AS bad
                               FROM lab_results WHERE analysis_id = ANY(%s)""", ([a["id"] for a in an],))
         out["K7"] = _kpi("K7", _pct(g["bad"], g["graded"]), g["graded"],
-                         f"анализи во периодот: {len(an)}; оценети резултати: {g['graded']}",
+                         f"потврдени анализи во периодот: {len(an)}; оценети резултати: {g['graded']}",
                          _series([a["sampled_on"] for a in an], start, end) if an else None)
 
-    scores = []
+    scores, unclear = [], 0
     for s in P.suppliers().values():
         for e in s["evals"]:
             if e["date"] and start <= e["date"] <= end and e["score"]:
@@ -200,7 +208,10 @@ def compute(standard: str, year: int) -> dict:
                     v = None
                 if v is not None:
                     scores.append(float(v))
-    out["K9"] = _kpi("K9", round(statistics.mean(scores), 1) if scores else None, len(scores))
+                else:
+                    unclear += 1
+    out["K9"] = _kpi("K9", round(statistics.mean(scores), 1) if scores else None, len(scores),
+                     f"нејасни оценки: {unclear}" if unclear else "")
     rec = P.register_for("receipts")
     dec = [P._cell(x["cells"], "decision") for x in _rows([rec["id"]] if rec else [])
            if x["occurred_on"] and start <= x["occurred_on"] <= end]
@@ -217,7 +228,8 @@ def compute(standard: str, year: int) -> dict:
     has_def = db.fetch_val("SELECT count(*) FROM activity_definitions WHERE standard = %s AND is_active", (standard,))
     out["K12"] = _kpi("K12", late if has_def else None, has_def)
     a = db.fetch_one("""SELECT count(*) AS n, count(*) FILTER (WHERE status = 'completed') AS done FROM audits
-                         WHERE kind = 'internal_audit' AND standard = %s AND year = %s""", (standard, start.year))
+                         WHERE kind = 'internal_audit' AND standard = %s
+                           AND make_date(year, planned_month, 1) BETWEEN %s AND %s""", (standard, start, end))
     out["K14"] = _kpi("K14", _pct(a["done"], a["n"]), a["n"])
 
     if standard == "globalgap":
@@ -303,118 +315,157 @@ def _stored(sha: str | None) -> dict | None:
                         (sha,)) if sha else None
 
 
-def build_pack(standard: str, year: int, process: str, user) -> tuple[str, bytes]:
+def build_pack(standard: str, year: int, process: str, user) -> tuple[str, str]:
     """ZIP: индекс (Excel + HTML за печатење) + замрзнати копии + регистри + лабораторија + наоди.
-    Само со стандардната библиотека (zipfile); PDF на индексот се добива со печатење на index.html."""
+    Само со стандардната библиотека (zipfile); PDF на индексот се добива со печатење на index.html.
+    ZIP-от се пишува во привремена датотека, а копиите се читаат од базата една по една, за меморијата
+    да остане околу една датотека. Враќа (име за преземање, патека до привремената датотека)."""
     if standard not in STANDARDS:
         raise D.DocError("Непознат стандард.")
     start, end, label = R.period_bounds(standard, year)
     can_r = security.can("registers_restricted")
     proc = (process or "").strip()
-    entries, files = [], {}
+    like = "%" + proc.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+    entries, names = [], set()
+    fd, tmp_path = tempfile.mkstemp(suffix=".zip")
+    os.close(fd)
+    try:
+        with zipfile.ZipFile(tmp_path, "w", zipfile.ZIP_DEFLATED) as z:
 
-    def add(section: str, title: str, path: str | None, data: bytes | None, sha: str | None, link: str = "",
-            note: str = ""):
-        if path and data is not None:
-            base, n = path, 2
-            while path in files:
-                path = f"{base.rsplit('.', 1)[0]} ({n}).{base.rsplit('.', 1)[-1]}"
-                n += 1
-            files[path] = data
-        entries.append({"section": section, "title": title, "path": path or "", "sha": sha or "",
-                        "size": len(data) if data is not None else None, "link": link, "note": note})
+            def add(section: str, title: str, path: str | None, data: bytes | None, sha: str | None,
+                    link: str = "", note: str = ""):
+                if path and data is not None:
+                    base, n = path, 2
+                    while path in names:
+                        path = f"{base.rsplit('.', 1)[0]} ({n}).{base.rsplit('.', 1)[-1]}"
+                        n += 1
+                    names.add(path)
+                    z.writestr(path, data)
+                entries.append({"section": section, "title": title, "path": path or "", "sha": sha or "",
+                                "size": len(data) if data is not None else None, "link": link, "note": note})
 
-    vers = db.fetch_all(
-        """SELECT d.public_id, d.original_code, d.title, v.version_label, v.status, v.effective_from, v.effective_to,
-                  f.file_name, f.web_view_link, f.path_snapshot, f.frozen_pdf_sha256, f.frozen_source_sha256
-             FROM documents d JOIN document_versions v ON v.document_id = d.id
-             JOIN document_files f ON f.document_version_id = v.id
-            WHERE d.standard = ANY(%s) AND v.effective_from IS NOT NULL AND v.effective_from <= %s
-              AND (v.effective_to IS NULL OR v.effective_to >= %s) AND v.status IN ('active', 'superseded', 'withdrawn')
-              AND (%s = '' OR f.path_snapshot ILIKE %s OR d.title ILIKE %s)
-            ORDER BY d.public_id, v.effective_from""",
-        ([standard, "both"], end, start, proc, f"%{proc}%", f"%{proc}%"))
-    for v in vers:
-        section = "Документи во сила" if v["status"] == "active" else "Историски верзии"
-        title = f"{v['public_id']} {v['original_code'] or ''} {v['title']} (в. {v['version_label']})".replace("  ", " ")
-        got = False
-        for sha, kind in ((v["frozen_pdf_sha256"], "pdf"), (v["frozen_source_sha256"], "src")):
-            s = _stored(sha)
-            if s:
-                ext = "pdf" if s["mime_type"] == "application/pdf" else D.file_extension(s["mime_type"])
-                add(section, title, f"dokumenti/{_safe(v['public_id'] + ' ' + v['title'])} - {_safe(v['version_label'])}"
-                    f"{'' if kind == 'pdf' else ' (original)'}.{ext}", bytes(s["content"]), s["sha256"],
-                    v["web_view_link"] or "")
-                got = True
-        if not got:
-            add(section, title, None, None, None, v["web_view_link"] or "", "нема замрзната копија — само линк до Drive")
+            def add_stored(section, title, path, sha, link=""):
+                s = _stored(sha)          # една копија во меморија во даден момент
+                if s:
+                    add(section, title, path(s), bytes(s["content"]), s["sha256"], link)
+                return bool(s)
 
-    regs = db.fetch_all("SELECT * FROM registers WHERE standard = %s AND mode = 'sync' AND (%s OR NOT restricted) "
-                        "ORDER BY name", (standard, can_r))
-    period = db.fetch_one("SELECT * FROM periods WHERE standard = %s AND start_date = %s", (standard, start))
-    for g in regs:
-        frozen = db.fetch_one("SELECT * FROM register_period_files WHERE period_id = %s AND register_id = %s",
-                              (period["id"], g["id"])) if period else None
-        s = _stored(frozen["sha256"]) if frozen else None
-        if s:
-            add("Регистри", f"{g['name']} — затворен период {label}", f"registri/{_safe(g['name'])} {_safe(label)}.xlsx",
-                bytes(s["content"]), s["sha256"], note=f"замрзната копија, {frozen['row_count']} редови")
-            continue
-        rows = R.records(g, {"from": start, "to": end})
-        if rows:
-            data = R.to_xlsx(g, rows)
-            add("Регистри", f"{g['name']} — {label}", f"registri/{_safe(g['name'])} {_safe(label)} (nezatvoren).xlsx",
-                data, hashlib.sha256(data).hexdigest(), note=f"незатворен период: тековни синхронизирани редови ({len(rows)})")
-    if not can_r and db.fetch_val("SELECT count(*) FROM registers WHERE standard = %s AND restricted", (standard,)):
-        add("Регистри", "Ограничените регистри не се вклучени (немате дозвола)", None, None, None)
+            vers = db.fetch_all(
+                """SELECT d.public_id, d.original_code, d.title, v.version_label, v.status, v.effective_from,
+                          v.effective_to, f.file_name, f.web_view_link, f.path_snapshot, f.frozen_pdf_sha256,
+                          f.frozen_source_sha256
+                     FROM documents d JOIN document_versions v ON v.document_id = d.id
+                     JOIN document_files f ON f.document_version_id = v.id
+                    WHERE d.standard = ANY(%s) AND v.effective_from IS NOT NULL AND v.effective_from <= %s
+                      AND (v.effective_to IS NULL OR v.effective_to >= %s)
+                      AND v.status IN ('active', 'superseded', 'withdrawn')
+                      AND (%s = '' OR f.path_snapshot ILIKE %s OR d.title ILIKE %s)
+                    ORDER BY d.public_id, v.effective_from""",
+                ([standard, "both"], end, start, proc, like, like))
+            for v in vers:
+                # Состојба на крајот од периодот, не денешната.
+                in_force = v["effective_to"] is None or v["effective_to"] >= end
+                section = "Документи во сила" if in_force else "Историски верзии"
+                title = f"{v['public_id']} {v['original_code'] or ''} {v['title']} (в. {v['version_label']})" \
+                    .replace("  ", " ")
+                got = False
+                for sha, kind in ((v["frozen_pdf_sha256"], "pdf"), (v["frozen_source_sha256"], "src")):
+                    got |= add_stored(
+                        section, title,
+                        lambda s, kind=kind, v=v: f"dokumenti/{_safe(v['public_id'] + ' ' + v['title'])} - "
+                        f"{_safe(v['version_label'])}{'' if kind == 'pdf' else ' (original)'}."
+                        f"{'pdf' if s['mime_type'] == 'application/pdf' else D.file_extension(s['mime_type'])}",
+                        sha, v["web_view_link"] or "")
+                if not got:
+                    add(section, title, None, None, None, v["web_view_link"] or "",
+                        "нема замрзната копија — само линк до Drive")
+            for d in db.fetch_all("SELECT public_id, original_code, title FROM documents WHERE status = 'active' "
+                                  "AND standard IS NULL ORDER BY public_id"):
+                add("Документи без стандард", f"{d['public_id']} {d['original_code'] or ''} {d['title']}"
+                    .replace("  ", " "), None, None, None, note="без стандард — не е во пакетот; доделете стандард")
 
-    if standard == "ifs":
-        an = L.list_analyses({"from": start, "to": end})
-        if an:
-            data = L.export_xlsx(an)
-            add("Лабораторија", f"Анализи и резултати {label} ({len(an)})", f"laboratorija/analizi {_safe(label)}.xlsx",
-                data, hashlib.sha256(data).hexdigest())
-        for x in an:
-            s = _stored(x["report_sha256"])
-            if s:
-                add("Лабораторија", f"Извештај {x['report_no'] or x['id']} ({x['laboratory']})",
-                    f"laboratorija/{_safe(str(x['report_no'] or x['id']))}.{D.file_extension(s['mime_type'])}",
-                    bytes(s["content"]), s["sha256"])
+            regs = db.fetch_all("SELECT * FROM registers WHERE standard = %s AND mode = 'sync' "
+                                "AND (%s OR NOT restricted) ORDER BY name", (standard, can_r))
+            period = db.fetch_one("SELECT * FROM periods WHERE standard = %s AND start_date = %s", (standard, start))
+            for g in regs:
+                frozen = db.fetch_one("SELECT * FROM register_period_files WHERE period_id = %s AND register_id = %s",
+                                      (period["id"], g["id"])) if period else None
+                if frozen and add_stored("Регистри", f"{g['name']} — затворен период {label}",
+                                         lambda s, g=g: f"registri/{_safe(g['name'])} {_safe(label)}.xlsx",
+                                         frozen["sha256"]):
+                    entries[-1]["note"] = f"замрзната копија, {frozen['row_count']} редови"
+                # Редовите од периодот што не се во замрзнатата копија: отворени при затворањето,
+                # подоцна пристигнати или изменети по затворањето (точка 30.10).
+                rows = [r for r in R.records(g, {"from": start, "to": end})
+                        if not (period and r["period_id"] == period["id"])]
+                if not rows:
+                    if period and not frozen:
+                        add("Регистри", f"{g['name']} — {label}", None, None, None,
+                            note="затворен период, без замрзнати редови")
+                    continue
+                data = R.to_xlsx(g, rows)
+                if period:
+                    path = f"registri/{_safe(g['name'])} {_safe(label)} (otvoreni i podocnezni).xlsx"
+                    note = ("" if frozen else "затворен период, без замрзнати редови; ") + \
+                        f"редови надвор од замрзнатата копија: {len(rows)} (отворени при затворањето, " \
+                        "подоцна пристигнати или изменети по затворањето)"
+                else:
+                    path = f"registri/{_safe(g['name'])} {_safe(label)} (nezatvoren).xlsx"
+                    note = f"незатворен период: тековни синхронизирани редови ({len(rows)})"
+                add("Регистри", f"{g['name']} — {label}", path, data, hashlib.sha256(data).hexdigest(), note=note)
+            if not can_r and db.fetch_val("SELECT count(*) FROM registers WHERE standard = %s AND restricted",
+                                          (standard,)):
+                add("Регистри", "Ограничените регистри не се вклучени (немате дозвола)", None, None, None)
 
-    findings = db.fetch_all(
-        """SELECT x.*, a.area, a.status AS audit_status FROM audit_findings x JOIN audits a ON a.id = x.audit_id
-            WHERE a.standard = %s AND a.year = %s ORDER BY x.public_id""", (standard, start.year))
-    for x in findings:
-        add("Интерни проверки — наоди", f"{x['public_id']} [{x['classification']}] {x['description']}", None, None, None,
-            note=f"статус: {x['status']}; NC/CAPA: {x['nc_ref'] or '—'}")
-    run = db.fetch_one("SELECT id FROM discovery_runs WHERE status = 'completed' ORDER BY id DESC LIMIT 1")
-    prefix = "IFS Food" if standard == "ifs" else "GLOBALG.A.P"
-    for x in db.fetch_all(
-            """SELECT name, path, web_view_link FROM discovery_items WHERE run_id = %s AND kind <> 'folder'
-                AND path LIKE %s AND (path LIKE '%%ревизија%%' OR path LIKE '%%РЕВИЗИЈА%%') ORDER BY path""",
-            (run["id"] if run else 0, f"%{prefix}%")):
-        add("Надворешни аудити (Drive)", x["name"], None, None, None, x["web_view_link"] or "", x["path"])
+            if standard == "ifs":
+                an = L.list_analyses({"from": start, "to": end})
+                if an:
+                    data = L.export_xlsx(an)
+                    add("Лабораторија", f"Анализи и резултати {label} ({len(an)})",
+                        f"laboratorija/analizi {_safe(label)}.xlsx", data, hashlib.sha256(data).hexdigest())
+                for x in an:
+                    add_stored("Лабораторија", f"Извештај {x['report_no'] or x['id']} ({x['laboratory']})",
+                               lambda s, x=x: f"laboratorija/{_safe(str(x['report_no'] or x['id']))}."
+                               f"{D.file_extension(s['mime_type'])}", x["report_sha256"])
 
-    sel = f"{STANDARDS[standard]} {label}" + (f", процес „{proc}“" if proc else "")
-    gen = timefmt.fmt_datetime(dt.datetime.now(dt.UTC))
-    buf = io.BytesIO()
-    wb = xlsxwriter.Workbook(buf, {"in_memory": True, "strings_to_urls": False, "strings_to_formulas": False})
-    ws = wb.add_worksheet("Индекс")
-    ws.write_row(0, 0, ["Дел", "Наслов", "Датотека во пакетот", "SHA-256", "Големина (B)", "Линк до Drive", "Забелешка"],
-                 wb.add_format({"bold": True}))
-    for i, e in enumerate(entries, start=1):
-        ws.write_row(i, 0, [e["section"], e["title"], e["path"], e["sha"], "" if e["size"] is None else e["size"],
-                            e["link"], e["note"]])
-    wb.close()
-    files["index.xlsx"] = buf.getvalue()
-    files["index.html"] = render_template("kpi/pack_index.html", entries=entries, selection=sel, generated=gen,
-                                          user=user, restricted=can_r).encode()
-    out = io.BytesIO()
-    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-        for path, data in files.items():
-            z.writestr(path, data)
-    data = out.getvalue()
-    audit.log("audit_pack.built", entity_type="audit_pack", summary=f"Audit Pack: {sel}; датотеки: {len(files)}",
-              after={"standard": standard, "year": year, "process": proc, "files": len(files), "entries": len(entries),
-                     "zip_sha256": hashlib.sha256(data).hexdigest(), "restricted_included": can_r})
-    return f"Audit-Pack {STANDARDS[standard]} {label}.zip", data
+            findings = db.fetch_all(
+                """SELECT x.*, a.area, a.status AS audit_status FROM audit_findings x JOIN audits a ON a.id = x.audit_id
+                    WHERE a.standard = %s AND make_date(a.year, a.planned_month, 1) BETWEEN %s AND %s
+                    ORDER BY x.public_id""", (standard, start, end))
+            for x in findings:
+                add("Интерни проверки — наоди", f"{x['public_id']} [{x['classification']}] {x['description']}",
+                    None, None, None, note=f"статус: {x['status']}; NC/CAPA: {x['nc_ref'] or '—'}")
+            run = db.fetch_one("SELECT id FROM discovery_runs WHERE status = 'completed' ORDER BY id DESC LIMIT 1")
+            prefix = "IFS Food" if standard == "ifs" else "GLOBALG.A.P"
+            for x in db.fetch_all(
+                    """SELECT name, path, web_view_link FROM discovery_items WHERE run_id = %s AND kind <> 'folder'
+                        AND path LIKE %s AND (path LIKE '%%ревизија%%' OR path LIKE '%%РЕВИЗИЈА%%') ORDER BY path""",
+                    (run["id"] if run else 0, f"%{prefix}%")):
+                add("Надворешни аудити (Drive)", x["name"], None, None, None, x["web_view_link"] or "",
+                    f"{x['path']} — без датум, не е филтрирано по период")
+
+            sel = f"{STANDARDS[standard]} {label}" + (f", процес „{proc}“" if proc else "")
+            gen = timefmt.fmt_datetime(dt.datetime.now(dt.UTC))
+            buf = io.BytesIO()
+            wb = xlsxwriter.Workbook(buf, {"in_memory": True, "strings_to_urls": False, "strings_to_formulas": False})
+            ws = wb.add_worksheet("Индекс")
+            ws.write_row(0, 0, ["Дел", "Наслов", "Датотека во пакетот", "SHA-256", "Големина (B)", "Линк до Drive",
+                                "Забелешка"], wb.add_format({"bold": True}))
+            for i, e in enumerate(entries, start=1):
+                ws.write_row(i, 0, [e["section"], e["title"], e["path"], e["sha"],
+                                    "" if e["size"] is None else e["size"], e["link"], e["note"]])
+            wb.close()
+            z.writestr("index.xlsx", buf.getvalue())
+            z.writestr("index.html", render_template("kpi/pack_index.html", entries=entries, selection=sel,
+                                                     generated=gen, user=user, restricted=can_r).encode())
+        h = hashlib.sha256()
+        with open(tmp_path, "rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b""):
+                h.update(chunk)
+        audit.log("audit_pack.built", entity_type="audit_pack", summary=f"Audit Pack: {sel}; датотеки: {len(names) + 2}",
+                  after={"standard": standard, "year": year, "process": proc, "files": len(names) + 2,
+                         "entries": len(entries), "zip_sha256": h.hexdigest(), "restricted_included": can_r})
+    except BaseException:
+        os.unlink(tmp_path)
+        raise
+    return f"Audit-Pack {STANDARDS[standard]} {label}.zip", tmp_path
