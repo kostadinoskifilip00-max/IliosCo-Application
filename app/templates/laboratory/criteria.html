@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% set tab = 'criteria' %}
+{% block title %}Критериуми{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <span class="phase-chip">Фаза 6</span>
+    <h1>Критериуми</h1>
+    <p class="lead">Референтни вредности од пропис, спецификација или план. Ги внесува и одобрува Quality Manager; никогаш од меморија. Одобрен критериум не се менува: се внесува нов, а стариот се повлекува.</p>
+  </div>
+</div>
+{% include "laboratory/_nav.html" %}
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Параметар</th><th>Единица</th><th>Категорија</th><th>Мин.</th><th>Макс.</th><th>Извор</th><th>Статус</th></tr></thead>
+    <tbody>
+    {% for c in rows %}
+      <tr>
+        <td><strong>{{ c.parameter }}</strong></td>
+        <td>{{ c.unit or '—' }}</td>
+        <td>{{ categories[c.category] if c.category else 'сите' }}</td>
+        <td>{{ c.min_value if c.min_value is not none else '—' }}</td>
+        <td>{{ c.max_value if c.max_value is not none else '—' }}</td>
+        <td>{{ c.source_note }}</td>
+        <td>{% if c.retired_at %}<span class="badge plain">Повлечен</span> {{ c.retired_at|d }}<div class="path">{{ c.retire_reason }}</div>
+          {% elif c.approved_at %}<span class="badge ok">Одобрен</span> {{ c.approved_email }}, {{ c.approved_at|d }}
+            {% if can('laboratory', 'approve') %}<form method="post" action="{{ url_for('lab.retire_criterion', cid=c.id) }}" class="inline">{{ csrf() }}<input type="text" name="reason" placeholder="причина" required aria-label="Причина за повлекување"><button class="btn btn-secondary btn-small" type="submit">Повлечи</button></form>{% endif %}
+          {% else %}<span class="badge warn">Нацрт</span> {{ c.created_email }}
+            {% if can('laboratory', 'approve') %}<form method="post" action="{{ url_for('lab.approve_criterion', cid=c.id) }}" class="inline">{{ csrf() }}<button class="btn btn-small" type="submit">Одобри</button></form>{% endif %}{% endif %}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="7" class="empty">Нема критериуми. Без одобрен критериум резултатите остануваат неоценети.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% if can('laboratory', 'create') %}
+<h2>Нов критериум</h2>
+<form method="post" class="form">
+  {{ csrf() }}
+  <div class="form-row">
+    <div class="field"><label for="parameter">Параметар</label><input type="text" id="parameter" name="parameter" required value="{{ form.get('parameter') or '' }}"></div>
+    <div class="field"><label for="unit">Единица</label><input type="text" id="unit" name="unit" value="{{ form.get('unit') or '' }}"></div>
+    <div class="field"><label for="category">Категорија</label><select id="category" name="category"><option value="">Сите</option>
+      {% for k, v in categories.items() %}<option value="{{ k }}"{% if form.get('category') == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+  </div>
+  <div class="form-row">
+    <div class="field"><label for="min_value">Минимум</label><input type="text" id="min_value" name="min_value" inputmode="decimal" value="{{ form.get('min_value') or '' }}"></div>
+    <div class="field"><label for="max_value">Максимум</label><input type="text" id="max_value" name="max_value" inputmode="decimal" value="{{ form.get('max_value') or '' }}"></div>
+  </div>
+  <div class="field"><label for="source_note">Извор (задолжително)</label><input type="text" id="source_note" name="source_note" required value="{{ form.get('source_note') or '' }}" placeholder="пропис / спецификација / план, со член или точка"></div>
+  <div class="form-actions"><button class="btn" type="submit">Внеси (нацрт)</button></div>
+</form>
+{% endif %}
+{% endblock %}

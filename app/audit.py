@@ -55,6 +55,14 @@ ACTION_LABELS = {
     "audit.verified": "Проверка на интегритет на Audit Trail",
     "system.bootstrap_admin": "Создаден почетен администратор",
     "system.migrated": "Применети миграции",
+    "lab.criterion_created": "Лабораторија: нов критериум (нацрт)",
+    "lab.criterion_approved": "Лабораторија: одобрен критериум",
+    "lab.criterion_retired": "Лабораторија: повлечен критериум",
+    "lab.analysis_created": "Лабораторија: нова анализа",
+    "lab.result_added": "Лабораторија: внесен резултат",
+    "lab.result_deleted": "Лабораторија: избришан резултат пред потврдата",
+    "lab.analysis_confirmed": "Лабораторија: потврдени резултати",
+    "lab.exported": "Лабораторија: извоз во Excel",
 }
 
 
