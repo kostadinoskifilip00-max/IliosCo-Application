@@ -84,6 +84,7 @@ ACTION_LABELS = {
     "mail.sent": "Испратена е-пошта",
     "mail.failed": "Неуспешно праќање е-пошта",
     "audit.completed": "Завршена интерна проверка",
+    "audit.report_exported": "Извештај од интерна проверка во PDF",
     "audit.capa_registers_changed": "Променети регистри во прегледот на CAPA",
     "gg.plot_added": "Додадена парцела (GlobalG.A.P.)",
     "gg.plot_toggled": "Активирана/деактивирана парцела (GlobalG.A.P.)",

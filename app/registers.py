@@ -19,7 +19,7 @@ import psycopg
 import xlsxwriter
 from openpyxl import load_workbook
 
-from . import audit, db, settings_store, timefmt
+from . import audit, db, pdf, settings_store, timefmt
 from . import doccontrol as D
 from .discovery import analysis as A
 from .discovery import mapping as M
@@ -370,6 +370,20 @@ def to_xlsx(reg: dict, rows: list[dict]) -> bytes:
         ws.autofilter(0, 0, len(rows), len(fixed) + len(cols) - 1)
     wb.close()
     return buf.getvalue()
+
+
+def to_pdf(reg: dict, rows: list[dict], user, filters: str) -> pdf.Doc:
+    """Истите редови како Excel извозот; секој запис е блок, бидејќи регистрите имаат до 52 колони."""
+    d = pdf.Doc(f"Регистар: {reg['name']}", user)
+    d.para(f"{label(reg)} · {filters or 'без филтри'} · записи: {len(rows)}")
+    cols = headers_of(rows)
+    for r in rows:
+        vals = dict(r["cells"])
+        when = timefmt.fmt_date(r["occurred_on"]) if r["occurred_on"] else "без датум"
+        closed = f" · затворен период {r['period_label']}" if r.get("period_label") else ""
+        d.record(f"{when} · {r['file_name']} / {r['sheet_title']}, ред {r['row_number']}{closed}",
+                 " · ".join(f"{h}: {vals[h]}" for h in cols if vals.get(h) not in (None, "")))
+    return d
 
 
 # ------------------------------------------------------------------ годишно затворање

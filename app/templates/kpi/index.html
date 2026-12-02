@@ -11,7 +11,8 @@
     <p class="lead">Секој показател е пресметан само од записите во апликацијата, со методологија и извор. Без записи стои „нема податоци“, никогаш примерна бројка.</p>
   </div>
   <div class="actions">
-    {% if res %}<a class="btn btn-secondary" href="{{ url_for('kpi.export', standard=standard, year=year) }}">Извоз во Excel</a>{% endif %}
+    {% if res %}<a class="btn btn-secondary" href="{{ url_for('kpi.export', standard=standard, year=year) }}">Извоз во Excel</a>
+    <a class="btn btn-secondary" href="{{ url_for('kpi.export_pdf', standard=standard, year=year) }}">PDF</a>{% endif %}
     <button class="btn btn-secondary" type="button" data-print>Печати / зачувај како PDF</button>
     {% if can('audit_pack') %}<a class="btn btn-secondary" href="{{ url_for('kpi.pack') }}">Audit Pack</a>{% endif %}
   </div>

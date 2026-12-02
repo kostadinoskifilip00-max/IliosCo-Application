@@ -17,7 +17,7 @@ import zipfile
 import xlsxwriter
 from flask import render_template
 
-from . import audit, db, gg, security, timefmt
+from . import audit, db, gg, pdf, security, timefmt
 from . import doccontrol as D
 from . import laboratory as L
 from . import purchasing as P
@@ -305,6 +305,30 @@ def to_xlsx(res: dict, prev: dict | None, standard: str) -> bytes:
     return buf.getvalue()
 
 
+def _num(v) -> str:
+    """Како на страницата: „нема податоци“, децимала со запирка, илјадарки со точка."""
+    if v is None:
+        return "нема податоци"
+    return f"{v:.1f}".replace(".", ",") if isinstance(v, float) else timefmt.fmt_int(v)
+
+
+def to_pdf(res: dict, prev: dict | None, standard: str, user) -> pdf.Doc:
+    d = pdf.Doc(f"KPI — {STANDARDS[standard]} {res['label']}", user, landscape=True)
+    if not security.can("registers_restricted"):
+        d.para("Регистрите со ограничен пристап не се вклучени во пресметката.")
+    rows = []
+    for k in res["kpis"].values():
+        p = None if k["snapshot"] or not prev else prev["kpis"].get(k["code"], {}).get("value")
+        unit = f" {k['unit']}" if k["unit"] else ""
+        rows.append([k["code"], k["name"] + (f"\n{k['detail']}" if k["detail"] else ""),
+                     _num(k["value"]) + (unit if k["value"] is not None else ""),
+                     "—" if k["snapshot"] else _num(p) + (unit if p is not None else ""),
+                     "" if k["n"] is None else timefmt.fmt_int(k["n"]), k["method"], k["source"]])
+    d.table(["Код", "KPI", res["label"], "Претходен период", "Записи", "Методологија", "Извор"], rows,
+            widths=(12, 55, 24, 24, 15, 87, 60))
+    return d
+
+
 # ------------------------------------------------------------------ Audit Pack (точка 23)
 def _safe(name: str) -> str:
     return re.sub(r"[\\/:*?\"<>|\x00-\x1f]+", "_", name).strip(" .")[:120] or "датотека"
@@ -317,7 +341,7 @@ def _stored(sha: str | None) -> dict | None:
 
 def build_pack(standard: str, year: int, process: str, user) -> tuple[str, str]:
     """ZIP: индекс (Excel + HTML за печатење) + замрзнати копии + регистри + лабораторија + наоди.
-    Само со стандардната библиотека (zipfile); PDF на индексот се добива со печатење на index.html.
+    Индексот е и во index.pdf (fpdf2).
     ZIP-от се пишува во привремена датотека, а копиите се читаат од базата една по една, за меморијата
     да остане околу една датотека. Враќа (име за преземање, патека до привремената датотека)."""
     if standard not in STANDARDS:
@@ -458,12 +482,20 @@ def build_pack(standard: str, year: int, process: str, user) -> tuple[str, str]:
             z.writestr("index.xlsx", buf.getvalue())
             z.writestr("index.html", render_template("kpi/pack_index.html", entries=entries, selection=sel,
                                                      generated=gen, user=user, restricted=can_r).encode())
+            d = pdf.Doc(f"Audit Pack — {sel}", user, landscape=True)
+            if not can_r:
+                d.para("Регистрите со ограничен пристап не се вклучени во пакетот.")
+            d.table(["Дел", "Наслов", "Датотека во пакетот", "Големина (B)", "SHA-256", "Забелешка"],
+                    [[e["section"], e["title"], e["path"], "" if e["size"] is None else timefmt.fmt_int(e["size"]),
+                      e["sha"], e["note"]] for e in entries], widths=(35, 60, 60, 20, 50, 52), size=7)
+            d.para("Линковите до Drive се во index.xlsx и index.html.", size=8)
+            z.writestr("index.pdf", d.bytes())
         h = hashlib.sha256()
         with open(tmp_path, "rb") as fh:
             for chunk in iter(lambda: fh.read(1 << 20), b""):
                 h.update(chunk)
-        audit.log("audit_pack.built", entity_type="audit_pack", summary=f"Audit Pack: {sel}; датотеки: {len(names) + 2}",
-                  after={"standard": standard, "year": year, "process": proc, "files": len(names) + 2,
+        audit.log("audit_pack.built", entity_type="audit_pack", summary=f"Audit Pack: {sel}; датотеки: {len(names) + 3}",
+                  after={"standard": standard, "year": year, "process": proc, "files": len(names) + 3,
                          "entries": len(entries), "zip_sha256": h.hexdigest(), "restricted_included": can_r})
     except BaseException:
         os.unlink(tmp_path)

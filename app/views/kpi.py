@@ -15,7 +15,7 @@ from flask import (
     url_for,
 )
 
-from .. import audit, gg, security, timefmt
+from .. import audit, gg, pdf, security, timefmt
 from .. import doccontrol as D
 from .. import kpi as K
 from .registers import XLSX_MIME
@@ -64,6 +64,19 @@ def export():
     audit.log("kpi.exported", entity_type="kpi", summary=f"Извоз на KPI: {K.STANDARDS[standard]} {res['label']}")
     return Response(K.to_xlsx(res, prev, standard), mimetype=XLSX_MIME,
                     headers={"Content-Disposition": f"attachment; filename=kpi-{standard}-{year}.xlsx"})
+
+
+@bp.route("/export.pdf")
+@security.require("kpi")
+def export_pdf():
+    try:
+        standard, year = _selection()
+        res, prev = K.compute(standard, year), K.compute(standard, year - 1)
+    except D.DocError as exc:
+        flash(str(exc), "error")
+        return redirect(url_for("kpi.index"))
+    audit.log("kpi.exported", entity_type="kpi", summary=f"Извоз на KPI во PDF: {K.STANDARDS[standard]} {res['label']}")
+    return pdf.response(K.to_pdf(res, prev, standard, g.user), f"kpi-{standard}-{year}", f"KPI {res['label']}")
 
 
 @bp.post("/target")
