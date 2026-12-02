@@ -44,7 +44,7 @@ MODULES: tuple[Module, ...] = (
     Module("ifs", "IFS Food v8", "2–8", "standards", description=(
         "Документација, барања, записи и подготовка за аудит според IFS Food v8. "
         "Поврзувањето со клаузули се прави само врз проверени податоци.")),
-    Module("globalgap", "GlobalG.A.P.", "9", "standards", description=(
+    Module("globalgap", "GlobalG.A.P.", "9", "standards", True, "globalgap.index", description=(
         "Производствени и контролни записи според реалниот опфат на сертификацијата.")),
     Module("document_control", "Контрола на документи", "2", "documents", True, "documents.index", description=(
         "Стабилен Document ID, верзии, одобрување, датум на стапување во сила и Архива А.")),

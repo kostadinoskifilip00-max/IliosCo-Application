@@ -55,6 +55,8 @@ ACTION_LABELS = {
     "audit.verified": "Проверка на интегритет на Audit Trail",
     "system.bootstrap_admin": "Создаден почетен администратор",
     "system.migrated": "Применети миграции",
+    "gg.plot_added": "Додадена парцела (GlobalG.A.P.)",
+    "gg.plot_toggled": "Активирана/деактивирана парцела (GlobalG.A.P.)",
 }
 
 

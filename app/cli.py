@@ -78,6 +78,14 @@ def register(app):
                        + (f" | извори: {r['sources']}" if "sources" in r else "")
                        + (f" | {'; '.join(r['notes'])}" if r.get("notes") else ""))
 
+    @app.cli.command("seed-gg")
+    def seed_gg_cmd():
+        """ФАЗА 9: GG регистрите (G6 табови, листа на препарати, P&Cs) во каталогот на регистри."""
+        from . import gg, registers
+
+        for r in registers.seed(None, gg.SEED):
+            click.echo(f"{r['name']}: {r['result']}" + (f" | {'; '.join(r['notes'])}" if r.get("notes") else ""))
+
     @app.cli.command("verify-audit")
     def verify_audit_cmd():
         """Проверка на интегритетот на Audit Trail."""
