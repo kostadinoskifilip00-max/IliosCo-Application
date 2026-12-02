@@ -55,9 +55,9 @@ MODULES: tuple[Module, ...] = (
     # Без група: не е во менито, само дозвола (на пр. здравствени книшки).
     Module("registers_restricted", "Регистри со ограничен пристап", "3", "restricted", description=(
         "Право да се гледаат регистрите означени со ограничен пристап.")),
-    Module("calendar", "Календар и активности", "4", "operations", description=(
+    Module("calendar", "Календар и активности", "4", "operations", True, "activities.calendar_view", description=(
         "Планирани активности генерирани од постојните процедури и планови.")),
-    Module("tasks", "Центар за задачи", "4", "operations", description=(
+    Module("tasks", "Центар за задачи", "4", "operations", True, "activities.task_center", description=(
         "Задачи што ги отвораат соодветниот документ, формулар и регистар.")),
     Module("purchasing", "Набавки и прием", "5", "operations", description=(
         "Барање за набавка и прием, поврзани со постојните регистри.")),
@@ -89,6 +89,7 @@ MODULES_BY_CODE = {m.code: m for m in MODULES}
 
 # Состојба на изградбата. Фазата е „изградена“ откако корисникот ќе ја одобри.
 PHASE_STATE = {"1": "built", "2": "in_progress", "3": "in_progress"}
+PHASE_STATE["4"] = "in_progress"
 
 OPERATIONAL = (
     "ifs", "globalgap", "document_control", "master_mapping", "registers", "calendar", "tasks",
@@ -118,6 +119,8 @@ def default_actions(role_code: str, module_code: str) -> set[str]:
             return {"read", "create", "approve"}
         return {"read"}  # dashboard, users, audit_trail, settings
     if role_code == "document_controller":
+        if module_code == "calendar":
+            return {"read", "approve"}  # потврдува дефиниции на активности (Боби, ФАЗА 4 прашање 12)
         if module_code in ("document_control", "master_mapping"):
             return {"read", "create", "edit", "approve"}
         if module_code == "discovery":

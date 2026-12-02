@@ -1,0 +1,7 @@
+<tr>
+  <td class="nowrap">{{ t.due_on|d }}{% if t.status == 'open' and t.due_on < today %} <span class="badge crit">задоцнета</span>{% endif %}</td>
+  <td><a href="{{ url_for('activities.task_detail', task_id=t.id) }}"><strong>{{ t.code or '' }}</strong> {{ t.title }}</a>
+    <div class="path">{{ standards[t.standard] }} · {{ levels[t.level] }}</div></td>
+  <td>{{ t.responsible_name or '—' }}</td>
+  <td>{% if t.status == 'done' %}<span class="badge ok">затворена</span>{% elif t.status == 'cancelled' %}<span class="badge plain">откажана</span>{% else %}<span class="badge run">отворена</span>{% endif %}</td>
+</tr>

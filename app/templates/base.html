@@ -42,6 +42,7 @@
       {% if g.user %}
       {%- set name_parts = (g.user.full_name or g.user.email).split() -%}
       <div class="appbar-user">
+        {%- set al = my_alerts() %}{% if al and al.total %}<a class="badge {{ 'crit' if al.overdue else 'warn' }}" href="{{ url_for('activities.task_center') }}" title="Задачи: задоцнети {{ al.overdue }}, во следните 7 дена {{ al.soon }}">{{ al.total }} задачи</a>{% endif %}
         <span class="avatar" aria-hidden="true">{{ (name_parts[0][:1] ~ (name_parts[1][:1] if name_parts|length > 1 else ''))|upper }}</span>
         <span class="who"><strong>{{ g.user.full_name }}</strong><span>{{ g.user.email }}</span></span>
         <a class="icon-btn" href="{{ url_for('auth.change_password') }}" title="Промени лозинка">{{ icon('key', 19) }}<span class="visually-hidden">Лозинка</span></a>

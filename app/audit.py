@@ -55,6 +55,12 @@ ACTION_LABELS = {
     "audit.verified": "Проверка на интегритет на Audit Trail",
     "system.bootstrap_admin": "Создаден почетен администратор",
     "system.migrated": "Применети миграции",
+    "activity.proposed": "Предлози за активности од Master Mapping",
+    "activity.confirmed": "Потврдена активност",
+    "activity.deactivated": "Деактивирана активност",
+    "activity.planned": "Создадени задачи од активностите",
+    "task.opened": "Отворена задача на настан",
+    "task.done": "Затворена задача со доказ",
 }
 
 

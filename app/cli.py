@@ -86,3 +86,10 @@ def register(app):
         click.echo(f"{'OK' if r['ok'] else 'ПРОБЛЕМ'}: {r['checked']} записи. {r['message']} {r['last_hash'] or ''}")
         if not r["ok"]:
             raise SystemExit(1)
+
+    @app.cli.command("plan-activities")
+    def plan_activities_cmd():
+        """Создава задачи од потврдените активности до крајот на периодот (на пр. дневен Render Cron Job)."""
+        from . import activities
+
+        click.echo(f"Нови задачи: {activities.plan(None)}")

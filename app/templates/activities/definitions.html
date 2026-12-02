@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% set active_module = 'calendar' %}
+{% block title %}Дефиниции на активности{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('activities.calendar_view') }}">Календар</a> / дефиниции</div>
+    <h1>Дефиниции на активности</h1>
+    <p class="lead">Предлози од Master Mapping: табовите со периодичност (главни), „распоред на обврски“ за записите што ги нема во табовите, колоната ФРЕКВЕНЦИЈА во GG листата и роковите за преглед. Предлогот станува активност дури кога ќе го потврдите.</p>
+  </div>
+  {% if can('calendar', 'approve') %}
+  <div class="actions"><form method="post" action="{{ url_for('activities.propose') }}">{{ csrf() }}<button class="btn" type="submit">Предложи од Master Mapping</button></form></div>
+  {% endif %}
+</div>
+<nav class="role-tabs" aria-label="Состојба">
+  <a href="{{ url_for('activities.definitions', state='proposed') }}"{% if state == 'proposed' %} class="active" aria-current="page"{% endif %}>Предлози {{ counts.proposed|n }}</a>
+  <a href="{{ url_for('activities.definitions', state='active') }}"{% if state == 'active' %} class="active" aria-current="page"{% endif %}>Активни {{ counts.active|n }}</a>
+  <a href="{{ url_for('activities.definitions', state='inactive') }}"{% if state == 'inactive' %} class="active" aria-current="page"{% endif %}>Деактивирани {{ counts.inactive|n }}</a>
+</nav>
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Активност</th><th>Периодичност</th><th>Одговорен (табела)</th><th>{% if state == 'proposed' %}Потврда{% else %}Состојба{% endif %}</th></tr></thead>
+    <tbody>
+    {% for d in rows %}
+      <tr>
+        <td><strong>{{ d.code or '' }}</strong> {{ d.title }}
+          <div class="path">{{ standards[d.standard] }} · {{ levels[d.level] }} · {{ d.source_ref }}{% if d.doc_public_id %} · {{ d.doc_public_id }}{% endif %}</div>
+          {% if d.drive_url %}<a class="small" href="{{ d.drive_url }}" target="_blank" rel="noopener">Drive</a>{% endif %}</td>
+        <td>{{ periodicity[d.periodicity] }}<div class="path">„{{ d.periodicity_text or '' }}“</div></td>
+        <td>{{ d.responsible_text or '—' }}{% if d.control_text %}<div class="path">контрола: {{ d.control_text }}</div>{% endif %}</td>
+        <td>
+        {% if state == 'proposed' and can('calendar', 'approve') %}
+          <form method="post" action="{{ url_for('activities.confirm', def_id=d.id) }}" class="form">{{ csrf() }}
+            <div class="field"><label for="u{{ d.id }}">Одговорен корисник</label><select id="u{{ d.id }}" name="responsible_user_id" required>
+              <option value="">Изберете…</option>{% for u in users %}<option value="{{ u.id }}">{{ u.full_name }}</option>{% endfor %}</select></div>
+            {% if d.periodicity != 'event' %}<div class="field"><label for="a{{ d.id }}">Прв рок</label><input type="date" id="a{{ d.id }}" name="anchor_date" value="{{ d.anchor_date or '' }}" required></div>{% endif %}
+            <div class="field"><label for="r{{ d.id }}">Регистар за доказ</label><select id="r{{ d.id }}" name="register_id">
+              <option value="">—</option>{% for r in registers %}<option value="{{ r.id }}">{{ r.name }}</option>{% endfor %}</select></div>
+            <div class="field"><label for="e{{ d.id }}">Потребен доказ</label><input type="text" id="e{{ d.id }}" name="evidence_text" value="{{ d.evidence_text or '' }}"></div>
+            <button class="btn btn-secondary btn-small" type="submit">Потврди</button>
+          </form>
+        {% elif state == 'active' %}
+          {{ d.responsible_name }}{% if d.anchor_date %} · од {{ d.anchor_date|d }}{% endif %}
+          {% if can('calendar', 'approve') %}
+          <form method="post" action="{{ url_for('activities.deactivate', def_id=d.id) }}" class="form" data-confirm="Идните отворени задачи ќе се откажат. Продолжи?">{{ csrf() }}
+            <div class="field"><label for="x{{ d.id }}">Причина</label><input type="text" id="x{{ d.id }}" name="reason" required></div>
+            <button class="btn btn-secondary btn-small" type="submit">Деактивирај</button></form>
+          {% endif %}
+        {% elif state == 'inactive' %}деактивирана {{ d.deactivated_at|dt }}
+        {% else %}<span class="muted">чека потврда</span>{% endif %}
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4" class="empty">Нема. {% if state == 'proposed' %}Притиснете „Предложи од Master Mapping“.{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
