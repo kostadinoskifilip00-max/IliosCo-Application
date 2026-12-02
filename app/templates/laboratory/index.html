@@ -10,6 +10,7 @@
   </div>
   <div class="actions">
     <a class="btn btn-secondary" href="{{ url_for('lab.export', **request.args) }}">Извоз во Excel</a>
+    <a class="btn btn-secondary" href="{{ url_for('lab.export_pdf', **request.args) }}">PDF</a>
     {% if can('laboratory', 'create') %}<a class="btn" href="{{ url_for('lab.new') }}">Нова анализа</a>{% endif %}
   </div>
 </div>
