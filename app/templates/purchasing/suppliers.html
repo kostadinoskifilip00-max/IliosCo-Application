@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% set active_module = 'suppliers' %}
+{% block title %}Добавувачи{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('purchasing.index') }}">Набавки и прием</a> / Добавувачи</div>
+    <h1>Добавувачи</h1>
+    <p class="lead">Од официјалниот регистар {% if reg %}<a href="{{ url_for('registers.detail', reg_id=reg.id) }}">{{ reg.name }}</a>{% else %}I3 (не е избран){% endif %}. Само прикажување; оценките се внесуваат во I3.</p>
+  </div>
+  <div class="actions"><button class="btn btn-secondary" type="button" data-print>Печати / PDF</button></div>
+</div>
+<p class="muted small">Сертификат: предупредување {{ warn }} дена пред „Рок на важност“. Реевалуација: означена кога „Следна оценка“ е помината.</p>
+<div class="table-wrap"><table class="table">
+  <thead><tr><th>Добавувач</th><th>Статус</th><th>Сертификати</th><th>Рок на важност</th><th>Следна оценка</th><th>Оценки</th></tr></thead>
+  <tbody>
+  {% for s in rows %}
+    <tr>
+      <td><strong>{{ s.name }}</strong></td>
+      <td>{{ s.status or '—' }}</td>
+      <td>{{ s.certs or '—' }}</td>
+      <td class="nowrap">{% if s.expiry %}{{ s.expiry|d }}{% elif s.expiry_raw %}{{ s.expiry_raw }} <span class="badge info">не е датум</span>{% else %}—{% endif %}
+        {% if s.cert_expired %} <span class="badge crit">истечен</span>{% elif s.cert_soon %} <span class="badge warn">истекува наскоро</span>{% endif %}</td>
+      <td class="nowrap">{{ s.next_eval|d if s.next_eval else '—' }}{% if s.eval_overdue %} <span class="badge crit">задоцнета</span>{% endif %}</td>
+      <td>{% for e in s.evals %}<div class="path">{{ e.date|d if e.date else 'без датум' }} · {{ e.tab }}{% if e.score %} · {{ e.score }}{% endif %}{% if e.status %} · {{ e.status }}{% endif %}</div>{% else %}—{% endfor %}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6" class="empty">Нема добавувачи: изберете го регистарот I3 во „Набавки и прием“ и синхронизирајте го.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

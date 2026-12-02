@@ -59,9 +59,9 @@ MODULES: tuple[Module, ...] = (
         "Планирани активности генерирани од постојните процедури и планови.")),
     Module("tasks", "Центар за задачи", "4", "operations", True, "activities.task_center", description=(
         "Задачи што ги отвораат соодветниот документ, формулар и регистар.")),
-    Module("purchasing", "Набавки и прием", "5", "operations", description=(
+    Module("purchasing", "Набавки и прием", "5", "operations", True, "purchasing.index", description=(
         "Барање за набавка и прием, поврзани со постојните регистри.")),
-    Module("suppliers", "Добавувачи", "5", "operations", description=(
+    Module("suppliers", "Добавувачи", "5", "operations", True, "purchasing.suppliers", description=(
         "Одобрени добавувачи, евалуација и реевалуација според постојните документи.")),
     Module("laboratory", "Лабораторија", "6", "operations", description=(
         "Лабораториски анализи, оригинални извештаи и AI предлози со човечка потврда.")),

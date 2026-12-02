@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% set active_module = 'purchasing' %}
+{% block title %}Набавки и прием{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <span class="phase-chip">Фаза 5</span>
+    <h1>Набавки и прием</h1>
+    <p class="lead">Набавките (I1), приемот (I2) и добавувачите (I3) се водат во Google Drive. Апликацијата ги чита преку синхронизираните регистри и ги поврзува, без да менува ништо.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-secondary" href="{{ url_for('purchasing.suppliers') }}">Добавувачи</a>
+    <a class="btn btn-secondary" href="{{ url_for('purchasing.forms') }}">Картички на формулари</a>
+    <button class="btn btn-secondary" type="button" data-print>Печати / PDF</button>
+  </div>
+</div>
+
+<h2>Регистри</h2>
+{% if can('purchasing', 'edit') %}
+<form method="post" action="{{ url_for('purchasing.choose') }}" class="form no-print">{{ csrf() }}
+  <div class="form-row">
+  {% for k, label in kinds.items() %}
+    <div class="field"><label for="r_{{ k }}">{{ label }}</label><select id="r_{{ k }}" name="{{ k }}">
+      <option value="">— не е избран —</option>
+      {% for r in registers %}<option value="{{ r.id }}"{% if rep.regs[k] and rep.regs[k].id == r.id %} selected{% endif %}>{{ r.name }}</option>{% endfor %}
+    </select></div>
+  {% endfor %}
+  </div>
+  <div class="form-actions"><button class="btn btn-secondary" type="submit">Зачувај</button></div>
+</form>
+{% endif %}
+<ul>
+{% for k, label in kinds.items() %}
+  <li>{{ label }}: {% if rep.regs[k] %}<a href="{{ url_for('registers.detail', reg_id=rep.regs[k].id) }}">{{ rep.regs[k].name }}</a>{% if rep.regs[k].mode != 'sync' %} <span class="badge warn">не е синхронизиран — нема редови за проверка</span>{% endif %}{% else %}<span class="badge warn">не е избран</span>{% endif %}</li>
+{% endfor %}
+</ul>
+
+<h2>Набавки без прием подолго од {{ days }} дена</h2>
+<p class="muted small">Ред во I1 со „датум“ постар од {{ days }} дена и празна колона „Датум на прием“.</p>
+<div class="table-wrap"><table class="table">
+  <thead><tr><th>Датум</th><th>Добавувач</th><th>Таб / ред</th></tr></thead>
+  <tbody>{% for r in rep.no_receipt %}<tr><td class="nowrap">{{ r.date|d }}</td><td>{{ r.supplier or '—' }}</td><td>{{ r.sheet_title }} / {{ r.row_number }}</td></tr>
+  {% else %}<tr><td colspan="3" class="empty">Нема.</td></tr>{% endfor %}</tbody>
+</table></div>
+
+<h2>Прием што не е „прифатено“</h2>
+<p class="muted small">Секој ваков прием треба да има запис за неусогласеност во регистарот I5. Апликацијата не ги поврзува сама, бидејќи двата регистри немаат заеднички клуч.</p>
+<div class="table-wrap"><table class="table">
+  <thead><tr><th>Датум на прием</th><th>Добавувач</th><th>Одлука</th><th>Таб / ред</th></tr></thead>
+  <tbody>{% for r in rep.not_accepted %}<tr><td class="nowrap">{{ r.date or '—' }}</td><td>{{ r.supplier or '—' }}</td><td>{{ r.decision }}</td><td>{{ r.sheet_title }} / {{ r.row_number }}</td></tr>
+  {% else %}<tr><td colspan="4" class="empty">Нема.</td></tr>{% endfor %}</tbody>
+</table></div>
+
+<h2>Прием по статус на добавувачот во I3</h2>
+<div class="table-wrap"><table class="table">
+  <thead><tr><th>Статус во I3</th><th>Приеми</th></tr></thead>
+  <tbody>{% for s, n in rep.by_status %}<tr><td>{{ s }}</td><td class="nowrap">{{ n|n }}</td></tr>
+  {% else %}<tr><td colspan="2" class="empty">Нема приеми.</td></tr>{% endfor %}</tbody>
+</table></div>
+
+<h2>Добавувачи во I1/I2 што ги нема во I3</h2>
+{% if not rep.known %}<p class="callout">I3 нема синхронизирани добавувачи, па споредбата не е можна.</p>{% endif %}
+<div class="table-wrap"><table class="table">
+  <thead><tr><th>Име во I1/I2</th><th>Набавки</th><th>Приеми</th></tr></thead>
+  <tbody>{% for u in rep.unknown %}<tr><td>{{ u.name }}</td><td class="nowrap">{{ u.purchases|n }}</td><td class="nowrap">{{ u.receipts|n }}</td></tr>
+  {% else %}<tr><td colspan="3" class="empty">Нема.</td></tr>{% endfor %}</tbody>
+</table></div>
+
+<h2>Алијаси на добавувачи</h2>
+<p class="muted small">Името како што е напишано во I1/I2 и истиот добавувач во I3. Се внесува рачно; апликацијата не спарува сама по сличност.</p>
+<div class="table-wrap"><table class="table">
+  <thead><tr><th>Име во I1/I2</th><th>Добавувач во I3</th><th class="no-print"></th></tr></thead>
+  <tbody>{% for a in aliases %}<tr><td>{{ a.alias }}</td><td>{{ a.supplier }}</td>
+    <td class="no-print">{% if can('purchasing', 'edit') %}<form method="post" action="{{ url_for('purchasing.alias_remove', alias_id=a.id) }}">{{ csrf() }}<button class="btn btn-secondary btn-small" type="submit">Отстрани</button></form>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="3" class="empty">Нема алијаси.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% if can('purchasing', 'edit') %}
+<form method="post" action="{{ url_for('purchasing.alias_add') }}" class="form no-print">{{ csrf() }}
+  <div class="form-row">
+    <div class="field"><label for="alias">Име во I1/I2</label><input type="text" id="alias" name="alias" required></div>
+    <div class="field"><label for="supplier">Добавувач во I3</label><input type="text" id="supplier" name="supplier" required></div>
+  </div>
+  <div class="form-actions"><button class="btn btn-secondary" type="submit">Додај алијас</button></div>
+</form>
+{% endif %}
+{% endblock %}

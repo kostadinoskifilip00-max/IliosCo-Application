@@ -21,6 +21,10 @@ DEFAULTS: dict = {
     "periods.ifs_start_month": 1,
     "periods.gg_start_month": None,          # сезона: мора да ја постави човек
     "periods.gg_season_end_month": None,
+    "purchasing.purchases_register": None,
+    "purchasing.receipts_register": None,
+    "purchasing.suppliers_register": None,
+    "purchasing.profiles_register": None,
 }
 
 LABELS = {
@@ -41,6 +45,10 @@ LABELS = {
     "periods.ifs_start_month": "IFS: прв месец на годината",
     "periods.gg_start_month": "GlobalG.A.P.: прв месец на сезоната",
     "periods.gg_season_end_month": "GlobalG.A.P.: последен месец на сезоната",
+    "purchasing.purchases_register": "Набавки: регистар I1",
+    "purchasing.receipts_register": "Набавки: регистар I2 (прием)",
+    "purchasing.suppliers_register": "Набавки: регистар I3 (оценки на добавувачи)",
+    "purchasing.profiles_register": "Набавки: регистар I3 (профил на добавувачи)",
 }
 
 
