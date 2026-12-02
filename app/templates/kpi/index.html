@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% set active_module = 'kpi' %}
+{% block title %}KPI и аналитика{% endblock %}
+{% macro num(v) %}{% if v is none %}<span class="muted">нема податоци</span>{% elif v is float %}{{ ('%.1f'|format(v)).replace('.', ',') }}{% else %}{{ v|n }}{% endif %}{% endmacro %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <span class="phase-chip">Фаза 8</span>
+    <h1>KPI и аналитика</h1>
+    <p class="lead">Секој показател е пресметан само од записите во апликацијата, со методологија и извор. Без записи стои „нема податоци“, никогаш примерна бројка.</p>
+  </div>
+  <div class="actions">
+    {% if res %}<a class="btn btn-secondary" href="{{ url_for('kpi.export', standard=standard, year=year) }}">Извоз во Excel</a>{% endif %}
+    <button class="btn btn-secondary" type="button" data-print>Печати / зачувај како PDF</button>
+    {% if can('audit_pack') %}<a class="btn btn-secondary" href="{{ url_for('kpi.pack') }}">Audit Pack</a>{% endif %}
+  </div>
+</div>
+
+<form method="get" class="filters no-print">
+  <div class="field"><label for="standard">Стандард</label><select id="standard" name="standard">
+    {% for k, label in standards.items() %}<option value="{{ k }}"{% if k == standard %} selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select></div>
+  <div class="field"><label for="year">Година (за GG: почетна година на сезоната)</label><input id="year" name="year" inputmode="numeric" value="{{ year or '' }}"></div>
+  <div class="field"><label>&nbsp;</label><button class="btn" type="submit">Прикажи</button></div>
+</form>
+
+{% if res %}
+<p class="muted small">Период: <strong>{{ standards[standard] }} {{ res.label }}</strong> ({{ res.start|d }} – {{ res.end|d }}). Споредба со претходниот период: <strong>{{ prev.label }}</strong>. Показателите означени „денес“ се моментална состојба и немаат споредба.
+{% if not restricted %}<br>Ограничените регистри (на пр. здравствени книшки) не се вклучени во бројките: немате дозвола за нив.{% endif %}</p>
+
+<div class="table-wrap"><table class="table">
+  <thead><tr><th>KPI</th><th>{{ res.label }}</th><th>{{ prev.label }}</th><th>Записи</th><th>Цел</th><th>Методологија и извор</th></tr></thead>
+  <tbody>
+  {% for k in res.kpis.values() %}
+  {% set p = prev.kpis.get(k.code) %}{% set t = targets.get(k.code) %}
+  <tr>
+    <td><strong>{{ k.code }}</strong> {{ k.name }}{% if k.snapshot %} <span class="badge plain info">денес</span>{% endif %}{% if k.detail %}<div class="muted small">{{ k.detail }}</div>{% endif %}</td>
+    <td class="nowrap">{{ num(k.value) }}{% if k.value is not none %} {{ k.unit }}{% endif %}</td>
+    <td class="nowrap">{% if k.snapshot %}—{% else %}{{ num(p.value if p else none) }}{% if p and p.value is not none %} {{ k.unit }}{% endif %}{% endif %}</td>
+    <td>{{ k.n|n if k.n is not none else '—' }}</td>
+    <td class="nowrap">{% if t %}{{ '≥' if t.direction == 'min' else '≤' }} {{ (t.target|string).replace('.', ',') }}
+      {% if k.value is not none %}{% set ok = (k.value >= t.target|float) if t.direction == 'min' else (k.value <= t.target|float) %}<span class="badge {{ 'ok' if ok else 'crit' }}">{{ 'постигната' if ok else 'не е постигната' }}</span>{% endif %}
+      {% else %}<span class="muted">—</span>{% endif %}
+      {% if can('kpi', 'edit') %}
+      <form method="post" action="{{ url_for('kpi.target') }}" class="inline no-print">{{ csrf() }}
+        <input type="hidden" name="code" value="{{ k.code }}"><input type="hidden" name="standard" value="{{ standard }}"><input type="hidden" name="year" value="{{ year }}">
+        <select name="direction" aria-label="Насока на целта"><option value="min">≥</option><option value="max">≤</option></select>
+        <input name="target" size="5" aria-label="Цел за {{ k.code }}" required><button class="btn btn-secondary" type="submit">Постави</button>
+      </form>{% endif %}</td>
+    <td class="small">{{ k.method }}<div class="muted">Извор: {{ k.source }}</div>
+      {% if confirmed.get(k.code) %}<span class="badge ok">методологијата ја потврди {{ confirmed[k.code].email }}, {{ confirmed[k.code].confirmed_at|d }}</span>
+      {% else %}<span class="badge warn">методологијата не е потврдена</span>
+        {% if can('kpi', 'approve') %}<form method="post" action="{{ url_for('kpi.confirm') }}" class="inline no-print">{{ csrf() }}<input type="hidden" name="code" value="{{ k.code }}"><input type="hidden" name="standard" value="{{ standard }}"><input type="hidden" name="year" value="{{ year }}"><button class="btn btn-secondary" type="submit">Потврди</button></form>{% endif %}
+      {% endif %}</td>
+  </tr>
+  {% endfor %}
+  {% for code, name, why in not_computed %}
+  <tr><td><strong>{{ code }}</strong> {{ name }}</td><td colspan="5" class="muted">Не се пресметува: {{ why }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+
+<h2>По месеци и квартали</h2>
+{% set months = res.months %}
+{% for k in res.kpis.values() if k.months %}
+<section class="panel">
+  <div class="panel-head"><h3>{{ k.code }} {{ k.name }} — {{ 'број на записи' if k.code != 'K11' else 'затворени задачи' }} по месец</h3></div>
+  {% set mx = [k.months|max, 1]|max %}
+  <svg class="bars" viewBox="0 0 {{ months|length * 50 }} 150" role="img" aria-label="{{ k.name }} по месец">
+    {% for v in k.months %}{% set h = (v / mx) * 100 %}
+    <rect class="bar" x="{{ loop.index0 * 50 + 8 }}" y="{{ 115 - h }}" width="34" height="{{ [h, 1]|max }}" rx="3"></rect>
+    <text class="val" x="{{ loop.index0 * 50 + 12 }}" y="{{ 110 - h }}">{{ v }}</text>
+    <text x="{{ loop.index0 * 50 + 8 }}" y="140">{{ '%02d'|format(months[loop.index0].month) }}.{{ months[loop.index0].year % 100 }}</text>
+    {% endfor %}
+  </svg>
+  <p class="small">Квартали: {% for i in range(0, k.months|length, 3) %}К{{ loop.index }}: <strong>{{ k.months[i:i+3]|sum }}</strong>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+</section>
+{% else %}
+<p class="none">Нема показатели со записи по месец за овој период.</p>
+{% endfor %}
+{% endif %}
+{% endblock %}

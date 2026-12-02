@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% set active_module = 'audit_pack' %}
+{% block title %}Audit Pack{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <span class="phase-chip">Фаза 8</span>
+    <h1>Audit Pack</h1>
+    <p class="lead">ZIP пакет за аудит: индекс (Excel и страница за печатење/PDF), замрзнатите копии на документите во сила и историските верзии, регистрите за периодот, лабораториските анализи, наодите од интерните проверки и линкови до извештаите од надворешните аудити во Drive.</p>
+  </div>
+</div>
+<form method="post" class="form">{{ csrf() }}
+  <div class="form-row">
+    <div class="field"><label for="standard">Стандард</label><select id="standard" name="standard">
+      {% for k, label in standards.items() %}<option value="{{ k }}">{{ label }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="year">Година (за GG: почетна година на сезоната)</label><input id="year" name="year" inputmode="numeric" value="{{ today.year - 1 }}" required></div>
+    <div class="field"><label for="process">Процес (незадолжително)</label><input id="process" name="process">
+      <p class="help">Дел од патеката или називот, на пр. <code>03_SUPPLIERS_PURCHASING</code>. Се применува на документите; регистрите и наодите се за целиот стандард.</p></div>
+  </div>
+  {% if not restricted %}<p class="muted small">Ограничените регистри (на пр. здравствени книшки) нема да бидат во пакетот: немате дозвола за нив.</p>{% endif %}
+  <div class="form-actions"><button class="btn" type="submit">Подготви и преземи ZIP</button></div>
+</form>
+<p class="muted small">Секое подготвување се запишува во Audit Trail. PDF: отворете го <code>index.html</code> од пакетот и „Печати / зачувај како PDF“.</p>
+{% endblock %}

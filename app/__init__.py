@@ -52,6 +52,8 @@ def create_app(overrides: dict | None = None) -> Flask:
     from .views import globalgap  # ФАЗА 9
 
     app.register_blueprint(globalgap.bp)
+    from .views import kpi as kpi_views  # ФАЗА 8
+    app.register_blueprint(kpi_views.bp)
 
     @app.before_request
     def _before():

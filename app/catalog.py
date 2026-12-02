@@ -69,11 +69,11 @@ MODULES: tuple[Module, ...] = (
         "Планирање, контролни листи, наоди и докази.")),
     Module("capa", "Неусогласености и CAPA", "7", "quality", True, "audits.capa", description=(
         "Неусогласености, корективни и превентивни активности и проверка на ефективност.")),
-    Module("kpi", "KPI и аналитика", "8", "analysis", description=(
+    Module("kpi", "KPI и аналитика", "8", "analysis", True, "kpi.index", description=(
         "KPI пресметани само од реални записи, со методологија и извор.")),
     Module("annual_archive", "Годишна архива", "3", "analysis", True, "registers.archive", description=(
         "Затворени години по стандард, годишно затворање со проверки и одобрение.")),
-    Module("audit_pack", "Audit Pack", "8", "analysis", description=(
+    Module("audit_pack", "Audit Pack", "8", "analysis", True, "kpi.pack", description=(
         "Организиран пакет документи и записи за интерен или екстерен аудит.")),
     Module("discovery", "Интеграција (Discovery)", "1", "admin", True, "integration.index",
            "Поврзување со Google Drive, читање на Master Mapping и интеграциски извештај."),
@@ -89,7 +89,7 @@ MODULES_BY_CODE = {m.code: m for m in MODULES}
 
 # Состојба на изградбата. Фазата е „изградена“ откако корисникот ќе ја одобри.
 PHASE_STATE = {"1": "built", "2": "built", "3": "built", "4": "built", "5": "built", "6": "built", "7": "built",
-               "9": "built"}
+               "8": "built", "9": "built"}
 
 OPERATIONAL = (
     "ifs", "globalgap", "document_control", "master_mapping", "registers", "calendar", "tasks",

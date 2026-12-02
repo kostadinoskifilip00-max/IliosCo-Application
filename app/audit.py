@@ -83,6 +83,10 @@ ACTION_LABELS = {
     "audit.capa_registers_changed": "Променети регистри во прегледот на CAPA",
     "gg.plot_added": "Додадена парцела (GlobalG.A.P.)",
     "gg.plot_toggled": "Активирана/деактивирана парцела (GlobalG.A.P.)",
+    "kpi.target_set": "Поставена цел за KPI",
+    "kpi.method_confirmed": "Потврдена методологија за KPI",
+    "kpi.exported": "Извоз на KPI",
+    "audit_pack.built": "Подготвен Audit Pack",
 }
 
 
