@@ -36,10 +36,11 @@ def create_app(overrides: dict | None = None) -> Flask:
         health,
         integration,
         modules,
+        purchasing,
         registers,
     )
 
-    for bp in (auth.bp, dashboard.bp, integration.bp, documents.bp, registers.bp, admin.bp, modules.bp, api.bp, health.bp):
+    for bp in (auth.bp, dashboard.bp, integration.bp, documents.bp, registers.bp, admin.bp, modules.bp, api.bp, health.bp, purchasing.bp):
         app.register_blueprint(bp)
 
     @app.before_request

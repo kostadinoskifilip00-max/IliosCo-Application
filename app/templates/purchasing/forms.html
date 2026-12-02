@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% set active_module = 'purchasing' %}
+{% block title %}Картички на формулари{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('purchasing.index') }}">Набавки и прием</a> / Картички на формулари</div>
+    <h1>Картички на формулари</h1>
+    <p class="lead">За секој формулар (точка 16): кој го пополнува и одобрува, задолжителни полиња, кој регистар се ажурира, кој документ го регулира и кои докази се потребни. Се пополнуваат рачно од процедурите, бидејќи апликацијата не ја чита содржината на Word.</p>
+  </div>
+  <div class="actions"><button class="btn btn-secondary" type="button" data-print>Печати / PDF</button></div>
+</div>
+<div class="table-wrap"><table class="table">
+  <thead><tr><th>Формулар</th>{% for k, label in fields.items() %}<th>{{ label }}</th>{% endfor %}<th>Регистар</th><th>Го регулира</th>{% if can('purchasing', 'edit') %}<th class="no-print"></th>{% endif %}</tr></thead>
+  <tbody>
+  {% for c in rows %}
+    <tr><td><a href="{{ url_for('documents.detail', doc_id=c.document_id) }}">{{ c.original_code or c.public_id }}</a><div class="path">{{ c.title }}</div></td>
+      {% for k in fields %}<td>{{ c[k] or '—' }}</td>{% endfor %}
+      <td>{{ c.register_name or '—' }}</td><td>{{ c.gov_code or c.gov_public_id or '—' }}</td>
+      {% if can('purchasing', 'edit') %}<td class="no-print"><a class="btn btn-secondary btn-small" href="{{ url_for('purchasing.forms', doc=c.document_id) }}#document">Измени</a></td>{% endif %}</tr>
+  {% else %}
+    <tr><td colspan="{{ fields|length + 3 }}" class="empty">Нема картички.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% if can('purchasing', 'edit') %}
+<h2 class="no-print">Внеси или измени картичка</h2>
+<form method="post" class="form no-print">{{ csrf() }}
+  <div class="form-row">
+    <div class="field"><label for="document">Формулар (Document ID или код)</label><input type="text" id="document" name="document" required value="{{ form.get('document') or '' }}" placeholder="FOR-I-DOB-001"></div>
+    <div class="field"><label for="governing_document">Документ што го регулира</label><input type="text" id="governing_document" name="governing_document" value="{{ form.get('governing_document') or '' }}" placeholder="PR-I-DOB-003"></div>
+  </div>
+  {% for k, label in fields.items() %}
+  <div class="field"><label for="{{ k }}">{{ label }}</label><textarea id="{{ k }}" name="{{ k }}">{{ form.get(k) or '' }}</textarea></div>
+  {% endfor %}
+  <div class="field"><label for="register_id">Регистар што се ажурира</label><select id="register_id" name="register_id"><option value="">—</option>
+    {% for r in registers %}<option value="{{ r.id }}"{% if form.get('register_id') == r.id|string %} selected{% endif %}>{{ r.name }}</option>{% endfor %}</select></div>
+  <div class="form-actions"><button class="btn" type="submit">Зачувај</button></div>
+</form>
+{% endif %}
+{% endblock %}
