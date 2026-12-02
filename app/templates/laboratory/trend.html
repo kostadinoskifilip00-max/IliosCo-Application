@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% set tab = 'trend' %}
+{% block title %}Тренд{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <span class="phase-chip">Фаза 6</span>
+    <h1>Тренд по параметар</h1>
+    <p class="lead">Сите резултати за еден параметар низ времето, со критериумот што важел при оценувањето.</p>
+  </div>
+</div>
+{% include "laboratory/_nav.html" %}
+<form class="filters" method="get">
+  <div class="field grow"><label for="parameter">Параметар</label><select id="parameter" name="parameter"><option value="">Изберете</option>
+    {% for p in parameters %}<option{% if p|lower == parameter|lower %} selected{% endif %}>{{ p }}</option>{% endfor %}</select></div>
+  <button class="btn btn-secondary" type="submit">Прикажи</button>
+</form>
+{% if parameter %}
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Датум на примерок</th><th>Категорија</th><th>Предмет / место</th><th>Резултат</th><th>Критериум</th><th>Оценка</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td class="nowrap"><a href="{{ url_for('lab.detail', aid=r.analysis_id) }}">{{ r.sampled_on|d }}</a></td>
+        <td>{{ categories[r.category] }}</td>
+        <td>{{ r.subject or '—' }}</td>
+        <td>{{ r.value_text }} {{ r.unit }}</td>
+        <td>{% if r.criterion_id %}{{ r.min_value if r.min_value is not none else '—' }} – {{ r.max_value if r.max_value is not none else '—' }}{% else %}—{% endif %}</td>
+        <td>{% if r.conformity == 'non_conforming' %}<span class="badge crit">{{ conformity[r.conformity] }}</span>{% elif r.conformity %}<span class="badge ok">{{ conformity[r.conformity] }}</span>{% else %}<span class="badge plain">{{ conformity[None] }}</span>{% endif %}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="empty">Нема резултати.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

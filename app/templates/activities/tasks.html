@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% set active_module = 'tasks' %}
+{% block title %}Центар за задачи{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <span class="phase-chip">Фаза 4</span>
+    <h1>Центар за задачи</h1>
+    <p class="lead">Задачата се затвора само со доказ: линк до записот, ред од регистар или датотека.</p>
+  </div>
+  <div class="actions"><button type="button" class="btn btn-secondary" data-print>Печати / зачувај како PDF</button></div>
+</div>
+{% if all_users %}
+<form class="filters no-print" method="get">
+  <div class="field"><label for="user">Одговорен</label><select id="user" name="user">
+    <option value="">Мои задачи</option><option value="all"{% if user_id is none %} selected{% endif %}>Сите</option>
+    {% for u in users %}<option value="{{ u.id }}"{% if user_id == u.id and request.args.get('user') %} selected{% endif %}>{{ u.full_name }}</option>{% endfor %}
+  </select></div>
+  <button class="btn btn-secondary" type="submit">Прикажи</button>
+</form>
+{% endif %}
+{% for key, label in (('overdue', 'Задоцнети'), ('today', 'Денес'), ('week', 'Оваа недела'), ('later', 'Следните 30 дена')) %}
+<section class="panel">
+  <div class="panel-head"><h2>{{ label }}</h2><span class="badge {{ 'crit' if key == 'overdue' and groups[key] else 'plain' }}">{{ groups[key]|length }}</span></div>
+  {% if groups[key] %}
+  <div class="table-wrap"><table class="table compact">
+    <thead><tr><th>Рок</th><th>Активност</th><th>Одговорен</th><th>Статус</th></tr></thead>
+    <tbody>{% for t in groups[key] %}{% include "activities/_task_row.html" %}{% endfor %}</tbody>
+  </table></div>
+  {% else %}<p class="none">Нема.</p>{% endif %}
+</section>
+{% endfor %}
+<section class="panel">
+  <div class="panel-head"><h2>На настан</h2><span class="muted small">по потреба, при промена на систем</span></div>
+  {% if groups.events %}
+  <div class="table-wrap"><table class="table compact">
+    <thead><tr><th>Активност</th><th>Одговорен</th><th></th></tr></thead>
+    <tbody>{% for e in groups.events %}
+      <tr><td><strong>{{ e.code or '' }}</strong> {{ e.title }}<div class="path">{{ standards[e.standard] }} · {{ e.periodicity_text or '' }}</div></td>
+        <td>{{ e.responsible_name or '—' }}</td>
+        <td>{% if can('tasks', 'create') %}<form method="post" action="{{ url_for('activities.open_event', def_id=e.id) }}">{{ csrf() }}<button class="btn btn-secondary btn-small" type="submit">Отвори задача</button></form>{% endif %}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}<p class="none">Нема потврдени активности на настан.</p>{% endif %}
+</section>
+{% endblock %}

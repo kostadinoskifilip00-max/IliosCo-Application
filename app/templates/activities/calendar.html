@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% set active_module = 'calendar' %}
+{% block title %}Календар на активности{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <span class="phase-chip">Фаза 4</span>
+    <h1>Календар на активности</h1>
+    <p class="lead">Задачи од потврдените активности (Master Mapping). {{ start|d }}{% if end != start %} – {{ end|d }}{% endif %}: {{ total|n }} задачи.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-secondary" href="{{ url_for('activities.definitions') }}">Дефиниции на активности</a>
+    <button type="button" class="btn btn-secondary" data-print>Печати / зачувај како PDF</button>
+  </div>
+</div>
+<nav class="role-tabs" aria-label="Преглед">
+  {% for key, label in views.items() %}<a href="{{ url_for('activities.calendar_view', view=key, date=day, standard=std) }}"{% if view == key %} class="active" aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+</nav>
+<form class="filters no-print" method="get">
+  <input type="hidden" name="view" value="{{ view }}">
+  <div class="field"><label for="date">Датум</label><input type="date" id="date" name="date" value="{{ day }}"></div>
+  <div class="field"><label for="standard">Стандард</label><select id="standard" name="standard"><option value="">Сите</option>
+    {% for k, v in standards.items() %}<option value="{{ k }}"{% if std == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+  <button class="btn btn-secondary" type="submit">Прикажи</button>
+  <a class="btn btn-secondary" href="{{ url_for('activities.calendar_view', view=view, date=prev_day, standard=std) }}">← Претходно</a>
+  <a class="btn btn-secondary" href="{{ url_for('activities.calendar_view', view=view, date=next_day, standard=std) }}">Следно →</a>
+</form>
+{% for d, items in by_day.items() %}
+<section class="panel">
+  <div class="panel-head"><h2>{{ d|d }}</h2><span class="muted small">{{ items|length }} задачи</span></div>
+  <div class="table-wrap"><table class="table compact">
+    <thead><tr><th>Рок</th><th>Активност</th><th>Одговорен</th><th>Статус</th></tr></thead>
+    <tbody>{% for t in items %}{% include "activities/_task_row.html" %}{% endfor %}</tbody>
+  </table></div>
+</section>
+{% else %}
+<p class="none">Нема задачи во овој период. Задачите се создаваат од потврдените дефиниции на активности.</p>
+{% endfor %}
+{% endblock %}

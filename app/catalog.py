@@ -44,7 +44,7 @@ MODULES: tuple[Module, ...] = (
     Module("ifs", "IFS Food v8", "2–8", "standards", description=(
         "Документација, барања, записи и подготовка за аудит според IFS Food v8. "
         "Поврзувањето со клаузули се прави само врз проверени податоци.")),
-    Module("globalgap", "GlobalG.A.P.", "9", "standards", description=(
+    Module("globalgap", "GlobalG.A.P.", "9", "standards", True, "globalgap.index", description=(
         "Производствени и контролни записи според реалниот опфат на сертификацијата.")),
     Module("document_control", "Контрола на документи", "2", "documents", True, "documents.index", description=(
         "Стабилен Document ID, верзии, одобрување, датум на стапување во сила и Архива А.")),
@@ -55,25 +55,25 @@ MODULES: tuple[Module, ...] = (
     # Без група: не е во менито, само дозвола (на пр. здравствени книшки).
     Module("registers_restricted", "Регистри со ограничен пристап", "3", "restricted", description=(
         "Право да се гледаат регистрите означени со ограничен пристап.")),
-    Module("calendar", "Календар и активности", "4", "operations", description=(
+    Module("calendar", "Календар и активности", "4", "operations", True, "activities.calendar_view", description=(
         "Планирани активности генерирани од постојните процедури и планови.")),
-    Module("tasks", "Центар за задачи", "4", "operations", description=(
+    Module("tasks", "Центар за задачи", "4", "operations", True, "activities.task_center", description=(
         "Задачи што ги отвораат соодветниот документ, формулар и регистар.")),
-    Module("purchasing", "Набавки и прием", "5", "operations", description=(
+    Module("purchasing", "Набавки и прием", "5", "operations", True, "purchasing.index", description=(
         "Барање за набавка и прием, поврзани со постојните регистри.")),
-    Module("suppliers", "Добавувачи", "5", "operations", description=(
+    Module("suppliers", "Добавувачи", "5", "operations", True, "purchasing.suppliers", description=(
         "Одобрени добавувачи, евалуација и реевалуација според постојните документи.")),
-    Module("laboratory", "Лабораторија", "6", "operations", description=(
+    Module("laboratory", "Лабораторија", "6", "operations", True, "lab.index", description=(
         "Лабораториски анализи, оригинални извештаи и AI предлози со човечка потврда.")),
-    Module("audits", "Интерни контроли и аудити", "7", "quality", description=(
+    Module("audits", "Интерни контроли и аудити", "7", "quality", True, "audits.index", description=(
         "Планирање, контролни листи, наоди и докази.")),
-    Module("capa", "Неусогласености и CAPA", "7", "quality", description=(
+    Module("capa", "Неусогласености и CAPA", "7", "quality", True, "audits.capa", description=(
         "Неусогласености, корективни и превентивни активности и проверка на ефективност.")),
-    Module("kpi", "KPI и аналитика", "8", "analysis", description=(
+    Module("kpi", "KPI и аналитика", "8", "analysis", True, "kpi.index", description=(
         "KPI пресметани само од реални записи, со методологија и извор.")),
     Module("annual_archive", "Годишна архива", "3", "analysis", True, "registers.archive", description=(
         "Затворени години по стандард, годишно затворање со проверки и одобрение.")),
-    Module("audit_pack", "Audit Pack", "8", "analysis", description=(
+    Module("audit_pack", "Audit Pack", "8", "analysis", True, "kpi.pack", description=(
         "Организиран пакет документи и записи за интерен или екстерен аудит.")),
     Module("discovery", "Интеграција (Discovery)", "1", "admin", True, "integration.index",
            "Поврзување со Google Drive, читање на Master Mapping и интеграциски извештај."),
@@ -88,7 +88,8 @@ MODULES: tuple[Module, ...] = (
 MODULES_BY_CODE = {m.code: m for m in MODULES}
 
 # Состојба на изградбата. Фазата е „изградена“ откако корисникот ќе ја одобри.
-PHASE_STATE = {"1": "built", "2": "in_progress", "3": "in_progress"}
+PHASE_STATE = {"1": "built", "2": "built", "3": "built", "4": "built", "5": "built", "6": "built", "7": "built",
+               "8": "built", "9": "built"}
 
 OPERATIONAL = (
     "ifs", "globalgap", "document_control", "master_mapping", "registers", "calendar", "tasks",
@@ -118,6 +119,8 @@ def default_actions(role_code: str, module_code: str) -> set[str]:
             return {"read", "create", "approve"}
         return {"read"}  # dashboard, users, audit_trail, settings
     if role_code == "document_controller":
+        if module_code == "calendar":
+            return {"read", "approve"}  # потврдува дефиниции на активности (Боби, ФАЗА 4 прашање 12)
         if module_code in ("document_control", "master_mapping"):
             return {"read", "create", "edit", "approve"}
         if module_code == "discovery":

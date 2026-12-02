@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% set active_module = 'tasks' %}
+{% block title %}{{ t.title }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('activities.task_center') }}">Центар за задачи</a> / задача #{{ t.id }}</div>
+    <h1>{{ t.code or '' }} {{ t.title }}</h1>
+    <p class="lead">{{ standards[t.standard] }} · {{ levels[t.level] }} · рок {{ t.due_on|d }} · одговорен {{ t.responsible_name or '—' }}
+      {% if t.status == 'open' and t.due_on < today %} · <span class="badge crit">задоцнета</span>{% endif %}</p>
+  </div>
+</div>
+<section class="panel">
+  <h2>Поврзано</h2>
+  <ul class="stack">
+    <li>Документ: {% if t.doc_public_id %}<a href="{{ url_for('documents.detail', doc_id=t.document_id) }}">{{ t.doc_public_id }}</a>{% else %}<span class="muted">не е поврзан (кодот не одговара на документ во сила)</span>{% endif %}</li>
+    <li>Образец / запис во Drive: {% if t.drive_url %}<a href="{{ t.drive_url }}" target="_blank" rel="noopener">Отвори во Drive</a>{% else %}<span class="muted">нема линк во Master Mapping</span>{% endif %}</li>
+    <li>Регистар: {% if t.register_id and (not t.register_restricted or can('registers_restricted')) %}<a href="{{ url_for('registers.detail', reg_id=t.register_id) }}">{{ t.register_name }}</a>{% else %}<span class="muted">—</span>{% endif %}</li>
+    <li>Потребен доказ: {{ t.evidence_text or '—' }}</li>
+  </ul>
+</section>
+{% if t.status == 'done' %}
+<section class="panel">
+  <h2>Затворена</h2>
+  <p>{{ t.done_at|dt }} · доказ:
+    {% if t.evidence_kind == 'link' %}<a href="{{ t.evidence_ref }}" target="_blank" rel="noopener">линк</a>
+    {% elif t.evidence_kind == 'record' %}ред #{{ t.evidence_ref }} од регистар
+    {% else %}<a href="{{ url_for('activities.evidence_file', task_id=t.id) }}">{{ t.evidence_ref }}</a> <span class="path">SHA-256 {{ t.evidence_sha256[:12] }}…</span>{% endif %}</p>
+  {% if t.note %}<p>{{ t.note }}</p>{% endif %}
+</section>
+{% elif t.status == 'cancelled' %}
+<div class="callout">Откажана: {{ t.note }}</div>
+{% elif can_close %}
+<section class="panel">
+  <h2>Затвори со доказ</h2>
+  <form method="post" enctype="multipart/form-data" class="form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field"><label for="evidence_kind">Вид на доказ</label><select id="evidence_kind" name="evidence_kind" required>
+      <option value="">Изберете…</option><option value="link">Линк до записот (Drive)</option>
+      <option value="record">Ред од синхронизиран регистар (број на ред)</option><option value="file">Датотека (до 2 MB)</option></select></div>
+    <div class="field"><label for="evidence_link">Линк</label><input type="url" id="evidence_link" name="evidence_link" placeholder="https://"></div>
+    <div class="field"><label for="evidence_record">Број на ред од регистар</label><input type="text" id="evidence_record" name="evidence_record" inputmode="numeric"></div>
+    <div class="field"><label for="evidence_file">Датотека</label><input type="file" id="evidence_file" name="evidence_file"></div>
+    <div class="field"><label for="note">Забелешка</label><textarea id="note" name="note"></textarea></div>
+    <div class="form-actions"><button class="btn" type="submit">Затвори задача</button></div>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

@@ -630,7 +630,7 @@ def _ws(s: str) -> str:
     return re.sub(r"\s+", " ", s or "").strip()
 
 
-def seed(user) -> list[dict]:
+def seed(user, entries: list | None = None) -> list[dict]:
     """Го внесува почетниот каталог од предлогот (идемпотентно). Датотеките ги наоѓа во последниот
     потврден Discovery по точна патека; колоната за датум ја зема само кога е еднозначна."""
     run = db.fetch_one("SELECT id FROM discovery_runs WHERE approved_at IS NOT NULL ORDER BY id DESC LIMIT 1")
@@ -642,7 +642,7 @@ def seed(user) -> list[dict]:
     if settings_store.get("periods.gg_start_month") is None:  # одговор на ревизорот: сезона август–јуни
         settings_store.save({"periods.gg_start_month": 8, "periods.gg_season_end_month": 6}, user)
     out = []
-    for name, standard, restricted, ambiguous, sources in SEED:
+    for name, standard, restricted, ambiguous, sources in entries or SEED:
         if db.fetch_val("SELECT 1 FROM registers WHERE name = %s", (name,)):
             out.append({"name": name, "result": "веќе постои"})
             continue
@@ -662,7 +662,9 @@ def seed(user) -> list[dict]:
                     *[set(x.get("date_columns") or []) for x in prof.values() if x.get("date_columns")] or [set()])
                 dates, any_dates = (cols if dates is None else dates & cols), any_dates or bool(cols)
                 found.append((item, t["title"] if t else ALL_TABS, (t or {}).get("header_row")))
-        date_col = next(iter(dates)) if dates and len(dates) == 1 else None
+        # „ambiguous“ може да биде и име на колона: датумот е одреден однапред (на пр. Фаза 9).
+        date_col = ambiguous if ambiguous not in ("ext", "nodate") else (
+            next(iter(dates)) if dates and len(dates) == 1 else None)
         mode = "sync" if found and (date_col or ambiguous == "nodate") else "external"
         if found and not date_col:
             notes.append("колоната за датум не е еднозначна: изберете ја рачно" if any_dates

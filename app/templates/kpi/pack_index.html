@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="mk"><head><meta charset="utf-8"><title>Audit Pack — {{ selection }}</title>
+<style>body{font:14px/1.45 system-ui,sans-serif;margin:24px;color:#1d2a1d}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccd;padding:4px 6px;text-align:left;vertical-align:top}th{background:#e8f3e3}h2{margin-top:24px}code{font-size:11px;word-break:break-all}@media print{a{color:inherit}}</style>
+</head><body>
+<h1>ILIOS стандарди — Audit Pack</h1>
+<p>{{ selection }}<br>Подготвено: {{ generated }}, {{ user.email }}.{% if not restricted %} Ограничените регистри не се вклучени.{% endif %}</p>
+{% for section, items in entries|groupby('section') %}
+<h2>{{ section }}</h2>
+<table><thead><tr><th>Наслов</th><th>Датотека</th><th>SHA-256</th><th>Забелешка</th></tr></thead><tbody>
+{% for e in items %}<tr><td>{{ e.title }}</td><td>{% if e.path %}<a href="{{ e.path|urlencode }}">{{ e.path }}</a>{% elif e.link %}<a href="{{ e.link }}">Drive</a>{% else %}—{% endif %}</td><td><code>{{ e.sha }}</code></td><td>{{ e.note }}</td></tr>{% endfor %}
+</tbody></table>
+{% endfor %}
+</body></html>

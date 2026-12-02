@@ -1,0 +1,29 @@
+{%- set a = activities_dashboard() -%}
+{% if a %}
+<section class="panel">
+  <div class="panel-head"><h2>Активности и состојба</h2><span class="muted small">Само реални записи од базата</span></div>
+  <div class="metrics">
+    <div class="metric"><strong>{{ a.docs_ifs|n }} / {{ a.docs_gg|n }}</strong><span>документи во сила (IFS / GG)</span></div>
+    <div class="metric"><strong>{{ a.review_soon|n }}</strong><span>документи за преглед во следните 30 дена</span></div>
+    <div class="metric"><strong>{{ a.review_overdue|n }}</strong><span>документи со поминат рок за преглед</span></div>
+    <div class="metric"><strong>{{ a.planned|n }} / {{ a.done|n }}</strong><span>задачи оваа година: планирани / реализирани</span></div>
+    <div class="metric"><strong>{{ a.overdue|n }}</strong><span>задоцнети задачи</span></div>
+    <div class="metric"><strong>{{ a.next7|n }} / {{ a.next30|n }}</strong><span>задачи во следните 7 / 30 дена</span></div>
+    <div class="metric"><strong>{{ (a.realization ~ ' %') if a.realization is not none else '—' }}</strong><span>реализација на доспеаните задачи</span></div>
+    <div class="metric"><strong>{{ a.open_items|n }}</strong><span>отворени ставки во регистрите (без датум на затворање)</span></div>
+    <div class="metric"><strong>{{ a.registers_nodate|n }}</strong><span>редови во регистрите без датум</span></div>
+  </div>
+  <p class="small muted">Последна синхронизација на регистрите: {{ a.registers_synced|dt if a.registers_synced else 'никогаш' }}.
+    {% if a.proposals %}Предлози за активности што чекаат потврда: <a href="{{ url_for('activities.definitions') }}">{{ a.proposals|n }}</a>.{% endif %}</p>
+  <div class="table-wrap"><table class="table compact">
+    <thead><tr><th>Показател</th><th>Достапно од</th></tr></thead>
+    <tbody>
+      <tr><td>Отворени CAPA</td><td><a href="{{ url_for('audits.capa') }}">Неусогласености и CAPA</a></td></tr>
+      <tr><td>Статус на лабораториски анализи</td><td><a href="{{ url_for('lab.index') }}">Лабораторија</a></td></tr>
+      <tr><td>Статус на интерни контроли</td><td><a href="{{ url_for('audits.index') }}">Интерни контроли и аудити</a></td></tr>
+      <tr><td>Обуки</td><td>Не е во фазите 1–9 како посебен модул</td></tr>
+      <tr><td>Годишни KPI, споредба меѓу години и трендови</td><td><a href="{{ url_for('kpi.index') }}">KPI и аналитика</a></td></tr>
+    </tbody>
+  </table></div>
+</section>
+{% endif %}

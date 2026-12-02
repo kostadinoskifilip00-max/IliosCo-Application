@@ -107,7 +107,7 @@ def test_audit_page_and_verify(admin_client):
 
 
 def test_placeholder_modules_say_not_built(admin_client):
-    page = admin_client.get("/m/capa").get_data(as_text=True)
+    page = admin_client.get("/m/ifs").get_data(as_text=True)
     assert "Овој модул сè уште не е изграден" in page
     assert admin_client.get("/m/discovery").status_code == 302
     assert admin_client.get("/m/nepostoi").status_code == 404

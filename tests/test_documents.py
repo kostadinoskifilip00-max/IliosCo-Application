@@ -514,7 +514,7 @@ def test_dashboard_points_to_the_next_step(admin_client, app, fake_google):
     google, ids = fake_google
     _with_content(google, ids)
     home = admin_client.get("/").get_data(as_text=True)
-    assert "Фаза 1: поврзување со Drive" in home and "Во изградба" in home
+    assert "Фаза 1: поврзување со Drive" in home and "Изградено" in home
     _run(admin_client, ids)
     home = admin_client.get("/").get_data(as_text=True)
     assert "Фаза 2: контрола на документи" in home and "/documents/import" in home

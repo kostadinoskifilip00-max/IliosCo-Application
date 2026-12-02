@@ -78,6 +78,14 @@ def register(app):
                        + (f" | извори: {r['sources']}" if "sources" in r else "")
                        + (f" | {'; '.join(r['notes'])}" if r.get("notes") else ""))
 
+    @app.cli.command("seed-gg")
+    def seed_gg_cmd():
+        """ФАЗА 9: GG регистрите (G6 табови, листа на препарати, P&Cs) во каталогот на регистри."""
+        from . import gg, registers
+
+        for r in registers.seed(None, gg.SEED):
+            click.echo(f"{r['name']}: {r['result']}" + (f" | {'; '.join(r['notes'])}" if r.get("notes") else ""))
+
     @app.cli.command("verify-audit")
     def verify_audit_cmd():
         """Проверка на интегритетот на Audit Trail."""
@@ -86,3 +94,10 @@ def register(app):
         click.echo(f"{'OK' if r['ok'] else 'ПРОБЛЕМ'}: {r['checked']} записи. {r['message']} {r['last_hash'] or ''}")
         if not r["ok"]:
             raise SystemExit(1)
+
+    @app.cli.command("plan-activities")
+    def plan_activities_cmd():
+        """Создава задачи од потврдените активности до крајот на периодот (на пр. дневен Render Cron Job)."""
+        from . import activities
+
+        click.echo(f"Нови задачи: {activities.plan(None)}")

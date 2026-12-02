@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf, drive_link %}
+{% block title %}Анализа {{ a.sampled_on|d }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('lab.index') }}">Лабораторија</a> / {{ categories[a.category] }}, {{ a.sampled_on|d }}</div>
+    <h1>{{ categories[a.category] }}{% if a.subject %}: {{ a.subject }}{% endif %}</h1>
+    <p class="lead">Примерок {{ a.sampled_on|d }}{% if a.analysed_on %}, анализа {{ a.analysed_on|d }}{% endif %} · {{ a.laboratory }}{% if a.report_no %} · извештај {{ a.report_no }}{% endif %}</p>
+  </div>
+  <div class="actions">
+    {% if a.report_sha256 %}<a class="btn btn-secondary" href="{{ url_for('lab.report', aid=a.id) }}">Копија од извештајот</a>{% endif %}
+    {% if a.drive_file_id %}{{ drive_link('https://drive.google.com/file/d/' ~ a.drive_file_id ~ '/view', 'Оригинал во Drive') }}{% endif %}
+    {% if not a.confirmed_at and can('laboratory', 'approve') and results %}
+    <form method="post" action="{{ url_for('lab.confirm', aid=a.id) }}">{{ csrf() }}<button class="btn" type="submit">Потврди ги резултатите</button></form>{% endif %}
+  </div>
+</div>
+<p>{% if a.confirmed_at %}<span class="badge ok">Потврдено</span> {{ a.confirmed_email }}, {{ a.confirmed_at|dt }}. Резултатите се заклучени.
+{% else %}<span class="badge warn">Чека потврда</span> Внесено од {{ a.created_email or 'систем' }}. По потврдата резултатите не се менуваат.{% endif %}</p>
+{% if a.report_name %}<p class="path">Извештај: {{ a.report_name }}{% if a.report_sha256 %} · SHA-256 {{ a.report_sha256[:16] }}…{% endif %}</p>{% endif %}
+{% if a.note %}<p>{{ a.note }}</p>{% endif %}
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Параметар</th><th>Резултат</th><th>Единица</th><th>Критериум</th><th>Оценка</th>{% if not a.confirmed_at and can('laboratory', 'create') %}<th></th>{% endif %}</tr></thead>
+    <tbody>
+    {% for r in results %}
+      <tr>
+        <td>{{ r.parameter }}</td>
+        <td>{{ r.value_text }}</td>
+        <td>{{ r.unit or '—' }}</td>
+        <td>{% if r.criterion_id %}{{ r.min_value if r.min_value is not none else '—' }} – {{ r.max_value if r.max_value is not none else '—' }}<div class="path">{{ r.source_note }}</div>{% else %}<span class="muted">нема одобрен критериум</span>{% endif %}</td>
+        <td>{% if r.conformity == 'conforming' %}<span class="badge ok">{{ conformity[r.conformity] }}</span>{% elif r.conformity == 'non_conforming' %}<span class="badge crit">{{ conformity[r.conformity] }}</span>{% else %}<span class="badge plain">{{ conformity[None] }}</span>{% endif %}</td>
+        {% if not a.confirmed_at and can('laboratory', 'create') %}<td><form method="post" action="{{ url_for('lab.delete_result', aid=a.id, rid=r.id) }}" data-confirm="Да се избрише резултатот?">{{ csrf() }}<button class="btn btn-secondary btn-small" type="submit">Избриши</button></form></td>{% endif %}
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="empty">Нема внесени резултати.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% if not a.confirmed_at and can('laboratory', 'create') %}
+<h2>Додај резултат</h2>
+<form method="post" action="{{ url_for('lab.add_result', aid=a.id) }}" class="form">
+  {{ csrf() }}
+  <div class="form-row">
+    <div class="field"><label for="parameter">Параметар</label><input type="text" id="parameter" name="parameter" required></div>
+    <div class="field"><label for="value_text">Резултат</label><input type="text" id="value_text" name="value_text" required>
+      <div class="help">Број (на пр. 0,05) се оценува. „&lt;0,01“, „не е детектирано“ и сл. остануваат неоценети.</div></div>
+    <div class="field"><label for="unit">Единица</label><input type="text" id="unit" name="unit">
+      <div class="help">Мора да е иста како кај критериумот.</div></div>
+  </div>
+  <div class="form-actions"><button class="btn" type="submit">Додај</button></div>
+</form>
+{% endif %}
+{% endblock %}

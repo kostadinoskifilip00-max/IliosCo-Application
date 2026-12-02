@@ -1,0 +1,6 @@
+<nav class="role-tabs" aria-label="Лабораторија">
+  <a href="{{ url_for('lab.index') }}"{% if tab == 'index' %} class="active" aria-current="page"{% endif %}>Анализи</a>
+  <a href="{{ url_for('lab.criteria') }}"{% if tab == 'criteria' %} class="active" aria-current="page"{% endif %}>Критериуми</a>
+  <a href="{{ url_for('lab.warnings') }}"{% if tab == 'warnings' %} class="active" aria-current="page"{% endif %}>Предупредувања</a>
+  <a href="{{ url_for('lab.trend') }}"{% if tab == 'trend' %} class="active" aria-current="page"{% endif %}>Тренд</a>
+</nav>

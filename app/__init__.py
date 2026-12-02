@@ -28,6 +28,7 @@ def create_app(overrides: dict | None = None) -> Flask:
     timefmt.set_timezone(config["APP_TIMEZONE"])
 
     from .views import (
+        activities,
         admin,
         api,
         auth,
@@ -36,11 +37,23 @@ def create_app(overrides: dict | None = None) -> Flask:
         health,
         integration,
         modules,
+        purchasing,
         registers,
     )
 
-    for bp in (auth.bp, dashboard.bp, integration.bp, documents.bp, registers.bp, admin.bp, modules.bp, api.bp, health.bp):
+    for bp in (auth.bp, dashboard.bp, integration.bp, documents.bp, registers.bp, activities.bp, admin.bp, modules.bp, api.bp, health.bp, purchasing.bp):
         app.register_blueprint(bp)
+    from .views import laboratory  # ФАЗА 6
+
+    app.register_blueprint(laboratory.bp)
+
+    from .views import audits as audits_views  # ФАЗА 7
+    app.register_blueprint(audits_views.bp)
+    from .views import globalgap  # ФАЗА 9
+
+    app.register_blueprint(globalgap.bp)
+    from .views import kpi as kpi_views  # ФАЗА 8
+    app.register_blueprint(kpi_views.bp)
 
     @app.before_request
     def _before():

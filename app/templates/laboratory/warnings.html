@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% set tab = 'warnings' %}
+{% block title %}Предупредувања{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <span class="phase-chip">Фаза 6</span>
+    <h1>Предупредувања</h1>
+    <p class="lead">Резултати надвор од одобрен критериум. Неусогласеноста и CAPA се отвораат во Фаза 7.</p>
+  </div>
+</div>
+{% include "laboratory/_nav.html" %}
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Датум</th><th>Категорија</th><th>Предмет / место</th><th>Параметар</th><th>Резултат</th><th>Критериум</th><th>Статус</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td class="nowrap"><a href="{{ url_for('lab.detail', aid=r.analysis_id) }}">{{ r.sampled_on|d }}</a></td>
+        <td>{{ categories[r.category] }}</td>
+        <td>{{ r.subject or '—' }}</td>
+        <td>{{ r.parameter }}</td>
+        <td><strong>{{ r.value_text }}</strong> {{ r.unit }}</td>
+        <td>{{ r.min_value if r.min_value is not none else '—' }} – {{ r.max_value if r.max_value is not none else '—' }}</td>
+        <td>{% if r.confirmed_at %}<span class="badge crit">Потврдено</span>{% else %}<span class="badge warn">Чека потврда</span>{% endif %}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="7" class="empty">Нема резултати надвор од критериум.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

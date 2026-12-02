@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% set active_module = 'capa' %}
+{% block title %}Неусогласености и CAPA{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <span class="phase-chip">Фаза 7</span>
+    <h1>Неусогласености и CAPA</h1>
+    <p class="lead">Се водат во постојните Excel регистри (посебни по вид). Апликацијата ги прикажува на едно место, од синхронизираните регистри, заедно со отворените наоди од интерните проверки.</p>
+  </div>
+  <div class="actions"><a class="btn btn-secondary" href="{{ url_for('audits.index') }}">Интерни проверки</a></div>
+</div>
+
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Регистар</th><th>Стандард</th><th>Редови</th><th>Отворени</th></tr></thead>
+    <tbody>
+    {% for r in regs %}
+      <tr><td><a href="{{ url_for('registers.detail', reg_id=r.id) }}"><strong>{{ r.name }}</strong></a>
+          {% if r.mode != 'sync' %}<div class="path">надворешен: редовите не се читаат (Регистри → измени → синхронизација)</div>
+          {% elif not r.closed_column %}<div class="path">изберете „колона: датум на затворање“ за да се гледаат отворените</div>{% endif %}</td>
+        <td>{{ standards[r.standard] }}</td><td>{{ r.n_rows|n if r.mode == 'sync' else '—' }}</td>
+        <td>{{ r.n_open|n if r.closed_column else '—' }}</td></tr>
+    {% else %}
+      <tr><td colspan="4" class="empty">Не се избрани регистри за прегледот.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h2>Отворени записи во регистрите</h2>
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Датум</th><th>Регистар</th><th>Запис</th></tr></thead>
+    <tbody>
+    {% for x in rows %}
+      <tr><td class="nowrap">{{ x.occurred_on|d if x.occurred_on else 'без датум' }}</td>
+        <td>{{ x.register_name }}<div class="path">{{ x.file_name }} / {{ x.sheet_title }} / ред {{ x.row_number }}</div></td>
+        <td>{% for h, v in x.cells if v %}<span class="muted">{{ h }}:</span> {{ v }}{% if not loop.last %} · {% endif %}{% endfor %}</td></tr>
+    {% else %}
+      <tr><td colspan="3" class="empty">Нема отворени записи (или регистрите немаат колона за датум на затворање).</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h2>Отворени наоди од интерни проверки</h2>
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Наод</th><th>Област</th><th>Класификација</th><th>Рок</th><th>Бр. во регистарот</th></tr></thead>
+    <tbody>
+    {% for f in findings %}
+      <tr><td><a href="{{ url_for('audits.finding', fid=f.id) }}">{{ f.public_id }}</a></td><td>{{ f.area }}</td><td>{{ classes[f.classification] }}</td>
+        <td class="nowrap">{% if f.due_date %}{{ f.due_date|d }}{% if f.due_date < today %} <span class="badge crit">задоцнет</span>{% endif %}{% else %}—{% endif %}</td>
+        <td>{% if f.nc_ref %}{{ f.nc_ref }}{% else %}<span class="badge warn">не е внесен во регистар</span>{% endif %}</td></tr>
+    {% else %}
+      <tr><td colspan="5" class="empty">Нема отворени наоди.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if can('capa', 'edit') %}
+<div class="panel">
+  <h2>Регистри во прегледот</h2>
+  <form method="post" class="form">{{ csrf() }}
+    {% for r in all_regs %}<div class="field"><label><input type="checkbox" name="register" value="{{ r.id }}"{% if r.capa_view %} checked{% endif %}> {{ r.name }}</label></div>{% endfor %}
+    <button class="btn btn-secondary" type="submit">Зачувај избор</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}
