@@ -72,6 +72,15 @@ ACTION_LABELS = {
     "lab.result_deleted": "Лабораторија: избришан резултат пред потврдата",
     "lab.analysis_confirmed": "Лабораторија: потврдени резултати",
     "lab.exported": "Лабораторија: извоз во Excel",
+    "audit.checklist_created": "Внесена чек-листа за интерна проверка",
+    "audit.checklist_approved": "Одобрена чек-листа за интерна проверка",
+    "audit.planned": "Планирана интерна проверка",
+    "audit.answers_saved": "Одговори во интерна проверка",
+    "audit.finding_opened": "Отворен наод од интерна проверка",
+    "audit.finding_updated": "Изменет наод од интерна проверка",
+    "audit.finding_closed": "Затворен наод по проверка на ефективност",
+    "audit.completed": "Завршена интерна проверка",
+    "audit.capa_registers_changed": "Променети регистри во прегледот на CAPA",
 }
 
 

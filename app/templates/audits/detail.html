@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% set active_module = 'audits' %}
+{% block title %}{{ a.area }}{% endblock %}
+{% block content %}
+{% set editable = a.status != 'completed' and can('audits', 'edit') %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('audits.index', year=a.year) }}">Интерни проверки {{ a.year }}</a> / {{ a.area }}</div>
+    <h1>{{ kinds[a.kind] }}: {{ a.area }}</h1>
+    <p class="lead">{{ standards[a.standard] }} · {{ '%02d'|format(a.planned_month) }}.{{ a.year }} · ревизор {{ a.auditor_name }} · {{ statuses[a.status] }}{% if a.checklist_name %} · чек-листа {{ a.checklist_name }}{% endif %}</p>
+  </div>
+  <div class="actions"><a class="btn btn-secondary" href="{{ url_for('audits.report', aid=a.id) }}">Извештај (печати / PDF)</a></div>
+</div>
+{% if a.independence_warning %}<div class="callout"><strong>Предупредување:</strong> {{ a.independence_warning }}</div>{% endif %}
+{% if a.summary %}<div class="callout neutral"><strong>Заклучок:</strong> {{ a.summary }}</div>{% endif %}
+
+{% if items %}
+<h2>Чек-листа</h2>
+<form method="post" action="{{ url_for('audits.answers', aid=a.id) }}">{{ csrf() }}
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Барање</th><th>Одговор</th><th>Забелешка / доказ</th></tr></thead>
+    <tbody>
+    {% for it in items %}
+      {% if loop.first or it.section != items[loop.index0 - 1].section %}{% if it.section %}<tr><th colspan="3">{{ it.section }}</th></tr>{% endif %}{% endif %}
+      <tr>
+        <td><strong>{{ it.code or it.seq }}</strong> {{ it.requirement }}{% if it.level %} <span class="badge plain">{{ it.level }}</span>{% endif %}
+          {% if it.criteria %}<div class="path">{{ it.criteria }}</div>{% endif %}
+          {% if it.problem %}<div><span class="badge crit">{{ it.problem }}</span></div>{% endif %}</td>
+        <td class="nowrap">{% if editable %}
+          {% for k, v in results.items() %}<label><input type="radio" name="r{{ it.id }}" value="{{ k }}"{% if it.result == k %} checked{% endif %}> {{ v }}</label><br>{% endfor %}
+          {% if not it.finding %}<label for="c{{ it.id }}" class="small">Класификација (ако е неусогласено)</label>
+          <select id="c{{ it.id }}" name="c{{ it.id }}"><option value="">—</option>{% for k, v in classes.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select>{% endif %}
+          {% else %}{{ results.get(it.result, 'без одговор') }}{% endif %}
+          {% if it.finding %}<div><span class="badge warn">наод {{ it.finding }}</span></div>{% endif %}</td>
+        <td>{% if editable %}<textarea name="n{{ it.id }}" aria-label="Забелешка">{{ it.note or '' }}</textarea>
+          <input type="text" name="e{{ it.id }}" aria-label="Доказ (линк)" placeholder="Доказ: линк во Drive" value="{{ it.evidence or '' }}">
+          {% else %}{{ it.note or '' }}{% if it.evidence %}<div class="path">{{ it.evidence }}</div>{% endif %}{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% if editable %}<p><button class="btn" type="submit">Зачувај одговори</button> <span class="muted small">„Неусогласено“ секогаш отвора наод.</span></p>{% endif %}
+</form>
+{% endif %}
+
+<h2>Наоди</h2>
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Наод</th><th>Опис</th><th>Класификација</th><th>Рок</th><th>Бр. во регистарот</th><th>Статус</th></tr></thead>
+    <tbody>
+    {% for f in findings %}
+      <tr><td><a href="{{ url_for('audits.finding', fid=f.id) }}">{{ f.public_id }}</a></td><td>{{ f.description }}</td>
+        <td>{{ classes[f.classification] }}</td><td class="nowrap">{{ f.due_date|d if f.due_date else '—' }}</td>
+        <td>{{ f.nc_ref or '—' }}</td><td>{{ 'Затворен' if f.status == 'closed' else 'Отворен' }}</td></tr>
+    {% else %}
+      <tr><td colspan="6" class="empty">Нема наоди.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if editable %}
+<div class="grid-2">
+  <div class="panel">
+    <h2>Нов наод</h2>
+    <form method="post" action="{{ url_for('audits.add_finding', aid=a.id) }}" class="form">{{ csrf() }}
+      <div class="field"><label for="description">Опис</label><textarea id="description" name="description" required></textarea></div>
+      <div class="field"><label for="classification">Класификација</label><select id="classification" name="classification" required><option value="">—</option>{% for k, v in classes.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></div>
+      <div class="field"><label for="responsible">Одговорно лице</label><input type="text" id="responsible" name="responsible"></div>
+      <div class="field"><label for="due_date">Рок</label><input type="date" id="due_date" name="due_date"></div>
+      <button class="btn btn-secondary" type="submit">Отвори наод</button>
+    </form>
+  </div>
+  <div class="panel">
+    <h2>Заврши ја проверката</h2>
+    <form method="post" action="{{ url_for('audits.complete', aid=a.id) }}" class="form" data-confirm="По завршувањето одговорите не може да се менуваат. Продолжи?">{{ csrf() }}
+      <div class="field"><label for="summary">Заклучок</label><textarea id="summary" name="summary" required></textarea></div>
+      <button class="btn" type="submit">Заврши</button>
+    </form>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

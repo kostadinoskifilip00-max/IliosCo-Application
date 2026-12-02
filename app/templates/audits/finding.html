@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% set active_module = 'audits' %}
+{% block title %}{{ f.public_id }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('audits.detail', aid=f.aid) }}">{{ f.area }}</a> / {{ f.public_id }}</div>
+    <h1>Наод {{ f.public_id }}</h1>
+    <p class="lead">{{ classes[f.classification] }} · {{ standards[f.standard] }} · {{ 'Затворен ' ~ (f.closed_at|dt) if f.status == 'closed' else 'Отворен' }}</p>
+  </div>
+</div>
+<p>{{ f.description }}</p>
+{% if f.status == 'closed' %}
+<div class="callout neutral"><strong>Проверка на ефективност:</strong> {{ f.close_comment }}<br>Бр. во регистарот: {{ f.nc_ref }}</div>
+{% else %}
+<div class="callout">Неусогласеноста и CAPA се водат во Excel регистарот (I5, I29, I30, I31 или G1 CAPA_Log). Внесете го нивниот број тука. Наодот се затвора само по проверка на ефективност.</div>
+{% if can('audits', 'edit') %}
+<form method="post" class="form">{{ csrf() }}
+  <div class="form-row">
+    <div class="field"><label for="responsible">Одговорно лице</label><input type="text" id="responsible" name="responsible" value="{{ f.responsible or '' }}"></div>
+    <div class="field"><label for="due_date">Рок</label><input type="date" id="due_date" name="due_date" value="{{ f.due_date or '' }}"></div>
+  </div>
+  <div class="field"><label for="nc_ref">Број на неусогласеноста / CAPA во Excel регистарот</label><input type="text" id="nc_ref" name="nc_ref" value="{{ f.nc_ref or '' }}"></div>
+  <div class="field"><label for="evidence">Доказ (линк во Drive)</label><input type="text" id="evidence" name="evidence" value="{{ f.evidence or '' }}"></div>
+  <button class="btn btn-secondary" type="submit">Зачувај</button>
+</form>
+{% endif %}
+{% if can('audits', 'approve') %}
+<div class="panel">
+  <h2>Затвори по проверка на ефективност</h2>
+  <form method="post" action="{{ url_for('audits.close_finding', fid=f.id) }}" class="form">{{ csrf() }}
+    <div class="field"><label for="comment">Како е проверена ефективноста</label><textarea id="comment" name="comment" required></textarea></div>
+    <button class="btn" type="submit">Затвори наод</button>
+  </form>
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

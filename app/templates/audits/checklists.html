@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% set active_module = 'audits' %}
+{% block title %}Чек-листи{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('audits.index') }}">Интерни проверки</a> / Чек-листи</div>
+    <h1>Чек-листи за интерна проверка</h1>
+    <p class="lead">Само од документите на ILIOS: GlobalG.A.P. и GRASP од табот P&amp;Cs на официјалната xlsx; IFS прашањата од EL-I-IPR-001, внесени еднаш и одобрени.</p>
+  </div>
+</div>
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Чек-листа</th><th>Стандард</th><th>Извор</th><th>Прашања</th><th>Статус</th></tr></thead>
+    <tbody>
+    {% for c in rows %}
+      <tr><td><a href="{{ url_for('audits.checklist', cid=c.id) }}"><strong>{{ c.name }}</strong></a>{% if c.n_problems %} <span class="badge crit">{{ c.n_problems }} со грешка</span>{% endif %}</td>
+        <td>{{ standards[c.standard] }}</td><td class="path">{{ c.file_name }}{% if c.sheet_title %} / {{ c.sheet_title }}{% endif %}</td>
+        <td>{{ c.n|n }}</td><td>{{ 'Одобрена' if c.status == 'approved' else 'Нацрт' }}</td></tr>
+    {% else %}
+      <tr><td colspan="5" class="empty">Нема чек-листи.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% if can('audits', 'edit') %}
+<div class="panel">
+  <h2>Нова чек-листа</h2>
+  <form method="post" class="form">{{ csrf() }}
+    <div class="form-row">
+      <div class="field"><label for="name">Назив</label><input type="text" id="name" name="name" required value="{{ form.get('name') or '' }}"></div>
+      <div class="field"><label for="standard">Стандард</label><select id="standard" name="standard">{% for k, v in standards.items() %}<option value="{{ k }}"{% if form.get('standard') == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+      <div class="field"><label for="source">Извор</label><select id="source" name="source"><option value="xlsx">xlsx (таб P&amp;Cs)</option><option value="manual"{% if form.get('source') == 'manual' %} selected{% endif %}>Внес од документ</option></select></div>
+    </div>
+    <div class="field"><label for="drive">Оригиналот во Drive (линк или ID)</label><input type="text" id="drive" name="drive" required value="{{ form.get('drive') or '' }}"></div>
+    <div class="field"><label for="sheet_title">Таб (за xlsx; празно = P&amp;Cs)</label><input type="text" id="sheet_title" name="sheet_title" value="{{ form.get('sheet_title') or '' }}"></div>
+    <div class="field"><label for="items">Прашања од документот (за внес: по едно во ред, „## оддел“ за нов оддел)</label><textarea id="items" name="items" rows="10">{{ form.get('items') or '' }}</textarea></div>
+    <button class="btn" type="submit">Внеси како нацрт</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}
