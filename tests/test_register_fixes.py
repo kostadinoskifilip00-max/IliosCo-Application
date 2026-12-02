@@ -264,5 +264,5 @@ def test_migration_0007_audits_the_quality_manager_revocation(db_url, tmp_path, 
     monkeypatch.setattr(db, "MIGRATIONS_DIR", real)
     db.migrate(db_url)
     with db.connect(db_url) as c:
-        n = c.execute("SELECT count(*) AS n FROM audit_log WHERE action = 'role.permissions_changed' AND entity_id = 'quality_manager'").fetchone()["n"]
+        n = c.execute("SELECT count(*) AS n FROM audit_log WHERE action = 'role.permissions_changed' AND entity_id = 'quality_manager' AND actor_label = 'систем (миграција 0006)'").fetchone()["n"]
     assert n == 1

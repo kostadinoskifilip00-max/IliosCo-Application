@@ -408,8 +408,24 @@ def settings():
             changed = settings_store.save(changes, g.user)
             flash("Поставките се зачувани." if changed else "Нема промени.", "success" if changed else "info")
             return redirect(url_for("admin.settings"))
+    from .. import mail
     return render_template("admin/settings.html", values=values, form=form, errors=errors,
-                           role_labels=A.ROLE_LABELS, default_regex=A.DEFAULT_CODE_PATTERN)
+                           role_labels=A.ROLE_LABELS, default_regex=A.DEFAULT_CODE_PATTERN,
+                           mail_missing=mail.missing(), mail_missing_msg=mail.MISSING_MSG)
+
+
+@bp.post("/settings/mail-test")
+@security.require("settings", "edit")
+def mail_test():
+    from .. import mail
+    from ..doccontrol import DocError
+    try:
+        mail.send_test(g.user)
+    except DocError as exc:
+        flash(str(exc), "error")
+    else:
+        flash(f"Пробната порака е испратена до {g.user['email']}.", "success")
+    return redirect(url_for("admin.settings"))
 
 
 # ------------------------------------------------------------------ Audit Trail

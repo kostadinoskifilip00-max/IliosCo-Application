@@ -101,3 +101,13 @@ def register(app):
         from . import activities
 
         click.echo(f"Нови задачи: {activities.plan(None)}")
+
+    @app.cli.command("send-digests")
+    def send_digests_cmd():
+        """Дневен преглед на задачите по е-пошта (еднаш дневно; без SMTP поставки — исклучено)."""
+        from . import mail
+
+        res = mail.send_digests()
+        click.echo(f"Испратени: {res['sent']}, неуспешни: {res['failed']}" + (f" ({res['skipped']})" if res["skipped"] else ""))
+        if res["failed"]:
+            raise SystemExit(1)

@@ -1,8 +1,11 @@
 """ФАЗА 7: интерни проверки (план, чек-листи, наоди) и преглед на неусогласености и CAPA."""
 from __future__ import annotations
 
+from urllib.parse import quote
+
 from flask import (
     Blueprint,
+    Response,
     abort,
     flash,
     g,
@@ -127,8 +130,30 @@ def finding(fid: int):
 @bp.post("/findings/<int:fid>/close")
 @security.require("audits", "approve")
 def close_finding(fid: int):
-    return _act(lambda: AU.close_finding(fid, request.form.get("comment"), g.user), "Наодот е затворен.",
+    return _act(lambda: AU.submit_closure(fid, request.form, request.files.get("document_file"), g.user),
+                "Затворањето е поднесено. Наодот се затвора кога раководството ќе го одобри.",
                 url_for("audits.finding", fid=fid))
+
+
+@bp.post("/findings/<int:fid>/decide")
+@security.require("capa", "approve")
+def decide_closure(fid: int):
+    approve = request.form.get("decision") == "approve"
+    return _act(lambda: AU.decide_closure(fid, approve, request.form.get("note"), g.user),
+                "Наодот е затворен." if approve else "Затворањето е вратено.", url_for("audits.finding", fid=fid))
+
+
+@bp.route("/findings/<int:fid>/document")
+@security.require("audits")
+def finding_document(fid: int):
+    f = db.fetch_one("SELECT close_document_sha256, close_document_name FROM audit_findings WHERE id = %s", (fid,))
+    sf = D.stored_file(f["close_document_sha256"]) if f and f["close_document_sha256"] else None
+    if not sf:
+        abort(404)
+    name = (f["close_document_name"] or "dokument").replace('"', "").replace("/", "-")[:120]
+    ascii_name = name.encode("ascii", "ignore").decode() or "dokument"
+    return Response(bytes(sf["content"]), mimetype=sf["mime_type"], headers={
+        "Content-Disposition": f"attachment; filename=\"{ascii_name}\"; filename*=UTF-8''{quote(name)}"})
 
 
 @bp.route("/checklists", methods=["GET", "POST"])

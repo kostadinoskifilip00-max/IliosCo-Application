@@ -15,13 +15,12 @@
 
 <section class="panel">
   <div class="panel-head"><h2>Контролни точки</h2></div>
-  <p>Верзија: <strong>IFA v6 Smart</strong> (потврдено од ревизорот). Извори: табот P&amp;Cs од чек-листите и официјалниот документ.</p>
-  <div class="callout"><strong>Официјалниот документ IFA v6 Smart не е доставен.</strong> Контролните точки од табот P&amp;Cs не се споредени со него; апликацијата не внесува точки од меморија.</div>
+  <p>Верзија: <strong>IFA v6 Smart</strong> (потврдено од ревизорот). Извор на контролните точки: табот P&amp;Cs од чек-листите, кој се ажурира со плановите пред ревизија. Апликацијата не внесува точки од меморија.</p>
   <div class="table-wrap"><table class="table">
-    <thead><tr><th>Чек-листа (P&amp;Cs)</th><th>Редови</th><th>Редови со скршени референци (#REF!)</th></tr></thead>
+    <thead><tr><th>Чек-листа (P&amp;Cs)</th><th>Редови</th><th>Редови со скршени референци (#REF!)</th><th>Последна синхронизација</th></tr></thead>
     <tbody>
-    {% for c in cps %}<tr><td>{{ c.file }}</td><td>{{ c.rows|n }}</td><td>{% if c.broken_rows %}<span class="badge warn">{{ c.broken_rows|n }}</span>{% else %}0{% endif %}</td></tr>
-    {% else %}<tr><td colspan="3" class="empty">Табот P&amp;Cs не е синхронизиран (<code>flask seed-gg</code>, потоа синхронизација на регистрите).</td></tr>{% endfor %}
+    {% for c in cps %}<tr><td>{{ c.file }}</td><td>{{ c.rows|n }}</td><td>{% if c.broken_rows %}<span class="badge warn">{{ c.broken_rows|n }}</span>{% else %}0{% endif %}</td><td>{{ c.synced_at|dt if c.synced_at else '—' }}</td></tr>
+    {% else %}<tr><td colspan="4" class="empty">Табот P&amp;Cs не е синхронизиран (<code>flask seed-gg</code>, потоа синхронизација на регистрите).</td></tr>{% endfor %}
     </tbody>
   </table></div>
 </section>

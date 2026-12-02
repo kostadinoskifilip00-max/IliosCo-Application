@@ -73,4 +73,10 @@
   </fieldset>
   {% if not readonly %}<div class="form-actions"><button class="btn" type="submit">Зачувај поставки</button></div>{% endif %}
 </form>
+<section class="panel">
+  <div class="panel-head"><h2>Е-пошта (Gmail, iliosco.mk)</h2></div>
+  {% if mail_missing %}<div class="callout">{{ mail_missing_msg }} Недостасува: {{ mail_missing|join(', ') }}.</div>
+  {% else %}<p>Е-поштата е вклучена. Дневен преглед на задачите (задоцнети и со рок во следните 7 дена) се праќа еднаш дневно.</p>{% endif %}
+  {% if not readonly %}<form method="post" action="{{ url_for('admin.mail_test') }}">{{ csrf() }}<button class="btn btn-secondary" type="submit">Испрати пробна порака</button></form>{% endif %}
+</section>
 {% endblock %}

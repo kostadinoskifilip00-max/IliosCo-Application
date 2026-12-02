@@ -32,6 +32,18 @@ _MONTHS = ("јануари", "февруари", "март", "април", "ма
            "ноември", "декември")
 
 
+def parse_periodicities(text: str | None) -> list[str]:
+    """Како parse_periodicity; текст со „дневно“ и „неделно“ дава посебна активност за секоја наведена
+    периодичност (ревизорот, Ф4, 02.12.2026), на пр. „дневно/ при косење, неделно на трактори, месечно…“."""
+    one = parse_periodicity(text)
+    if one:
+        return [one]
+    t = A.normalize_text(text)
+    if "дневно" not in t or "неделно" not in t:
+        return []
+    return ["daily", "weekly"] + (["monthly"] if "месечно" in t.replace("2хмесечно", "") else [])
+
+
 def parse_periodicity(text: str | None) -> str | None:
     """Една периодичност од текст во табела; повеќе или непозната: None (човек одлучува)."""
     t = re.sub(r"\s+", "", A.normalize_text(text))
@@ -48,14 +60,17 @@ def parse_periodicity(text: str | None) -> str | None:
     return found[0] if len(found) == 1 else None
 
 
-def parse_month_year(text: str | None) -> dt.date | None:
-    """„април 2027“ → 30.04.2027 (крај на месецот). Без година: None (Боби ја додава, прашање 7)."""
+REVIEW_YEAR_DEFAULT = 2026   # месец без година = 2026; потоа годишно (ревизорот, Ф4, 02.12.2026)
+
+
+def parse_month_year(text: str | None, default_year: int | None = None) -> dt.date | None:
+    """„април 2027“ → 30.04.2027 (крај на месецот). Без година: default_year, или None."""
     t = A.normalize_text(text)
     m = re.search(r"(\d{4})", t)
     month = next((i + 1 for i, name in enumerate(_MONTHS) if name in t), None)
-    if not m or not month:
+    if not month or not (m or default_year):
         return None
-    y = int(m.group(1))
+    y = int(m.group(1)) if m else default_year
     return dt.date(y, month, calendar.monthrange(y, month)[1])
 
 
@@ -214,14 +229,14 @@ def propose(user, client) -> dict:
                     text = _cell(r, c0 + when).strip()
                     if not text and not _cell(r, c0 + who).strip():
                         continue
-                    per = parse_periodicity(text)
-                    if per is None:
+                    pers = parse_periodicities(text)
+                    if not pers:
                         res["unparsed"].append(f"{title.strip()} ред {n} ({code}, {LEVELS[level]}): „{text}“")
-                        continue
-                    add({"standard": "ifs", "source": "raspored", "source_ref": f"{title.strip()}#{n}",
-                         "code": code, "title": name, "level": level, "periodicity": per, "periodicity_text": text,
-                         "responsible_text": _cell(r, c0 + who).strip() or None,
-                         "evidence_text": _cell(r, c0 + 9).strip() or None})
+                    for per in pers:
+                        add({"standard": "ifs", "source": "raspored", "source_ref": f"{title.strip()}#{n}",
+                             "code": code, "title": name, "level": level, "periodicity": per, "periodicity_text": text,
+                             "responsible_text": _cell(r, c0 + who).strip() or None,
+                             "evidence_text": _cell(r, c0 + 9).strip() or None})
         # MM-GG (колона ФРЕКВЕНЦИЈА) и роковите за преглед од двете листи — од потврдениот Discovery.
         rows = db.fetch_all(
             """SELECT r.*, i.web_view_link FROM discovery_mapping_rows r
@@ -235,10 +250,10 @@ def propose(user, client) -> dict:
             ref = f"{r['sheet_title'].strip()}#{r['row_number']}"
             if r["source"] == "globalgap" and cells.get("фреквенција", "").strip():
                 text = cells["фреквенција"].strip()
-                per = parse_periodicity(text)
-                if per is None:
+                pers = parse_periodicities(text)
+                if not pers:
                     res["unparsed"].append(f"MM-GG ред {r['row_number']} ({code or name}): „{text}“")
-                else:
+                for per in pers:
                     add({"standard": "globalgap", "source": "gg_list", "source_ref": ref, "code": code or None,
                          "title": name, "level": "fill", "periodicity": per, "periodicity_text": text,
                          "responsible_text": (cells.get("одговрност за следење") or cells.get("одговорен") or "").strip()
@@ -249,15 +264,18 @@ def propose(user, client) -> dict:
                 continue
             due = parse_month_year(nxt)
             if due is None:
-                res["no_year"] += 1           # месец без година: чека Боби да ја додаде годината (прашање 7)
-                continue
+                due = parse_month_year(nxt, REVIEW_YEAR_DEFAULT)
+                if due is None:
+                    continue
+                res["no_year"] += 1           # месец без година: 2026, потоа годишно
+
             # „13 месеци“ е печатна грешка за 12 (Боби, прашање 11): прегледот е годишен.
             add({"standard": r["source"], "source": "review", "source_ref": ref, "code": code or None, "title": name,
                  "level": "review", "periodicity": "yearly", "periodicity_text": (freq or "").strip(),
                  "anchor_date": due, "drive_url": r["web_view_link"]})
         audit.log("activity.proposed", entity_type="activity_definitions",
                   summary=f"Предлози за активности: нови {res['created']}, вкупно видени {res['seen']}, "
-                          f"непрепознаени {len(res['unparsed'])}, без година {res['no_year']}",
+                          f"непрепознаени {len(res['unparsed'])}, без година (земена {REVIEW_YEAR_DEFAULT}) {res['no_year']}",
                   after={k: v for k, v in res.items() if k != "unparsed"}, actor=user)
     return res
 
@@ -364,6 +382,9 @@ def ensure_planned() -> int:
                       ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()""",
                    (db.jsonb(str(today)),))
     _planned_on = today
+    # Дневниот преглед по е-пошта: по планирањето, еднаш дневно.
+    from . import mail
+    mail.send_digests(today)
     return n
 
 

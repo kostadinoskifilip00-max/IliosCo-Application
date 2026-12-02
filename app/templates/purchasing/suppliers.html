@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "macros.html" import csrf %}
 {% set active_module = 'suppliers' %}
 {% block title %}Добавувачи{% endblock %}
 {% block content %}
@@ -10,6 +11,9 @@
   </div>
   <div class="actions"><button class="btn btn-secondary" type="button" data-print>Печати / PDF</button></div>
 </div>
+<div class="callout neutral">„Одобрен“ = статус избран од паѓачкото мени во колоната „Статус“ на I3.
+{% if statuses is none %}Опциите уште не се прочитани од I3.{% elif statuses['values'] %}Опции: <strong>{{ statuses['values']|join(', ') }}</strong> (прочитани {{ statuses.read_at }}).{% if 'одбиен' in (statuses['values']|join(' ')|lower) %} „Одбиен“ не се смета за одобрен.{% endif %}{% else %}<strong>Колоната „Статус“ во I3 нема паѓачко мени</strong> (проверено {{ statuses.read_at }}).{% endif %}
+{% if can('suppliers', 'edit') %}<form method="post" action="{{ url_for('purchasing.refresh_statuses') }}" class="inline">{{ csrf() }}<button class="btn btn-secondary btn-small" type="submit">Прочитај ги опциите од I3</button></form>{% endif %}</div>
 <p class="muted small">Сертификат: предупредување {{ warn }} дена пред „Рок на важност“. Реевалуација: означена кога „Следна оценка“ е помината.</p>
 <div class="table-wrap"><table class="table">
   <thead><tr><th>Добавувач</th><th>Статус</th><th>Сертификати</th><th>Рок на важност</th><th>Следна оценка</th><th>Оценки</th></tr></thead>
@@ -17,7 +21,7 @@
   {% for s in rows %}
     <tr>
       <td><strong>{{ s.name }}</strong></td>
-      <td>{{ s.status or '—' }}</td>
+      <td>{{ s.status or '—' }}{% if s.approved %} <span class="badge ok">одобрен</span>{% elif s.approved is sameas false %} <span class="badge warn">не е одобрен</span>{% endif %}</td>
       <td>{{ s.certs or '—' }}</td>
       <td class="nowrap">{% if s.expiry %}{{ s.expiry|d }}{% elif s.expiry_raw %}{{ s.expiry_raw }} <span class="badge info">не е датум</span>{% else %}—{% endif %}
         {% if s.cert_expired %} <span class="badge crit">истечен</span>{% elif s.cert_soon %} <span class="badge warn">истекува наскоро</span>{% endif %}</td>

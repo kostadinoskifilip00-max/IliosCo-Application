@@ -14,6 +14,7 @@ import io
 from openpyxl import load_workbook
 
 from . import audit, db
+from . import doccontrol as D
 from .discovery import analysis as A
 from .doccontrol import DocError as Err
 from .doccontrol import _uid
@@ -281,9 +282,9 @@ def update_finding(fid: int, form, user) -> None:
     vals = {k: (form.get(k) or "").strip() or None for k in ("responsible", "evidence", "nc_ref")}
     with db.tx():
         before = db.fetch_one("SELECT responsible, due_date, evidence, nc_ref FROM audit_findings WHERE id = %s AND "
-                              "status = 'open' FOR UPDATE", (fid,))
+                              "status = 'open' AND close_submitted_at IS NULL FOR UPDATE", (fid,))
         if not before:
-            raise Err("Наодот е затворен или не постои.")
+            raise Err("Наодот е затворен, е поднесен за затворање (чека раководството) или не постои.")
         db.execute("UPDATE audit_findings SET responsible = %s, due_date = %s, evidence = %s, nc_ref = %s WHERE id = %s",
                    (vals["responsible"], due, vals["evidence"], vals["nc_ref"], fid))
         b, a = audit.diff({k: str(v or "") for k, v in before.items()},
@@ -291,21 +292,60 @@ def update_finding(fid: int, form, user) -> None:
         audit.log("audit.finding_updated", entity_type="audit_finding", entity_id=fid, before=b, after=a)
 
 
-def close_finding(fid: int, comment: str | None, user) -> None:
-    """Одговор 4: затворање само по проверка на ефективност (Quality Manager = право „одобрување“)."""
-    comment = (comment or "").strip()
+def submit_closure(fid: int, form, upload, user) -> None:
+    """Чекор 1 (Quality Manager): финален документ, потпишан според обрасците, бр. во регистарот и проверка на
+    ефективност. Наодот останува отворен додека раководството не го одобри (ревизорот, Ф7, 02.12.2026)."""
+    comment = (form.get("comment") or "").strip()
     if not comment:
         raise Err("Опишете ја проверката на ефективност.")
+    url = (form.get("document_url") or "").strip() or None
+    data = upload.read() if upload else b""
+    if url and not url.startswith("https://"):
+        raise Err("Линкот до финалниот документ мора да почнува со https:// (на пр. до датотеката во Drive).")
+    if not url and not data:
+        raise Err("Прикачете го финалниот потпишан документ или внесете линк до него.")
     with db.tx():
-        f = db.fetch_one("SELECT public_id, nc_ref FROM audit_findings WHERE id = %s AND status = 'open' FOR UPDATE", (fid,))
+        f = db.fetch_one("SELECT public_id, nc_ref, close_submitted_at FROM audit_findings WHERE id = %s "
+                         "AND status = 'open' FOR UPDATE", (fid,))
         if not f:
             raise Err("Наодот е затворен или не постои.")
+        if f["close_submitted_at"]:
+            raise Err("Затворањето е веќе поднесено и чека одобрување од раководството.")
         if not f["nc_ref"]:
             raise Err("Внесете го бројот на неусогласеноста/CAPA од Excel регистарот пред затворање.")
-        db.execute("UPDATE audit_findings SET status = 'closed', close_comment = %s, closed_by = %s, closed_at = now() "
-                   "WHERE id = %s", (comment, _uid(user), fid))
-        audit.log("audit.finding_closed", entity_type="audit_finding", entity_id=f["public_id"],
-                  summary=f"{f['public_id']} затворен по проверка на ефективност: {comment[:200]}")
+        sha = D.store_file(data, upload.mimetype or "application/octet-stream", user) if data else None
+        name = (upload.filename or "dokument")[:200] if data else None
+        db.execute("""UPDATE audit_findings SET close_comment = %s, close_document_sha256 = %s, close_document_url = %s,
+                          close_document_name = %s, close_submitted_by = %s, close_submitted_at = now() WHERE id = %s""",
+                   (comment, sha, url, name, _uid(user), fid))
+        audit.log("audit.finding_close_submitted", entity_type="audit_finding", entity_id=f["public_id"],
+                  summary=f"{f['public_id']}: поднесено затворање со финален документ",
+                  after={"sha256": sha, "url": url, "name": name, "comment": comment[:500]})
+
+
+def decide_closure(fid: int, approve: bool, note: str | None, user) -> None:
+    """Чекор 2 (раководство): одобрува (наодот се затвора, повеќе не се менува) или враќа со причина."""
+    note = (note or "").strip()
+    if not approve and not note:
+        raise Err("Наведете зошто затворањето се враќа.")
+    with db.tx():
+        f = db.fetch_one("SELECT public_id, close_submitted_at, close_submitted_by FROM audit_findings WHERE id = %s "
+                         "AND status = 'open' FOR UPDATE", (fid,))
+        if not f or not f["close_submitted_at"]:
+            raise Err("Нема поднесено затворање за одобрување.")
+        if approve:
+            if f["close_submitted_by"] == _uid(user):
+                raise Err("Затворањето го одобрува друго лице, не тоа што го поднело.")
+            db.execute("UPDATE audit_findings SET status = 'closed', closed_by = %s, closed_at = now() WHERE id = %s",
+                       (_uid(user), fid))
+            audit.log("audit.finding_closed", entity_type="audit_finding", entity_id=f["public_id"],
+                      summary=f"{f['public_id']} затворен: одобрено од раководството" + (f". {note[:200]}" if note else ""))
+        else:
+            db.execute("""UPDATE audit_findings SET close_submitted_by = NULL, close_submitted_at = NULL,
+                              close_document_sha256 = NULL, close_document_url = NULL, close_document_name = NULL
+                           WHERE id = %s""", (fid,))
+            audit.log("audit.finding_close_returned", entity_type="audit_finding", entity_id=f["public_id"],
+                      summary=f"{f['public_id']}: затворањето е вратено. {note[:300]}")
 
 
 # ------------------------------------------------------------------ преглед на неусогласености и CAPA

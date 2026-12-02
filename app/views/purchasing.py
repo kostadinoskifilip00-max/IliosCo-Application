@@ -7,6 +7,8 @@ from .. import db, security
 from .. import purchasing as P
 from .. import registers as R
 from ..doccontrol import DocError
+from ..google import GoogleApiError, GoogleAuthError
+from .documents import _client
 
 bp = Blueprint("purchasing", __name__, url_prefix="/purchasing")
 
@@ -63,7 +65,23 @@ def alias_remove(alias_id: int):
 @security.require("suppliers")
 def suppliers():
     return render_template("purchasing/suppliers.html", rows=list(P.suppliers().values()),
-                           reg=P.register_for("suppliers"), warn=P.CERT_WARN_DAYS)
+                           reg=P.register_for("suppliers"), warn=P.CERT_WARN_DAYS, statuses=P.approved_statuses())
+
+
+@bp.post("/suppliers/statuses")
+@security.require("suppliers", "edit")
+def refresh_statuses():
+    try:
+        res = P.refresh_statuses(_client(), g.user)
+    except (DocError, GoogleAuthError, GoogleApiError) as exc:
+        flash(str(getattr(exc, "human", None) or exc), "error")
+    else:
+        if res["values"]:
+            flash(f"Одобрени статуси (паѓачко мени во I3): {', '.join(res['values'])}.", "success")
+        else:
+            flash("Колоната „Статус“ во I3 нема паѓачко мени: ниеден добавувач не може да се смета за одобрен.",
+                  "warning")
+    return redirect(url_for("purchasing.suppliers"))
 
 
 @bp.route("/forms", methods=["GET", "POST"])

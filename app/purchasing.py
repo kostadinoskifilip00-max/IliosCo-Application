@@ -99,9 +99,55 @@ def remove_alias(alias_id: int, user) -> None:
                   summary=f"„{row['alias']}“ = „{row['supplier']}“", before=dict(row))
 
 
+def _col_letter(i: int) -> str:
+    out = ""
+    i += 1
+    while i:
+        i, r = divmod(i - 1, 26)
+        out = chr(65 + r) + out
+    return out
+
+
+def refresh_statuses(client, user) -> dict:
+    """„Одобрен“ = статус од паѓачкото мени во колоната „Статус“ на I3 (ревизорот, Ф5, 02.12.2026).
+    Само читање: опциите се читаат од валидацијата на податоци во Google Sheet."""
+    files = {r["drive_file_id"]: r["file_name"] for k in ("suppliers", "profiles") if (reg := register_for(k))
+             for r in db.fetch_all("SELECT DISTINCT drive_file_id, file_name FROM register_sources WHERE register_id = %s",
+                                   (reg["id"],))}
+    if not files:
+        raise DocError("Прво изберете го регистарот I3 (оценки или профил на добавувачи) погоре.")
+    values, seen = [], []
+    for file_id, name in files.items():
+        titles = [t["title"] for t in client.spreadsheet_tabs(file_id)]
+        for title, rows in client.sheet_grids(file_id, titles, max_rows=10).items():
+            for hi, row in enumerate(rows):
+                ci = next((i for i, c in enumerate(row) if norm(c.get("v")) in COL["status"]), None)
+                if ci is None:
+                    continue
+                col = _col_letter(ci)
+                rng = "'" + title.replace("'", "''") + f"'!{col}{hi + 2}:{col}{hi + 500}"
+                lists = client.validation_lists(file_id, rng)
+                seen.append({"file": name, "tab": title, "column": col, "lists": len(lists)})
+                values += [v for lst in lists for v in lst]
+                break
+    if not seen:
+        raise DocError("Во I3 нема колона „Статус“.")
+    result = {"values": sorted(dict.fromkeys(v.strip() for v in values if v.strip())), "sources": seen,
+              "read_at": timefmt.local(dt.datetime.now(dt.UTC)).strftime("%d.%m.%Y %H:%M")}
+    settings_store.save({"purchasing.approved_statuses": result}, user)
+    return result
+
+
+def approved_statuses() -> dict | None:
+    return settings_store.get("purchasing.approved_statuses")
+
+
 def suppliers() -> dict[str, dict]:
     """Добавувачите од I3: профил (статус, сертификати, рок) и оценки (следна оценка)."""
     today = timefmt.today()
+    a = approved_statuses()
+    # „Одбиен“ е во менито на I3, но одбиен добавувач не е одобрен: исклучен и прикажан на страницата (прашање за ревизорот).
+    allowed = {norm(v) for v in a["values"] if not norm(v).startswith("одбиен")} if a else None
     out: dict[str, dict] = {}
     # Оценките и профилот се посебни регистри: профилот нема колона за датум.
     for r in _records(register_for("suppliers")) + _records(register_for("profiles")):
@@ -127,6 +173,8 @@ def suppliers() -> dict[str, dict]:
         s["cert_expired"] = bool(s["expiry"] and s["expiry"] < today)
         s["cert_soon"] = bool(s["expiry"] and today <= s["expiry"] <= today + dt.timedelta(days=CERT_WARN_DAYS))
         s["eval_overdue"] = bool(s["next_eval"] and s["next_eval"] < today)
+        # None = непознато (паѓачкото мени уште не е прочитано); празен статус = не е одобрен.
+        s["approved"] = None if allowed is None else norm(s["status"]) in allowed
     return dict(sorted(out.items(), key=lambda kv: kv[1]["name"].lower()))
 
 

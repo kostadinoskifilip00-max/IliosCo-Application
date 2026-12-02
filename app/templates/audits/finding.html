@@ -12,9 +12,24 @@
 </div>
 <p>{{ f.description }}</p>
 {% if f.status == 'closed' %}
-<div class="callout neutral"><strong>Проверка на ефективност:</strong> {{ f.close_comment }}<br>Бр. во регистарот: {{ f.nc_ref }}</div>
+<div class="callout neutral"><strong>Проверка на ефективност:</strong> {{ f.close_comment }}<br>Бр. во регистарот: {{ f.nc_ref }}
+{% if f.close_document_sha256 %}<br>Финален документ: <a href="{{ url_for('audits.finding_document', fid=f.id) }}">{{ f.close_document_name or 'преземи' }}</a>{% elif f.close_document_url %}<br>Финален документ: <a href="{{ f.close_document_url }}" rel="noopener">линк</a>{% endif %}</div>
+{% elif f.close_submitted_at %}
+<div class="callout">Затворањето е поднесено ({{ f.close_submitted_at|dt }}) и чека одобрување од раководството.<br>
+<strong>Проверка на ефективност:</strong> {{ f.close_comment }}<br>Бр. во регистарот: {{ f.nc_ref }}<br>
+Финален документ: {% if f.close_document_sha256 %}<a href="{{ url_for('audits.finding_document', fid=f.id) }}">{{ f.close_document_name or 'преземи' }}</a>{% else %}<a href="{{ f.close_document_url }}" rel="noopener">линк</a>{% endif %}</div>
+{% if can('capa', 'approve') %}
+<div class="panel">
+  <h2>Одлука на раководството</h2>
+  <form method="post" action="{{ url_for('audits.decide_closure', fid=f.id) }}" class="form">{{ csrf() }}
+    <div class="field"><label for="note">Забелешка (задолжителна при враќање)</label><textarea id="note" name="note"></textarea></div>
+    <button class="btn" type="submit" name="decision" value="approve">Одобри и затвори</button>
+    <button class="btn btn-secondary" type="submit" name="decision" value="return">Врати</button>
+  </form>
+</div>
+{% endif %}
 {% else %}
-<div class="callout">Неусогласеноста и CAPA се водат во Excel регистарот (I5, I29, I30, I31 или G1 CAPA_Log). Внесете го нивниот број тука. Наодот се затвора само по проверка на ефективност.</div>
+<div class="callout">Неусогласеноста и CAPA се водат во Excel регистарот (I5, I29, I30, I31 или G1 CAPA_Log). Внесете го нивниот број тука. Наодот се затвора со финалниот документ потпишан од Quality Manager (и секаде каде што обрасците предвидуваат потпис), а затворањето го одобрува раководството.</div>
 {% if can('audits', 'edit') %}
 <form method="post" class="form">{{ csrf() }}
   <div class="form-row">
@@ -28,10 +43,12 @@
 {% endif %}
 {% if can('audits', 'approve') %}
 <div class="panel">
-  <h2>Затвори по проверка на ефективност</h2>
-  <form method="post" action="{{ url_for('audits.close_finding', fid=f.id) }}" class="form">{{ csrf() }}
+  <h2>Поднеси затворање</h2>
+  <form method="post" action="{{ url_for('audits.close_finding', fid=f.id) }}" class="form" enctype="multipart/form-data">{{ csrf() }}
     <div class="field"><label for="comment">Како е проверена ефективноста</label><textarea id="comment" name="comment" required></textarea></div>
-    <button class="btn" type="submit">Затвори наод</button>
+    <div class="field"><label for="document_file">Финален потпишан документ (до 2 MB)</label><input type="file" id="document_file" name="document_file"></div>
+    <div class="field"><label for="document_url">или линк до него во Drive</label><input type="text" id="document_url" name="document_url" placeholder="https://"></div>
+    <button class="btn" type="submit">Поднеси за одобрување</button>
   </form>
 </div>
 {% endif %}

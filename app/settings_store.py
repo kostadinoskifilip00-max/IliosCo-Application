@@ -25,6 +25,8 @@ DEFAULTS: dict = {
     "purchasing.receipts_register": None,
     "purchasing.suppliers_register": None,
     "purchasing.profiles_register": None,
+    "purchasing.approved_statuses": None,   # опциите од паѓачкото мени „Статус“ во I3 (се читаат од Sheet)
+    "lab.app_from": "2027-01-01",            # од тогаш анализите се внесуваат само во апликацијата (Ф6)
 }
 
 LABELS = {
@@ -49,6 +51,8 @@ LABELS = {
     "purchasing.receipts_register": "Набавки: регистар I2 (прием)",
     "purchasing.suppliers_register": "Набавки: регистар I3 (оценки на добавувачи)",
     "purchasing.profiles_register": "Набавки: регистар I3 (профил на добавувачи)",
+    "purchasing.approved_statuses": "Набавки: одобрени статуси (паѓачко мени во I3)",
+    "lab.app_from": "Лабораторија: датум од кој анализите се внесуваат само во апликацијата",
 }
 
 

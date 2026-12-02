@@ -114,7 +114,9 @@ def default_actions(role_code: str, module_code: str) -> set[str]:
     if role_code == "quality_manager":
         if module_code in OPERATIONAL:
             # Годишното затворање го одобрува само раководството (одлука од 01.12.2026).
-            return {"read", "create", "edit"} if module_code == "annual_archive" else {"read", "create", "edit", "approve"}
+            # Затворањето неусогласеност/наод го одобрува раководството (ревизорот, Ф7, 02.12.2026).
+            return {"read", "create", "edit"} if module_code in ("annual_archive", "capa") \
+                else {"read", "create", "edit", "approve"}
         if module_code == "discovery":
             return {"read", "create", "approve"}
         return {"read"}  # dashboard, users, audit_trail, settings

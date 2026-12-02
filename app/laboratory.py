@@ -13,7 +13,7 @@ import re
 import psycopg
 import xlsxwriter
 
-from . import audit, db
+from . import audit, db, settings_store
 from . import doccontrol as D
 from .google import GoogleApiError
 
@@ -284,6 +284,23 @@ def confirm_analysis(aid: int, user) -> dict:
                   summary=f"Потврдени резултати: усогласени {counts['ok']}, неусогласени {counts['bad']}, "
                           f"неоценети {counts['unrated']}", after=dict(counts))
     return counts
+
+
+def app_from() -> dt.date:
+    """Од 01.01.2027 апликацијата е единственото место за внесување анализи; I4 е историја (ревизорот, Ф6)."""
+    return dt.date.fromisoformat(str(settings_store.get("lab.app_from")))
+
+
+def i4_after_switch() -> dict:
+    """Редови во I4 со датум од преминот наваму: се прикажуваат како предупредување, не се увезуваат."""
+    since = app_from()
+    reg = db.fetch_one("SELECT id, name, mode, date_column FROM registers WHERE name LIKE 'I4 %%' ORDER BY id LIMIT 1")
+    if not reg or reg["mode"] != "sync" or not reg["date_column"]:
+        return {"since": since, "reg": reg, "rows": None}
+    rows = db.fetch_all("""SELECT sheet_title, row_number, occurred_on FROM register_records
+                            WHERE register_id = %s AND occurred_on >= %s ORDER BY occurred_on, sheet_title, row_number""",
+                        (reg["id"], since))
+    return {"since": since, "reg": reg, "rows": rows}
 
 
 def warnings() -> list[dict]:
