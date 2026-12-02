@@ -136,6 +136,8 @@ TEST_DATABASE_URL=postgresql://localhost/ilios_test pytest
 | `flask --app wsgi migrate` | Миграции, каталог на модули, почетен администратор |
 | `flask --app wsgi create-admin` | Нов администратор (кога нема пристап до апликацијата) |
 | `flask --app wsgi discover` | Discovery во истиот процес (на пр. Render Cron Job) |
+| `flask --app wsgi seed-registers` | Почетен каталог на регистри од предлогот за Фаза 3 (повторно пуштање не дуплира) |
+| `flask --app wsgi sync-registers` | Ги чита регистрите во режим „синхронизација“ од Drive (на пр. Render Cron Job) |
 | `flask --app wsgi verify-audit` | Проверка на интегритетот на Audit Trail |
 
 ## Променливи на околина

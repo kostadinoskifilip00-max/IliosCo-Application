@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% set active_module = 'registers' %}
+{% block title %}{{ reg.name if reg else 'Нов регистар' }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('registers.index') }}">Регистри</a> / {{ reg.name if reg else 'Нов регистар' }}</div>
+    <h1>{{ 'Измени регистар' if reg else 'Нов регистар' }}</h1>
+    <p class="lead">Колоните се внесуваат точно како во заглавието на табелата. Колоната за датум ја избирате вие; апликацијата не погодува.</p>
+  </div>
+</div>
+<form method="post" class="form">
+  {{ csrf() }}
+  <div class="field"><label for="name">Назив</label><input type="text" id="name" name="name" required value="{{ form.get('name') or '' }}"></div>
+  <div class="form-row">
+    <div class="field"><label for="standard">Стандард</label><select id="standard" name="standard">{% for k, v in standards.items() %}<option value="{{ k }}"{% if form.get('standard') == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="mode">Режим</label><select id="mode" name="mode">{% for k, v in modes.items() %}<option value="{{ k }}"{% if form.get('mode') == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+      <div class="help">Надворешен: само линк. Синхронизација: редовите се читаат од Drive, без промена на датотеката.</div></div>
+  </div>
+  <div class="form-row">
+    <div class="field"><label for="date_column">Колона: датум на настанување</label><input type="text" id="date_column" name="date_column" value="{{ form.get('date_column') or '' }}">
+      <div class="help">Празно = сите редови се „без датум“ (нема годишен филтер).</div></div>
+    <div class="field"><label for="closed_column">Колона: датум на затворање</label><input type="text" id="closed_column" name="closed_column" value="{{ form.get('closed_column') or '' }}">
+      <div class="help">Ред без вредност тука е отворена ставка: не се архивира и останува видлив и следната година.</div></div>
+  </div>
+  <div class="form-row">
+    <div class="field"><label for="status_column">Колона: статус</label><input type="text" id="status_column" name="status_column" value="{{ form.get('status_column') or '' }}"></div>
+    <div class="field"><label for="responsible_column">Колона: одговорно лице</label><input type="text" id="responsible_column" name="responsible_column" value="{{ form.get('responsible_column') or '' }}"></div>
+  </div>
+  <div class="field"><label for="document">Документ што го регулира (Document ID или код)</label><input type="text" id="document" name="document" value="{{ form.get('document') or '' }}" placeholder="ILS-D-000001"></div>
+  <div class="field"><label><input type="checkbox" name="restricted"{% if form.get('restricted') in (true, 'on') %} checked{% endif %}> Ограничен пристап (на пр. здравствени податоци)</label></div>
+  <div class="field"><label for="note">Белешка</label><textarea id="note" name="note">{{ form.get('note') or '' }}</textarea></div>
+  <div class="form-actions"><button class="btn" type="submit">Зачувај</button></div>
+</form>
+{% endblock %}

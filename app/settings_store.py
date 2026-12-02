@@ -18,6 +18,9 @@ DEFAULTS: dict = {
     "discovery.code_regex": "",
     "discovery.register_profile_limit": 100,
     "discovery.max_excel_mb": 15,
+    "periods.ifs_start_month": 1,
+    "periods.gg_start_month": None,          # сезона: мора да ја постави човек
+    "periods.gg_season_end_month": None,
 }
 
 LABELS = {
@@ -35,6 +38,9 @@ LABELS = {
     "discovery.code_regex": "Шаблон за кодови на документи",
     "discovery.register_profile_limit": "Најмногу регистри за профилирање",
     "discovery.max_excel_mb": "Најголема Excel датотека за читање (MB)",
+    "periods.ifs_start_month": "IFS: прв месец на годината",
+    "periods.gg_start_month": "GlobalG.A.P.: прв месец на сезоната",
+    "periods.gg_season_end_month": "GlobalG.A.P.: последен месец на сезоната",
 }
 
 

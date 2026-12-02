@@ -60,6 +60,17 @@
       <input type="text" id="code_regex" name="code_regex" value="{{ v('code_regex', 'discovery.code_regex') }}">
       <div class="help">Празно = стандарден шаблон (на пр. „PR-01“, „ПР-04.2“, „IFS-PR-4.2.1“). Внесете свој кога ќе ја потврдите шемата на кодови на ILIOS.</div></div>
   </fieldset>
+  <fieldset {{ 'disabled' if readonly }}>
+    <legend>Години и сезони (Годишна архива)</legend>
+    <div class="form-row">
+      <div class="field"><label for="ifs_start_month">IFS: прв месец на годината</label><input type="number" id="ifs_start_month" name="ifs_start_month" min="1" max="12" value="{{ v('ifs_start_month', 'periods.ifs_start_month') }}">
+        <div class="help">1 = календарска година (јануари–декември).</div></div>
+      <div class="field"><label for="gg_start_month">GlobalG.A.P.: прв месец на сезоната</label><input type="number" id="gg_start_month" name="gg_start_month" min="1" max="12" value="{{ v('gg_start_month', 'periods.gg_start_month') }}">
+        <div class="help">Додека е празно, годишното затворање за GlobalG.A.P. не може да се направи.</div></div>
+      <div class="field"><label for="gg_season_end_month">GlobalG.A.P.: последен месец на сезоната</label><input type="number" id="gg_season_end_month" name="gg_season_end_month" min="1" max="12" value="{{ v('gg_season_end_month', 'periods.gg_season_end_month') }}">
+        <div class="help">Записите од месеците меѓу крајот и почетокот на сезоната се означуваат „надвор од сезона“.</div></div>
+    </div>
+  </fieldset>
   {% if not readonly %}<div class="form-actions"><button class="btn" type="submit">Зачувај поставки</button></div>{% endif %}
 </form>
 {% endblock %}
