@@ -49,6 +49,9 @@ def create_app(overrides: dict | None = None) -> Flask:
 
     from .views import audits as audits_views  # ФАЗА 7
     app.register_blueprint(audits_views.bp)
+    from .views import globalgap  # ФАЗА 9
+
+    app.register_blueprint(globalgap.bp)
 
     @app.before_request
     def _before():

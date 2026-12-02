@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% set active_module = 'globalgap' %}
+{% block title %}GlobalG.A.P.{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <span class="phase-chip">Фаза 9</span>
+    <h1>GlobalG.A.P. — IFA v6 Smart</h1>
+    <p class="lead">Парцели, култури, контроли и показатели од синхронизираните GG регистри (само читање од Drive). Наодите не отвораат неусогласеност сами: тоа е во Фаза 7.</p>
+  </div>
+  <div class="actions"><a class="btn btn-secondary" href="{{ url_for('registers.index') }}">Регистри</a></div>
+</div>
+{% if error %}<div class="callout">{{ error }}</div>{% endif %}
+
+<section class="panel">
+  <div class="panel-head"><h2>Контролни точки</h2></div>
+  <p>Верзија: <strong>IFA v6 Smart</strong> (потврдено од ревизорот). Извори: табот P&amp;Cs од чек-листите и официјалниот документ.</p>
+  <div class="callout"><strong>Официјалниот документ IFA v6 Smart не е доставен.</strong> Контролните точки од табот P&amp;Cs не се споредени со него; апликацијата не внесува точки од меморија.</div>
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Чек-листа (P&amp;Cs)</th><th>Редови</th><th>Редови со скршени референци (#REF!)</th></tr></thead>
+    <tbody>
+    {% for c in cps %}<tr><td>{{ c.file }}</td><td>{{ c.rows|n }}</td><td>{% if c.broken_rows %}<span class="badge warn">{{ c.broken_rows|n }}</span>{% else %}0{% endif %}</td></tr>
+    {% else %}<tr><td colspan="3" class="empty">Табот P&amp;Cs не е синхронизиран (<code>flask seed-gg</code>, потоа синхронизација на регистрите).</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+</section>
+
+{% if kpis %}
+<section class="panel">
+  <div class="panel-head"><h2>Сезона {{ kpis.label }}</h2>
+    <form class="filters" method="get"><div class="field"><label for="season">Сезона</label><select id="season" name="season">
+      {% for s in seasons %}<option value="{{ s }}"{% if s == season %} selected{% endif %}>{{ s }}/{{ '%02d' % ((s + 1) % 100) }}</option>{% endfor %}
+    </select></div><button class="btn btn-secondary btn-small" type="submit">Прикажи</button></form>
+  </div>
+  <div class="metrics">
+    <div class="metric"><strong>{{ kpis.harvests|n }}</strong><span>берби</span></div>
+    <div class="metric"><strong>{{ '—' if kpis.phi_ok is none else kpis.phi_ok ~ '%' }}</strong><span>берби со почитувана каренца</span></div>
+    <div class="metric"><strong>{{ '—' if kpis.justified is none else kpis.justified ~ '%' }}</strong><span>PPP одлуки со оправданост (праг)</span></div>
+    <div class="metric"><strong>{{ '—' if kpis.daily_pct is none else kpis.daily_pct ~ '%' }}</strong><span>денови со дневна проверка ({{ kpis.checked_days|n }} од {{ kpis.days|n }})</span></div>
+  </div>
+  <div class="grid-2">
+    <div><h3 class="small muted">Третмани по сектор и култура</h3>
+      <table class="table"><tbody>{% for (sector, culture), n in kpis.treatments %}<tr><td>{{ sector }}</td><td>{{ culture }}</td><td>{{ n|n }}</td></tr>{% else %}<tr><td class="empty">Нема третмани во сезоната.</td></tr>{% endfor %}</tbody></table></div>
+    <div><h3 class="small muted">Вода по сектор (m³)</h3>
+      <table class="table"><tbody>{% for sector, m3 in kpis.water %}<tr><td>{{ sector }}</td><td>{{ '%.1f' % m3 }}</td></tr>{% else %}<tr><td class="empty">Нема записи за наводнување во сезоната.</td></tr>{% endfor %}</tbody></table></div>
+  </div>
+</section>
+{% endif %}
+
+{% if can('globalgap', 'approve') %}
+<section class="panel">
+  <div class="panel-head"><h2>Контроли</h2><span class="muted small">{{ found|length|n }} наоди · ги гледа само Quality Manager</span></div>
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Наод</th><th>Опис</th><th>Запис</th></tr></thead>
+    <tbody>
+    {% for f in found %}<tr><td><strong>{{ f.title }}</strong></td><td>{{ f.detail }}</td><td class="path">{{ f.ref }}</td></tr>
+    {% else %}<tr><td colspan="3" class="empty">Нема наоди во синхронизираните записи.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+</section>
+{% endif %}
+
+<section class="panel">
+  <div class="panel-head"><h2>Култури по сектор и сезона</h2><span class="muted small">од табот „Садење“</span></div>
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Сезона</th><th>Модул</th><th>Сектор</th><th>Култура</th><th>Прво садење</th><th>Садења</th><th>Последна берба</th></tr></thead>
+    <tbody>
+    {% for c in crops %}<tr><td>{{ c.season }}/{{ '%02d' % ((c.season + 1) % 100) }}</td><td>{{ c.module or '—' }}</td><td>{{ c.sector }}</td><td>{{ c.culture }}</td><td>{{ c.first|d }}</td><td>{{ c.plantings|n }}</td><td>{{ c.last_harvest|d if c.last_harvest else '—' }}</td></tr>
+    {% else %}<tr><td colspan="7" class="empty">Нема записи за садење.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+</section>
+
+<section class="panel" id="parceli">
+  <div class="panel-head"><h2>Шифрарник на парцели</h2></div>
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Локација</th><th>Модул</th><th>Сектор</th><th>Подсектор</th><th>Состојба</th></tr></thead>
+    <tbody>
+    {% for p in plots %}<tr><td>{{ p.location or '—' }}</td><td>{{ p.module or '—' }}</td><td>{{ p.sector }}</td><td>{{ p.subsector or '—' }}</td>
+      <td>{% if p.active %}<span class="badge ok">Активна</span>{% else %}<span class="badge">Неактивна</span>{% endif %}
+        {% if can('globalgap', 'edit') %}<form method="post" action="{{ url_for('globalgap.toggle_plot', plot_id=p.id) }}" class="inline">{{ csrf() }}<button class="btn btn-secondary btn-small" type="submit">{{ 'Деактивирај' if p.active else 'Активирај' }}</button></form>{% endif %}</td></tr>
+    {% else %}<tr><td colspan="5" class="empty">Шифрарникот е празен. Внесете ги сите сектори еднаш.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  {% if can('globalgap', 'create') %}
+  <form method="post" action="{{ url_for('globalgap.add_plot') }}" class="filters">{{ csrf() }}
+    <div class="field"><label for="location">Локација</label><input id="location" name="location" placeholder="Пластеници / Отворено"></div>
+    <div class="field"><label for="module">Модул</label><input id="module" name="module"></div>
+    <div class="field"><label for="sector">Сектор</label><input id="sector" name="sector" required></div>
+    <div class="field"><label for="subsector">Подсектор</label><input id="subsector" name="subsector"></div>
+    <button class="btn btn-small" type="submit">Додај парцела</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

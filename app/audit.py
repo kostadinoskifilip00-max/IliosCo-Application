@@ -81,6 +81,8 @@ ACTION_LABELS = {
     "audit.finding_closed": "Затворен наод по проверка на ефективност",
     "audit.completed": "Завршена интерна проверка",
     "audit.capa_registers_changed": "Променети регистри во прегледот на CAPA",
+    "gg.plot_added": "Додадена парцела (GlobalG.A.P.)",
+    "gg.plot_toggled": "Активирана/деактивирана парцела (GlobalG.A.P.)",
 }
 
 
