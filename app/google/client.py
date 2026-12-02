@@ -263,11 +263,15 @@ class GoogleClient:
                             found[("list", vals)] = list(vals)
                         elif cond.get("type") == "ONE_OF_RANGE" and vals:
                             found[("range", vals)] = []
+        tab = range_a1.rsplit("!", 1)[0] if "!" in range_a1 else None
         out = []
         for (kind, vals), values in found.items():
             if kind == "range":
-                rows = self.values_batch(spreadsheet_id, [vals[0].lstrip("=")])[0]
-                values = [r[0] for r in rows if r and str(r[0]).strip()]
+                ref = vals[0].lstrip("=")
+                if "!" not in ref and tab:          # опсег без таб: Sheets би го читал од првиот таб
+                    ref = f"{tab}!{ref}"
+                rows = self.values_batch(spreadsheet_id, [ref])[0]
+                values = [str(c).strip() for r in rows for c in r if str(c).strip()]
             out.append(values)
         return out
 

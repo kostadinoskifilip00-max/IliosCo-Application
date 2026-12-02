@@ -291,16 +291,22 @@ def app_from() -> dt.date:
     return dt.date.fromisoformat(str(settings_store.get("lab.app_from")))
 
 
-def i4_after_switch() -> dict:
-    """Редови во I4 со датум од преминот наваму: се прикажуваат како предупредување, не се увезуваат."""
+def i4_after_switch(restricted_ok: bool) -> dict:
+    """Редови во I4 со датум од преминот наваму: се прикажуваат како предупредување, не се увезуваат.
+    Сите регистри I4; ограничените само за корисник со право registers_restricted."""
     since = app_from()
-    reg = db.fetch_one("SELECT id, name, mode, date_column FROM registers WHERE name LIKE 'I4 %%' ORDER BY id LIMIT 1")
-    if not reg or reg["mode"] != "sync" or not reg["date_column"]:
-        return {"since": since, "reg": reg, "rows": None}
-    rows = db.fetch_all("""SELECT sheet_title, row_number, occurred_on FROM register_records
-                            WHERE register_id = %s AND occurred_on >= %s ORDER BY occurred_on, sheet_title, row_number""",
-                        (reg["id"], since))
-    return {"since": since, "reg": reg, "rows": rows}
+    regs = db.fetch_all("SELECT id, name, mode, date_column, restricted FROM registers WHERE name LIKE 'I4 %%' ORDER BY id")
+    hidden = sum(1 for r in regs if r["restricted"] and not restricted_ok)
+    regs = [r for r in regs if restricted_ok or not r["restricted"]]
+    usable = [r for r in regs if r["mode"] == "sync" and r["date_column"]]
+    if not usable:
+        return {"since": since, "reg": regs[0] if regs else None, "rows": None, "hidden": hidden}
+    rows = db.fetch_all("""SELECT g.name AS register, rr.sheet_title, rr.row_number, rr.occurred_on
+                             FROM register_records rr JOIN registers g ON g.id = rr.register_id
+                            WHERE rr.register_id = ANY(%s) AND rr.occurred_on >= %s
+                            ORDER BY rr.occurred_on, g.name, rr.sheet_title, rr.row_number""",
+                        ([r["id"] for r in usable], since))
+    return {"since": since, "reg": usable[0], "rows": rows, "hidden": hidden}
 
 
 def warnings() -> list[dict]:

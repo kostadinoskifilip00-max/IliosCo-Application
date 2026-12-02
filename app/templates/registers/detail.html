@@ -12,7 +12,7 @@
   <div class="actions">
     {% if reg.mode == 'sync' %}<form method="post" action="{{ url_for('registers.sync') }}">{{ csrf() }}<input type="hidden" name="register" value="{{ reg.id }}"><button class="btn btn-secondary" type="submit">Синхронизирај</button></form>
     <a class="btn btn-secondary" href="{{ url_for('registers.export', reg_id=reg.id, **request.args) }}">Извоз во Excel</a>
-    <a class="btn btn-secondary" href="{{ url_for('registers.export_pdf', reg_id=reg.id, **request.args) }}">PDF</a>{% endif %}
+    <a class="btn btn-secondary" href="{{ url_for('registers.export_pdf', reg_id=reg.id, **request.args) }}" title="PDF до 2000 редови; за повеќе — Excel">PDF</a> <span class="muted small">PDF до 2000 редови</span>{% endif %}
     {% if can('registers', 'edit') %}<a class="btn btn-secondary" href="{{ url_for('registers.edit', reg_id=reg.id) }}">Измени</a>{% endif %}
   </div>
 </div>

@@ -111,14 +111,19 @@ def _col_letter(i: int) -> str:
 def refresh_statuses(client, user) -> dict:
     """„Одобрен“ = статус од паѓачкото мени во колоната „Статус“ на I3 (ревизорот, Ф5, 02.12.2026).
     Само читање: опциите се читаат од валидацијата на податоци во Google Sheet."""
-    files = {r["drive_file_id"]: r["file_name"] for k in ("suppliers", "profiles") if (reg := register_for(k))
-             for r in db.fetch_all("SELECT DISTINCT drive_file_id, file_name FROM register_sources WHERE register_id = %s",
-                                   (reg["id"],))}
+    files: dict[str, tuple[str, set]] = {}
+    for k in ("suppliers", "profiles"):
+        if reg := register_for(k):
+            for r in db.fetch_all("SELECT drive_file_id, file_name, sheet_title FROM register_sources WHERE register_id = %s",
+                                  (reg["id"],)):
+                files.setdefault(r["drive_file_id"], (r["file_name"], set()))[1].add(r["sheet_title"])
     if not files:
         raise DocError("Прво изберете го регистарот I3 (оценки или профил на добавувачи) погоре.")
     values, seen = [], []
-    for file_id, name in files.items():
-        titles = [t["title"] for t in client.spreadsheet_tabs(file_id)]
+    for file_id, (name, src_tabs) in files.items():
+        # Само табовите што се извори на I3 („*“ = сите табови со иста структура).
+        titles = [t["title"] for t in client.spreadsheet_tabs(file_id)
+                  if "*" in src_tabs or t["title"].strip() in {x.strip() for x in src_tabs}]
         for title, rows in client.sheet_grids(file_id, titles, max_rows=10).items():
             for hi, row in enumerate(rows):
                 ci = next((i for i, c in enumerate(row) if norm(c.get("v")) in COL["status"]), None)

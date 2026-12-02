@@ -10,6 +10,7 @@ from __future__ import annotations
 import datetime as dt
 import html
 import io
+import re
 
 from openpyxl import load_workbook
 
@@ -25,6 +26,11 @@ RESULTS = {"C": "Усогласено", "NC": "Неусогласено", "NA": 
 CLASSES = {"minor": "Minor", "major": "Major", "critical": "Critical"}  # една скала за сите (одговор 3)
 STATUSES = {"planned": "Планирана", "in_progress": "Во тек", "completed": "Завршена"}
 MAX_XLSX = 15 * 1024 * 1024
+
+
+def safe_name(name: str | None) -> str:
+    """Име на прикачена датотека без контролни знаци и патеки (заглавјето Content-Disposition)."""
+    return re.sub(r'[\x00-\x1f\x7f/\\"]', "", name or "").strip() or "dokument"
 
 
 def _clean(v) -> str:
@@ -314,7 +320,7 @@ def submit_closure(fid: int, form, upload, user) -> None:
         if not f["nc_ref"]:
             raise Err("Внесете го бројот на неусогласеноста/CAPA од Excel регистарот пред затворање.")
         sha = D.store_file(data, upload.mimetype or "application/octet-stream", user) if data else None
-        name = (upload.filename or "dokument")[:200] if data else None
+        name = safe_name(upload.filename)[:200] if data else None
         db.execute("""UPDATE audit_findings SET close_comment = %s, close_document_sha256 = %s, close_document_url = %s,
                           close_document_name = %s, close_submitted_by = %s, close_submitted_at = now() WHERE id = %s""",
                    (comment, sha, url, name, _uid(user), fid))

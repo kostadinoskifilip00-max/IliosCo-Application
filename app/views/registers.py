@@ -141,6 +141,9 @@ def export(reg_id: int):
                                                     f"filename*=UTF-8''{quote(reg['name'][:80])}.xlsx"})
 
 
+PDF_MAX_ROWS = 2000      # PDF е чист Python (околу 7 s на 1.000 реда); поголемите извози се во Excel
+
+
 # Синхронизацијата само чита од Drive и го освежува огледалото, па ја пушта и ревизорот (читање).
 @bp.route("/<int:reg_id>/export.pdf")
 @security.require("registers")
@@ -148,6 +151,10 @@ def export_pdf(reg_id: int):
     reg = _register(reg_id)
     f = _filters()
     rows = R.records(reg, f)
+    if len(rows) > PDF_MAX_ROWS:
+        flash(f"PDF е ограничен на {PDF_MAX_ROWS} редови (избрани: {len(rows)}). "
+              "Стеснете ги филтрите или користете Excel.", "error")
+        return redirect(url_for("registers.detail", reg_id=reg_id, **request.args))
     names = {"year": "година", "from": "од", "to": "до", "status": "статус", "responsible": "одговорен",
              "q": "пребарување", "nodate": "само без датум"}
     shown = ", ".join(names[k] if v is True else f"{names[k]}: {timefmt.fmt_date(v) if isinstance(v, dt.date) else v}"

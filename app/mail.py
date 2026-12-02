@@ -12,7 +12,7 @@ from email.message import EmailMessage
 
 from flask import current_app
 
-from . import audit, db, settings_store, timefmt
+from . import audit, db, timefmt
 from .activities import NOTIFY_DAYS
 from .doccontrol import DocError
 
@@ -58,26 +58,41 @@ def _digest(user_id: int, today: dt.date) -> list[dict]:
 
 
 def send_digests(today: dt.date | None = None) -> dict:
-    """Дневен преглед (задоцнети + рок за 7 дена) до секој одговорен, најмногу еднаш дневно."""
+    """Дневен преглед (задоцнети + рок за 7 дена) до секој одговорен, најмногу еднаш дневно по корисник.
+    Се праќа надвор од трансакција: SMTP не смее да го држи заклучувањето на Audit Trail."""
     today = today or timefmt.today()
     res = {"sent": 0, "failed": 0, "skipped": None}
     if missing():
         res["skipped"] = MISSING_MSG
         return res
-    with db.tx():       # советувачко заклучување: два процеси не праќаат ист преглед
-        if not db.fetch_val("SELECT pg_try_advisory_xact_lock(hashtext('mail.digest'))"):
-            res["skipped"] = "Друг процес го праќа прегледот."
-            return res
-        return _send_all(today, res)
-
-
-def _send_all(today: dt.date, res: dict) -> dict:
-    if settings_store.get("mail.digest_sent_on") == str(today):
-        res["skipped"] = "Дневниот преглед е веќе испратен денес."
+    # Сесиско (не трансакциско) заклучување: два процеси не праќаат истовремено.
+    if not db.fetch_val("SELECT pg_try_advisory_lock(hashtext('mail.digest'))"):
+        res["skipped"] = "Друг процес го праќа прегледот."
         return res
+    try:
+        _send_all(today, res)
+    finally:
+        db.fetch_val("SELECT pg_advisory_unlock(hashtext('mail.digest'))")
+    _save_last(res)
+    return res
+
+
+def _save_last(res: dict) -> None:
+    last = {**res, "at": timefmt.local(dt.datetime.now(dt.UTC)).strftime("%d.%m.%Y %H:%M")}
+    with db.tx():
+        db.execute("""INSERT INTO settings (key, value) VALUES ('mail.digest_last', %s)
+                      ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()""", (db.jsonb(last),))
+
+
+def _send_all(today: dt.date, res: dict) -> None:
+    done = {r["user_id"] for r in db.fetch_all("SELECT user_id FROM mail_digest_log WHERE sent_on = %s", (today,))}
+    already = 0
     for u in db.fetch_all("SELECT id, email, full_name FROM users WHERE is_active ORDER BY id"):
         rows = _digest(u["id"], today)
         if not rows:
+            continue
+        if u["id"] in done:
+            already += 1
             continue
         late = sum(r["due_on"] < today for r in rows)
         body = "\n".join([f"Почитувани {u['full_name']},", "",
@@ -88,17 +103,16 @@ def _send_all(today: dt.date, res: dict) -> dict:
         try:
             send(u["email"], f"ILIOS стандарди: {len(rows)} задачи ({late} задоцнети)", body)
         except (smtplib.SMTPException, OSError) as exc:
-            res["failed"] += 1
+            res["failed"] += 1        # без ознака: следното пуштање истиот ден повторно се обидува
             with db.tx():
                 audit.log("mail.failed", entity_type="user", entity_id=u["id"],
                           summary=f"Дневен преглед до {u['email']}: {exc.__class__.__name__}")
             continue
         res["sent"] += 1
         with db.tx():
+            db.execute("INSERT INTO mail_digest_log (user_id, sent_on) VALUES (%s, %s) ON CONFLICT DO NOTHING",
+                       (u["id"], today))
             audit.log("mail.sent", entity_type="user", entity_id=u["id"],
                       summary=f"Дневен преглед до {u['email']}: {len(rows)} задачи")
-    with db.tx():
-        db.execute("""INSERT INTO settings (key, value) VALUES ('mail.digest_sent_on', %s)
-                      ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()""",
-                   (db.jsonb(str(today)),))
-    return res
+    if already and not res["sent"] and not res["failed"]:
+        res["skipped"] = "Дневниот преглед е веќе испратен денес."

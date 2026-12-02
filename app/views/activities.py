@@ -30,7 +30,9 @@ def daily_plan() -> None:
     try:
         Act.ensure_planned()
     except D.DocError as exc:
-        flash(f"Задачите не се продолжија автоматски: {exc}", "error")
+        from .. import mail
+        state = "исклучена (нема SMTP поставки)" if mail.missing() else "дневниот преглед се праќа во позадина"
+        flash(f"Задачите не се продолжија автоматски: {exc} Е-пошта: {state}.", "error")
 VIEWS = {"day": "Ден", "week": "Недела", "month": "Месец", "year": "Година"}
 
 

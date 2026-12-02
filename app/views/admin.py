@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import re
 import secrets
 import string
 
@@ -91,7 +92,7 @@ def _validate_user(data: dict, role_codes: list[str]) -> list[str]:
     errors = []
     if not data["full_name"]:
         errors.append("Внесете име и презиме.")
-    if not data["email"] or "@" not in data["email"] or " " in data["email"]:
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+", data["email"] or ""):    # исто правило како во базата
         errors.append("Внесете валидна е-пошта.")
     if not role_codes:
         errors.append("Изберете барем една улога.")
@@ -411,7 +412,8 @@ def settings():
     from .. import mail
     return render_template("admin/settings.html", values=values, form=form, errors=errors,
                            role_labels=A.ROLE_LABELS, default_regex=A.DEFAULT_CODE_PATTERN,
-                           mail_missing=mail.missing(), mail_missing_msg=mail.MISSING_MSG)
+                           mail_missing=mail.missing(), mail_missing_msg=mail.MISSING_MSG,
+                           mail_last=settings_store.get("mail.digest_last"))
 
 
 @bp.post("/settings/mail-test")

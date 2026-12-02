@@ -43,7 +43,7 @@ def _lab_filters() -> dict:
 def index():
     f = _lab_filters()
     return render_template("laboratory/index.html", rows=L.list_analyses(f), f=f, categories=L.CATEGORIES,
-                           n_warnings=len(L.warnings()), i4=L.i4_after_switch(), active_module="laboratory")
+                           n_warnings=len(L.warnings()), i4=L.i4_after_switch(security.can("registers_restricted")), active_module="laboratory")
 
 
 @bp.route("/export.xlsx")

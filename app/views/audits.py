@@ -179,7 +179,7 @@ def finding_document(fid: int):
     sf = D.stored_file(f["close_document_sha256"]) if f and f["close_document_sha256"] else None
     if not sf:
         abort(404)
-    name = (f["close_document_name"] or "dokument").replace('"', "").replace("/", "-")[:120]
+    name = AU.safe_name(f["close_document_name"])[:120]
     ascii_name = name.encode("ascii", "ignore").decode() or "dokument"
     return Response(bytes(sf["content"]), mimetype=sf["mime_type"], headers={
         "Content-Disposition": f"attachment; filename=\"{ascii_name}\"; filename*=UTF-8''{quote(name)}"})
