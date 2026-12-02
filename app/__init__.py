@@ -43,6 +43,9 @@ def create_app(overrides: dict | None = None) -> Flask:
 
     for bp in (auth.bp, dashboard.bp, integration.bp, documents.bp, registers.bp, activities.bp, admin.bp, modules.bp, api.bp, health.bp, purchasing.bp):
         app.register_blueprint(bp)
+    from .views import laboratory  # ФАЗА 6
+
+    app.register_blueprint(laboratory.bp)
 
     @app.before_request
     def _before():

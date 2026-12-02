@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% block title %}Нова анализа{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('lab.index') }}">Лабораторија</a> / Нова анализа</div>
+    <h1>Нова анализа</h1>
+    <p class="lead">Резултатите се додаваат на следниот чекор. Ако внесете линк до извештајот во Drive, апликацијата зачувува копија (само читање од Drive).</p>
+  </div>
+</div>
+<form method="post" class="form">
+  {{ csrf() }}
+  <div class="form-row">
+    <div class="field"><label for="category">Категорија</label><select id="category" name="category" required><option value="">Изберете</option>
+      {% for k, v in categories.items() %}<option value="{{ k }}"{% if form.get('category') == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="subject">Предмет / место</label><input type="text" id="subject" name="subject" value="{{ form.get('subject') or '' }}" placeholder="производ, бунар, објект, место на брис"></div>
+  </div>
+  <div class="form-row">
+    <div class="field"><label for="sampled_on">Датум на земање примерок</label><input type="date" id="sampled_on" name="sampled_on" required value="{{ form.get('sampled_on') or '' }}"></div>
+    <div class="field"><label for="analysed_on">Датум на анализа</label><input type="date" id="analysed_on" name="analysed_on" value="{{ form.get('analysed_on') or '' }}"></div>
+  </div>
+  <div class="form-row">
+    <div class="field"><label for="laboratory">Лабораторија</label><input type="text" id="laboratory" name="laboratory" required value="{{ form.get('laboratory') or '' }}"></div>
+    <div class="field"><label for="report_no">Број на извештај</label><input type="text" id="report_no" name="report_no" value="{{ form.get('report_no') or '' }}"></div>
+  </div>
+  <div class="field"><label for="drive">Оригинален извештај (линк или ID од Google Drive)</label><input type="text" id="drive" name="drive" value="{{ form.get('drive') or '' }}">
+    <div class="help">Не користете ги копиите од фолдерот „Дупликати“ ниту фактурите.</div></div>
+  <div class="field"><label for="note">Белешка</label><textarea id="note" name="note">{{ form.get('note') or '' }}</textarea></div>
+  <div class="form-actions"><button class="btn" type="submit">Зачувај</button></div>
+</form>
+{% endblock %}

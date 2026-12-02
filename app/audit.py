@@ -64,6 +64,14 @@ ACTION_LABELS = {
     "activity.planned": "Создадени задачи од активностите",
     "task.opened": "Отворена задача на настан",
     "task.done": "Затворена задача со доказ",
+    "lab.criterion_created": "Лабораторија: нов критериум (нацрт)",
+    "lab.criterion_approved": "Лабораторија: одобрен критериум",
+    "lab.criterion_retired": "Лабораторија: повлечен критериум",
+    "lab.analysis_created": "Лабораторија: нова анализа",
+    "lab.result_added": "Лабораторија: внесен резултат",
+    "lab.result_deleted": "Лабораторија: избришан резултат пред потврдата",
+    "lab.analysis_confirmed": "Лабораторија: потврдени резултати",
+    "lab.exported": "Лабораторија: извоз во Excel",
 }
 
 

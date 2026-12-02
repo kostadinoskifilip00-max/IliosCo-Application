@@ -63,7 +63,7 @@ MODULES: tuple[Module, ...] = (
         "Барање за набавка и прием, поврзани со постојните регистри.")),
     Module("suppliers", "Добавувачи", "5", "operations", True, "purchasing.suppliers", description=(
         "Одобрени добавувачи, евалуација и реевалуација според постојните документи.")),
-    Module("laboratory", "Лабораторија", "6", "operations", description=(
+    Module("laboratory", "Лабораторија", "6", "operations", True, "lab.index", description=(
         "Лабораториски анализи, оригинални извештаи и AI предлози со човечка потврда.")),
     Module("audits", "Интерни контроли и аудити", "7", "quality", description=(
         "Планирање, контролни листи, наоди и докази.")),

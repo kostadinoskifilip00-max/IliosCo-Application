@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% set tab = 'index' %}
+{% block title %}Лабораторија{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <span class="phase-chip">Фаза 6</span>
+    <h1>Лабораторија</h1>
+    <p class="lead">Лабораториски анализи со оригиналниот извештај и зачувана копија. Оценка „усогласено/неусогласено“ се дава само според критериум што е одобрен, со наведен извор.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-secondary" href="{{ url_for('lab.export', **request.args) }}">Извоз во Excel</a>
+    {% if can('laboratory', 'create') %}<a class="btn" href="{{ url_for('lab.new') }}">Нова анализа</a>{% endif %}
+  </div>
+</div>
+{% include "laboratory/_nav.html" %}
+{% if n_warnings %}<p><a class="badge crit" href="{{ url_for('lab.warnings') }}">{{ n_warnings|n }} резултати надвор од критериум</a></p>{% endif %}
+<form class="filters" method="get">
+  <div class="field"><label for="category">Категорија</label><select id="category" name="category"><option value="">Сите</option>
+    {% for k, v in categories.items() %}<option value="{{ k }}"{% if f.category == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="year">Година</label><select id="year" name="year">
+    <option value="">Сите години</option>
+    <option value="current"{% if f.year_raw == 'current' %} selected{% endif %}>Тековна</option>
+    <option value="previous"{% if f.year_raw == 'previous' %} selected{% endif %}>Претходна</option>
+  </select></div>
+  <div class="field"><label for="from">Од</label><input type="date" id="from" name="from" value="{{ f.from or '' }}"></div>
+  <div class="field"><label for="to">До</label><input type="date" id="to" name="to" value="{{ f.to or '' }}"></div>
+  <div class="field grow"><label for="q">Барај</label><input type="search" id="q" name="q" value="{{ f.q }}" placeholder="лабораторија, бр. на извештај, предмет"></div>
+  <button class="btn btn-secondary" type="submit">Филтрирај</button>
+</form>
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Датум на примерок</th><th>Категорија</th><th>Предмет / место</th><th>Лабораторија</th><th>Извештај</th><th>Резултати</th><th>Статус</th></tr></thead>
+    <tbody>
+    {% for a in rows %}
+      <tr>
+        <td class="nowrap"><a href="{{ url_for('lab.detail', aid=a.id) }}">{{ a.sampled_on|d }}</a></td>
+        <td>{{ categories[a.category] }}</td>
+        <td>{{ a.subject or '—' }}</td>
+        <td>{{ a.laboratory }}</td>
+        <td>{{ a.report_no or '—' }}{% if a.report_sha256 %} <span class="badge plain">копија</span>{% endif %}</td>
+        <td class="nowrap">{{ a.n_results|n }}{% if a.n_bad %} <span class="badge crit">{{ a.n_bad|n }} надвор</span>{% endif %}{% if a.n_unrated %} <span class="badge plain">{{ a.n_unrated|n }} неоценети</span>{% endif %}</td>
+        <td>{% if a.confirmed_at %}<span class="badge ok">Потврдено</span>{% else %}<span class="badge warn">Чека потврда</span>{% endif %}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="7" class="empty">Нема анализи за избраните филтри.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
