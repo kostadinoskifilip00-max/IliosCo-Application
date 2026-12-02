@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% set active_module = 'audits' %}
+{% block title %}{{ c.name }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('audits.checklists') }}">Чек-листи</a> / {{ c.name }}</div>
+    <h1>{{ c.name }}</h1>
+    <p class="lead">{{ standards[c.standard] }} · {{ items|length|n }} прашања · извор {{ c.file_name }}{% if c.sheet_title %} / {{ c.sheet_title }}{% endif %} · {{ 'одобрена ' ~ (c.approved_at|dt) if c.status == 'approved' else 'нацрт' }}</p>
+  </div>
+  {% if c.status == 'draft' and can('audits', 'approve') %}
+  <div class="actions"><form method="post" action="{{ url_for('audits.approve_checklist', cid=c.id) }}" data-confirm="Одобрената чек-листа не може да се менува.{% if problems %} {{ problems }} прашања имаат грешка во изворот.{% endif %} Продолжи?">{{ csrf() }}<button class="btn" type="submit">Одобри</button></form></div>
+  {% endif %}
+</div>
+{% if problems %}<div class="callout"><strong>{{ problems }} прашања имаат проблем во изворот</strong> (грешка во ќелија или празно прашање). Поправете го оригиналот во Drive и внесете ја чек-листата повторно, или одобрете ја свесно.</div>{% endif %}
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>#</th><th>Оддел</th><th>Код</th><th>Барање</th><th>Критериум</th><th>Ниво</th></tr></thead>
+    <tbody>
+    {% for it in items %}
+      <tr><td>{{ it.seq }}{% if it.source_row %}<div class="path">ред {{ it.source_row }}</div>{% endif %}</td><td>{{ it.section or '' }}</td><td class="nowrap">{{ it.code or '' }}</td>
+        <td>{{ it.requirement }}{% if it.problem %}<div><span class="badge crit">{{ it.problem }}</span></div>{% endif %}</td><td>{{ it.criteria or '' }}</td><td>{{ it.level or '' }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

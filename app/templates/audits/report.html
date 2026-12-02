@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% set active_module = 'audits' %}
+{% block title %}Извештај: {{ a.area }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Извештај од {{ kinds[a.kind]|lower }}</h1>
+    <p class="lead">{{ a.area }} · {{ standards[a.standard] }} · {{ '%02d'|format(a.planned_month) }}.{{ a.year }} · ревизор {{ a.auditor_name }}{% if a.completed_at %} · завршена {{ a.completed_at|dt }}{% else %} · <strong>не е завршена</strong>{% endif %}</p>
+  </div>
+  <div class="actions no-print">
+    <button type="button" class="btn" data-print>Печати / зачувај PDF</button>
+    <a class="btn btn-secondary" href="{{ url_for('audits.detail', aid=a.id) }}">Назад</a>
+  </div>
+</div>
+{% if a.independence_warning %}<p><strong>Независност:</strong> {{ a.independence_warning }}</p>{% endif %}
+{% if a.checklist_name %}<p>Чек-листа: {{ a.checklist_name }}</p>{% endif %}
+<p><strong>Заклучок:</strong> {{ a.summary or '—' }}</p>
+{% if items %}
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Барање</th><th>Одговор</th><th>Забелешка</th></tr></thead>
+    <tbody>{% for it in items %}<tr><td><strong>{{ it.code or it.seq }}</strong> {{ it.requirement }}</td><td>{{ results.get(it.result, 'без одговор') }}{% if it.finding %} ({{ it.finding }}){% endif %}</td><td>{{ it.note or '' }}</td></tr>{% endfor %}</tbody>
+  </table>
+</div>
+{% endif %}
+<h2>Наоди</h2>
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Наод</th><th>Опис</th><th>Класификација</th><th>Одговорно лице</th><th>Рок</th><th>Бр. во регистарот</th><th>Статус</th></tr></thead>
+    <tbody>{% for f in findings %}<tr><td>{{ f.public_id }}</td><td>{{ f.description }}</td><td>{{ classes[f.classification] }}</td><td>{{ f.responsible or '—' }}</td><td>{{ f.due_date|d if f.due_date else '—' }}</td><td>{{ f.nc_ref or '—' }}</td><td>{{ 'Затворен' if f.status == 'closed' else 'Отворен' }}</td></tr>{% else %}<tr><td colspan="7" class="empty">Нема наоди.</td></tr>{% endfor %}</tbody>
+  </table>
+</div>
+{% endblock %}

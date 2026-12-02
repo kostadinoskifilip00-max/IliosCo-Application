@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% set active_module = 'audits' %}
+{% block title %}Интерни проверки{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <span class="phase-chip">Фаза 7</span>
+    <h1>Интерни проверки {{ year }}</h1>
+    <p class="lead">Годишен план, изведување по чек-листа и наоди. Неусогласеностите и CAPA се водат во Excel регистрите; секој наод се поврзува со нивниот број.</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-secondary" href="{{ url_for('audits.index', year=year - 1) }}">{{ year - 1 }}</a>
+    <a class="btn btn-secondary" href="{{ url_for('audits.index', year=year + 1) }}">{{ year + 1 }}</a>
+    <a class="btn btn-secondary" href="{{ url_for('audits.checklists') }}">Чек-листи</a>
+    <a class="btn btn-secondary" href="{{ url_for('audits.capa') }}">Неусогласености и CAPA</a>
+  </div>
+</div>
+
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Месец</th><th>Вид</th><th>Стандард</th><th>Област</th><th>Ревизор</th><th>Статус</th><th>Отворени наоди</th></tr></thead>
+    <tbody>
+    {% for a in rows %}
+      <tr>
+        <td class="nowrap">{{ '%02d'|format(a.planned_month) }}.{{ a.year }}</td>
+        <td>{{ kinds[a.kind] }}</td>
+        <td>{{ standards[a.standard] }}</td>
+        <td><a href="{{ url_for('audits.detail', aid=a.id) }}"><strong>{{ a.area }}</strong></a>
+          {% if a.independence_warning %}<div><span class="badge warn">{{ a.independence_warning }}</span></div>{% endif %}</td>
+        <td>{{ a.auditor_name }}</td>
+        <td>{{ statuses[a.status] }}</td>
+        <td class="nowrap">{{ a.n_open|n }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="7" class="empty">Нема планирани проверки за {{ year }}.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if can('audits', 'create') %}
+<div class="panel">
+  <h2>Нова ставка во планот</h2>
+  <form method="post" action="{{ url_for('audits.plan') }}" class="form">{{ csrf() }}
+    <div class="form-row">
+      <div class="field"><label for="year">Година</label><input type="number" id="year" name="year" min="2000" max="2100" value="{{ year }}" required></div>
+      <div class="field"><label for="month">Месец</label><input type="number" id="month" name="month" min="1" max="12" required></div>
+      <div class="field"><label for="kind">Вид</label><select id="kind" name="kind">{% for k, v in kinds.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></div>
+      <div class="field"><label for="standard">Стандард</label><select id="standard" name="standard">{% for k, v in standards.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></div>
+    </div>
+    <div class="field"><label for="area">Област или процес</label><input type="text" id="area" name="area" required></div>
+    <div class="form-row">
+      <div class="field"><label for="auditor">Ревизор</label><select id="auditor" name="auditor" required>{% for u in users %}<option value="{{ u.id }}">{{ u.full_name }} ({{ u.email }})</option>{% endfor %}</select></div>
+      <div class="field"><label for="checklist">Чек-листа (одобрена)</label><select id="checklist" name="checklist"><option value="">— без чек-листа (тест за отповикување) —</option>{% for c in checklists %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></div>
+    </div>
+    <p class="muted small">Ако ревизорот е одговорен за областа (Корисници → Одговорности), апликацијата предупредува.</p>
+    <button class="btn" type="submit">Додади во планот</button>
+  </form>
+</div>
+{% endif %}
+
+<h2>Отворени наоди</h2>
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Наод</th><th>Област</th><th>Класификација</th><th>Одговорно лице</th><th>Рок</th><th>Бр. во регистарот</th></tr></thead>
+    <tbody>
+    {% for f in findings %}
+      <tr><td><a href="{{ url_for('audits.finding', fid=f.id) }}">{{ f.public_id }}</a></td><td>{{ f.area }}</td><td>{{ f.classification|capitalize }}</td>
+        <td>{{ f.responsible or '—' }}</td>
+        <td class="nowrap">{% if f.due_date %}{{ f.due_date|d }}{% if f.due_date < today %} <span class="badge crit">задоцнет</span>{% endif %}{% else %}—{% endif %}</td>
+        <td>{{ f.nc_ref or '—' }}</td></tr>
+    {% else %}
+      <tr><td colspan="6" class="empty">Нема отворени наоди.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

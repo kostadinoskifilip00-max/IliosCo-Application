@@ -65,9 +65,9 @@ MODULES: tuple[Module, ...] = (
         "Одобрени добавувачи, евалуација и реевалуација според постојните документи.")),
     Module("laboratory", "Лабораторија", "6", "operations", description=(
         "Лабораториски анализи, оригинални извештаи и AI предлози со човечка потврда.")),
-    Module("audits", "Интерни контроли и аудити", "7", "quality", description=(
+    Module("audits", "Интерни контроли и аудити", "7", "quality", True, "audits.index", description=(
         "Планирање, контролни листи, наоди и докази.")),
-    Module("capa", "Неусогласености и CAPA", "7", "quality", description=(
+    Module("capa", "Неусогласености и CAPA", "7", "quality", True, "audits.capa", description=(
         "Неусогласености, корективни и превентивни активности и проверка на ефективност.")),
     Module("kpi", "KPI и аналитика", "8", "analysis", description=(
         "KPI пресметани само од реални записи, со методологија и извор.")),

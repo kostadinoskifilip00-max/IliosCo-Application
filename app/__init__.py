@@ -42,6 +42,9 @@ def create_app(overrides: dict | None = None) -> Flask:
     for bp in (auth.bp, dashboard.bp, integration.bp, documents.bp, registers.bp, admin.bp, modules.bp, api.bp, health.bp):
         app.register_blueprint(bp)
 
+    from .views import audits as audits_views  # ФАЗА 7
+    app.register_blueprint(audits_views.bp)
+
     @app.before_request
     def _before():
         g.request_id = uuid.uuid4().hex[:16]
