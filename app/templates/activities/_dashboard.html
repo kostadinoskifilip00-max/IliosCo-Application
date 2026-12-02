@@ -18,9 +18,10 @@
   <div class="table-wrap"><table class="table compact">
     <thead><tr><th>Показател</th><th>Достапно од</th></tr></thead>
     <tbody>
-      <tr><td>Отворени CAPA</td><td>Фаза 7</td></tr>
-      <tr><td>Статус на лабораториски анализи</td><td>Фаза 6</td></tr>
-      <tr><td>Статус на интерни контроли и обуки</td><td>Фаза 7</td></tr>
+      <tr><td>Отворени CAPA</td><td><a href="{{ url_for('audits.capa') }}">Неусогласености и CAPA</a></td></tr>
+      <tr><td>Статус на лабораториски анализи</td><td><a href="{{ url_for('lab.index') }}">Лабораторија</a></td></tr>
+      <tr><td>Статус на интерни контроли</td><td><a href="{{ url_for('audits.index') }}">Интерни контроли и аудити</a></td></tr>
+      <tr><td>Обуки</td><td>Не е во фазите 1–9 како посебен модул</td></tr>
       <tr><td>Годишни KPI, споредба меѓу години и трендови</td><td>Фаза 8</td></tr>
     </tbody>
   </table></div>

@@ -23,6 +23,14 @@ from ..google import GoogleAuthError
 from .documents import _client
 
 bp = Blueprint("activities", __name__)
+
+
+def daily_plan() -> None:
+    """Дневното продолжување на задачите; грешка (на пр. непоставена GG сезона) се прикажува, не се крие."""
+    try:
+        Act.ensure_planned()
+    except D.DocError as exc:
+        flash(f"Задачите не се продолжија автоматски: {exc}", "error")
 VIEWS = {"day": "Ден", "week": "Недела", "month": "Месец", "year": "Година"}
 
 
@@ -56,6 +64,7 @@ def _range(view: str, day: dt.date) -> tuple[dt.date, dt.date]:
 @bp.route("/calendar/")
 @security.require("calendar")
 def calendar_view():
+    daily_plan()
     view = request.args.get("view") if request.args.get("view") in VIEWS else "month"
     try:
         day = dt.date.fromisoformat(request.args.get("date") or "")
@@ -141,6 +150,7 @@ def deactivate(def_id: int):
 @bp.route("/tasks/")
 @security.require("tasks")
 def task_center():
+    daily_plan()
     all_users = security.can("tasks", "approve")
     who = request.args.get("user") or ""
     user_id = int(who) if all_users and who.isdigit() else (None if all_users and who == "all" else g.user["id"])

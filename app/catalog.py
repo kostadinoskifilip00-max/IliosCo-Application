@@ -88,8 +88,8 @@ MODULES: tuple[Module, ...] = (
 MODULES_BY_CODE = {m.code: m for m in MODULES}
 
 # Состојба на изградбата. Фазата е „изградена“ откако корисникот ќе ја одобри.
-PHASE_STATE = {"1": "built", "2": "in_progress", "3": "in_progress"}
-PHASE_STATE["4"] = "in_progress"
+PHASE_STATE = {"1": "built", "2": "built", "3": "built", "4": "built", "5": "built", "6": "built", "7": "built",
+               "9": "built"}
 
 OPERATIONAL = (
     "ifs", "globalgap", "document_control", "master_mapping", "registers", "calendar", "tasks",

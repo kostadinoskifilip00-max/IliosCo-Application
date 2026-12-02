@@ -138,6 +138,7 @@ TEST_DATABASE_URL=postgresql://localhost/ilios_test pytest
 | `flask --app wsgi discover` | Discovery во истиот процес (на пр. Render Cron Job) |
 | `flask --app wsgi seed-registers` | Почетен каталог на регистри од предлогот за Фаза 3 (повторно пуштање не дуплира) |
 | `flask --app wsgi sync-registers` | Ги чита регистрите во режим „синхронизација“ од Drive (на пр. Render Cron Job) |
+| `flask --app wsgi plan-activities` | Ги продолжува задачите до крајот на периодот. Не е задолжително: апликацијата тоа го прави сама еднаш дневно при прво отворање на таблата, задачите или календарот; како Render Cron Job е опционално |
 | `flask --app wsgi verify-audit` | Проверка на интегритетот на Audit Trail |
 
 ## Променливи на околина

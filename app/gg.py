@@ -14,6 +14,7 @@ import psycopg
 
 from . import audit, db, settings_store, timefmt
 from . import doccontrol as D
+from . import laboratory as L
 from . import registers as R
 from .discovery import analysis as A
 
@@ -47,6 +48,8 @@ FINDINGS = {
     "lot": "Следливост по лот",
     "temperature": "Температура при берба над 4°C",
     "sector": "Сектор што го нема во шифрарникот на парцели",
+    "no_sector": "Третман без сектор: каренцата не може да се провери",
+    "obs_no_date": "Набљудување без датум: не може да оправда одлука",
 }
 
 
@@ -59,10 +62,12 @@ def _yes(v) -> bool:
 
 
 def _num(v) -> float | None:
+    """Истиот строг парсер како во лабораторијата; „nan“, текст и нејасен број → None (контролата го пријавува)."""
     try:
-        return float(str(v or "").replace(",", ".").strip())
-    except ValueError:
+        n = L.parse_number(str(v or ""))
+    except D.DocError:
         return None
+    return float(n) if n is not None else None
 
 
 def records() -> dict[str, list[dict]]:
@@ -76,7 +81,8 @@ def records() -> dict[str, list[dict]]:
         role = "products" if "листа на препарати" in _n(r["file_name"]) else ROLES.get(_n(r["sheet_title"]))
         if role:
             f = {_n(h): v for h, v in r["cells"]}
-            f["_ref"] = f"{r['register']}, „{r['sheet_title'].strip()}“ ред {r['row_number']}"
+            # Со датотеката: трите копии на G1–G4 се различни записи (одговор 4) и не смеат да се спојат.
+            f["_ref"] = f"{r['register']}, {r['file_name']}, „{r['sheet_title'].strip()}“ ред {r['row_number']}"
             f["_date"] = r["occurred_on"]
             f["_file"] = r["file_name"]
             out[role].append(f)
@@ -130,9 +136,13 @@ def toggle_plot(plot_id: int, user) -> None:
                   before={"active": not p["active"]}, after={"active": p["active"]})
 
 
+def _sector(a: dict) -> str:
+    return _n(a.get("сектор") or a.get("сектор (од каде е откосен)"))
+
+
 def _same_plot(a: dict, b: dict) -> bool:
     """Ист сектор; модулот се споредува само кога е пополнет на двете места."""
-    sa, sb = _n(a.get("сектор") or a.get("сектор (од каде е откосен)")), _n(b.get("сектор"))
+    sa, sb = _sector(a), _n(b.get("сектор"))
     ma, mb = _n(a.get("модул")), _n(b.get("модул"))
     return bool(sa) and sa == sb and (not ma or not mb or ma == mb)
 
@@ -155,27 +165,35 @@ def controls(rec: dict[str, list[dict]]) -> list[dict]:
     def add(kind, f, detail):
         found.append({"kind": kind, "title": FINDINGS[kind], "detail": detail, "ref": f["_ref"]})
 
-    treatments = [(t, "fertilization") for t in rec["fertilization"]] + \
-        [(t, "protection") for t in rec["protection"]] + [(t, "ppp_decision") for t in rec["ppp_decision"]]
-    for t, _kind in treatments:
-        if not _allowed(t) or not _date(t, "Датум на апликација", "Датум"):
+    # Третманите по сектор, со датумите пресметани еднаш: бербата се споредува само со својот сектор.
+    by_sector: dict[str, list[tuple]] = defaultdict(list)
+    for t in rec["fertilization"] + rec["protection"] + rec["ppp_decision"]:
+        td, allowed = _date(t, "Датум на апликација", "Датум"), _allowed(t)
+        if not allowed or not td:
             add("phi_unknown", t, "Нема датум на третман или каренца/дозволен датум за берба.")
+        elif not _n(t.get("сектор")):
+            add("no_sector", t, "Третманот нема сектор, па не може да се спореди со бербите.")
+        else:
+            by_sector[_n(t.get("сектор"))].append((t, td, allowed))
     for h in rec["harvest"]:
         hd = _date(h, "Датум на берба")
         if not hd:
             continue
-        for t, _kind in treatments:
-            td, allowed = _date(t, "Датум на апликација", "Датум"), _allowed(t)
-            if td and allowed and td <= hd < allowed and _same_plot(h, t):
+        for t, td, allowed in by_sector.get(_sector(h), ()):
+            if td <= hd < allowed and _same_plot(h, t):
                 product = t.get(_n("Препарат")) or t.get(_n("Применет PPP (производ)")) or t.get(_n("Назив на производ"))
                 add("phi", h, f"Берба на {hd:%d.%m.%Y}; по третманот „{product or '—'}“ од {td:%d.%m.%Y} "
                               f"бербата е дозволена од {allowed:%d.%m.%Y} ({t['_ref']}).")
         if _n(h.get(_n("Температура ≤4°C (ДА/НЕ)"))) == "не":
             add("temperature", h, f"Берба на {hd:%d.%m.%Y}: температурата не е ≤4°C.")
+    for o in rec["observation"]:
+        o["_obs_date"] = o["_date"] or _date(o, "Датум")
+        if not o["_obs_date"]:
+            add("obs_no_date", o, "Набљудувањето нема датум.")
     for d in rec["ppp_decision"]:
         dd = _date(d, "Датум на апликација", "Датум")
         ok = dd and any(_yes(o.get(_n("Достигнат праг (Да/Не)"))) and _same_plot(d, o)
-                        and (o["_date"] or _date(o, "Датум") or dd) <= dd
+                        and o["_obs_date"] and o["_obs_date"] <= dd
                         and (not _n(o.get("култура")) or not _n(d.get("култура")) or _n(o.get("култура")) == _n(d.get("култура")))
                         for o in rec["observation"])
         if not ok:

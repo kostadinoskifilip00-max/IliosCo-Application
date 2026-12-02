@@ -7,6 +7,7 @@ P&Cs на нивната xlsx, IFS внесена еднаш од EL-I-IPR-001 �
 """
 from __future__ import annotations
 
+import datetime as dt
 import html
 import io
 
@@ -33,12 +34,16 @@ def _clean(v) -> str:
 def parse_pcs(data: bytes, sheet_title: str | None = None) -> tuple[str, list[dict]]:
     """Табот P&Cs од официјалната GG/GRASP xlsx → прашања. Колоните се по наслов „PIGUID“ и
     „NA Exempt“ (по него: оддел, принцип, критериум, ниво — насловите се на различни јазици)."""
-    wb = load_workbook(io.BytesIO(data), data_only=True)
+    try:
+        wb = load_workbook(io.BytesIO(data), data_only=True)
+    except Exception as exc:  # openpyxl фрла различни грешки за датотека што не е xlsx
+        raise Err(f"Датотеката не е xlsx работна книга што може да се отвори ({exc.__class__.__name__}). "
+                  "Изберете ја официјалната xlsx чек-листа.") from exc
     want = html.unescape(sheet_title or "P&Cs").strip().lower()
     ws = next((w for w in wb.worksheets if html.unescape(w.title).strip().lower() == want), None)
     if ws is None:
         raise Err(f"Табот „{sheet_title or 'P&Cs'}“ го нема. Табови: {', '.join(w.title for w in wb.worksheets)}.")
-    head = [_clean(c.value) for c in next(ws.iter_rows(max_row=1))]
+    head = [_clean(c.value) for c in next(ws.iter_rows(max_row=1), ())]
     if "PIGUID" not in head or "NA Exempt" not in head:
         raise Err("Табот нема колони „PIGUID“ и „NA Exempt“: не е во форматот на официјалната чек-листа.")
     pi, base = head.index("PIGUID"), head.index("NA Exempt") + 1
@@ -132,8 +137,11 @@ def plan(form, user) -> tuple[int, str | None]:
     if not db.fetch_val("SELECT 1 FROM users WHERE id = %s AND is_active", (int(f["auditor"]),)):
         raise Err("Ревизорот не е активен корисник.")
     cl = int(f["checklist"]) if f["checklist"].isdigit() else None
-    if cl and db.fetch_val("SELECT status FROM audit_checklists WHERE id = %s", (cl,)) != "approved":
+    c = db.fetch_one("SELECT status, standard FROM audit_checklists WHERE id = %s", (cl,)) if cl else None
+    if cl and (not c or c["status"] != "approved"):
         raise Err("Може да се избере само одобрена чек-листа.")
+    if c and c["standard"] != f["standard"]:
+        raise Err("Чек-листата е за друг стандард од проверката.")
     if f["kind"] == "internal_audit" and not cl:
         raise Err("Интерната проверка бара одобрена чек-листа.")
     warn = _conflict(int(f["auditor"]), f["area"])
@@ -206,8 +214,6 @@ def save_answers(aid: int, form, user) -> int:
     a = _open(aid)
     changed = 0
     with db.tx():
-        if a["status"] == "planned":
-            db.execute("UPDATE audits SET status = 'in_progress' WHERE id = %s", (aid,))
         for it in items_with_answers(a):
             res = form.get(f"r{it['id']}") or ""
             note, ev = (form.get(f"n{it['id']}") or "").strip(), (form.get(f"e{it['id']}") or "").strip()
@@ -223,19 +229,38 @@ def save_answers(aid: int, form, user) -> int:
                              evidence = EXCLUDED.evidence, answered_by = EXCLUDED.answered_by, answered_at = now()""",
                        (aid, it["id"], res, note or None, ev or None, _uid(user)))
             changed += 1
+        if changed and a["status"] == "planned":
+            db.execute("UPDATE audits SET status = 'in_progress' WHERE id = %s", (aid,))
         if changed:
             audit.log("audit.answers_saved", entity_type="audit", entity_id=aid, summary=f"Зачувани {changed} одговори")
     return changed
 
 
+def _due(value: str | None) -> dt.date | None:
+    v = (value or "").strip()
+    if not v:
+        return None
+    for fmt in ("%d.%m.%Y", "%Y-%m-%d"):
+        try:
+            return dt.datetime.strptime(v, fmt).date()
+        except ValueError:
+            pass
+    raise Err(f"Неважечки рок „{v}“. Внесете датум како 31.12.2026.")
+
+
 def add_finding(aid: int, form, user) -> str:
     a = _open(aid)
-    due = (form.get("due_date") or "").strip()
+    due = _due(form.get("due_date"))
+    desc = (form.get("description") or "").strip()
     with db.tx():
+        dup = db.fetch_val("""SELECT public_id FROM audit_findings WHERE audit_id = %s AND item_id IS NULL
+                               AND lower(btrim(description)) = lower(%s)""", (aid, desc))
+        if dup:     # двоен клик или повторно праќање на формата
+            raise Err(f"Ист наод веќе постои: {dup}.")
         if a["status"] == "planned":
             db.execute("UPDATE audits SET status = 'in_progress' WHERE id = %s", (aid,))
-        return _add_finding(a, None, form.get("description"), form.get("classification") or "", user,
-                            (form.get("responsible") or "").strip() or None, due or None)
+        return _add_finding(a, None, desc, form.get("classification") or "", user,
+                            (form.get("responsible") or "").strip() or None, due)
 
 
 def complete(aid: int, summary: str | None, user) -> None:
@@ -252,7 +277,7 @@ def complete(aid: int, summary: str | None, user) -> None:
 
 
 def update_finding(fid: int, form, user) -> None:
-    due = (form.get("due_date") or "").strip() or None
+    due = _due(form.get("due_date"))
     vals = {k: (form.get(k) or "").strip() or None for k in ("responsible", "evidence", "nc_ref")}
     with db.tx():
         before = db.fetch_one("SELECT responsible, due_date, evidence, nc_ref FROM audit_findings WHERE id = %s AND "
@@ -262,7 +287,7 @@ def update_finding(fid: int, form, user) -> None:
         db.execute("UPDATE audit_findings SET responsible = %s, due_date = %s, evidence = %s, nc_ref = %s WHERE id = %s",
                    (vals["responsible"], due, vals["evidence"], vals["nc_ref"], fid))
         b, a = audit.diff({k: str(v or "") for k, v in before.items()},
-                          {**{k: v or "" for k, v in vals.items()}, "due_date": due or ""})
+                          {**{k: v or "" for k, v in vals.items()}, "due_date": str(due or "")})
         audit.log("audit.finding_updated", entity_type="audit_finding", entity_id=fid, before=b, after=a)
 
 

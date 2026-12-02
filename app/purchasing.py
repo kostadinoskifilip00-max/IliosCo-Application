@@ -191,13 +191,17 @@ def _doc_id(ref: str | None) -> int | None:
     return did
 
 
-def save_card(form, user) -> int:
+def save_card(form, user, can_restricted: bool) -> int:
     doc_id = _doc_id(form.get("document"))
     if not doc_id:
         raise DocError("Изберете го формуларот (Document ID или код).")
     reg = (form.get("register_id") or "").strip()
     values = {k: (form.get(k) or "").strip() or None for k in CARD_FIELDS}
     values["register_id"] = int(reg) if reg.isdigit() else None
+    if values["register_id"]:
+        restricted = db.fetch_val("SELECT restricted FROM registers WHERE id = %s", (values["register_id"],))
+        if restricted is None or (restricted and not can_restricted):
+            raise DocError("Регистарот не постои.")
     values["governing_document_id"] = _doc_id(form.get("governing_document"))
     before = db.fetch_one("SELECT * FROM form_cards WHERE document_id = %s", (doc_id,))
     cols = list(values)
@@ -216,7 +220,7 @@ def save_card(form, user) -> int:
 
 def cards() -> list[dict]:
     return db.fetch_all(
-        """SELECT c.*, d.public_id, d.original_code, d.title, r.name AS register_name,
+        """SELECT c.*, d.public_id, d.original_code, d.title, r.name AS register_name, r.restricted AS register_restricted,
                   g.public_id AS gov_public_id, g.original_code AS gov_code
              FROM form_cards c JOIN documents d ON d.id = c.document_id
              LEFT JOIN registers r ON r.id = c.register_id LEFT JOIN documents g ON g.id = c.governing_document_id

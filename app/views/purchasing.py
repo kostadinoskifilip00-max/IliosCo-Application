@@ -74,7 +74,7 @@ def forms():
             flash("Немате право да ги менувате картичките.", "error")
             return redirect(url_for("purchasing.forms"))
         try:
-            P.save_card(request.form, g.user)
+            P.save_card(request.form, g.user, security.can("registers_restricted"))
         except DocError as exc:
             flash(str(exc), "error")
             return render_template("purchasing/forms.html", rows=P.cards(), form=request.form, fields=P.CARD_FIELDS,

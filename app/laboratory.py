@@ -26,13 +26,25 @@ CATEGORIES = {
     "other": "Други анализи",
 }
 CONFORMITY = {"conforming": "Усогласено", "non_conforming": "Неусогласено", None: "Неоценето"}
-_NUM_RE = re.compile(r"^[+-]?\d+(?:[.,]\d+)?$")
+_THOUSANDS = r"[1-9][0-9]{0,2}(?:\.[0-9]{3})+"     # 1.000, 12.500 (точка = илјадарки)
 
 
 def parse_number(text: str) -> str | None:
-    """Број само кога вредноста е чист број („0,05“ → 0.05). „<0,01“, „н.д.“ остануваат неоценети."""
-    t = (text or "").strip().replace(" ", "")
-    return t.replace(",", ".") if _NUM_RE.match(t) else None
+    """Македонски запис: запирка = децимала, точка пред точно 3 цифри = илјадарки („1.000“ = 1000).
+    Само ASCII цифри. Текст („<0,01“, „н.д.“) → None (неоценето); нејасен број → DocError, не се погодува."""
+    t = re.sub(r"\s", "", text or "")
+    if not re.fullmatch(r"[+-]?[0-9.,]*[0-9][0-9.,]*", t):
+        return None
+    sign = t[0] if t[0] in "+-" else ""
+    body = t.lstrip("+-")
+    if re.fullmatch(rf"(?:{_THOUSANDS}|[0-9]+),[0-9]+", body):   # 1.000,5 · 0,5
+        return sign + body.replace(".", "").replace(",", ".")
+    if re.fullmatch(_THOUSANDS, body):                          # 1.000
+        return sign + body.replace(".", "")
+    if re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", body):              # 12 · 12.5 · 0.005 (не е група од илјадарки)
+        return sign + body
+    raise D.DocError(f"Бројот „{text.strip()}“ не е јасен. Пишувајте 1.000 или 1000 за илјада, "
+                     "а 0,5 за децимала.")
 
 
 def _date(value, label: str, required: bool = False) -> dt.date | None:
@@ -101,8 +113,17 @@ def _approve_criterion(cid: int, user) -> None:
                          "WHERE id = %s AND approved_at IS NULL RETURNING parameter, unit", (D._uid(user), cid))
         if not c:
             raise D.DocError("Критериумот е веќе одобрен или не постои.")
+        _regrade(c)
         audit.log("lab.criterion_approved", entity_type="lab_criterion", entity_id=cid,
                   summary=f"Одобрен критериум: {c['parameter']} [{c['unit'] or '—'}]")
+
+
+def _regrade(c: dict) -> None:
+    """Непотврдените резултати за параметарот повторно се оценуваат (тригерот ја пресметува оценката)."""
+    db.execute("""UPDATE lab_results r SET conformity = r.conformity FROM lab_analyses a
+                   WHERE a.id = r.analysis_id AND a.confirmed_at IS NULL
+                     AND lower(btrim(r.parameter)) = lower(btrim(%s)) AND lower(btrim(r.unit)) = lower(btrim(%s))""",
+               (c["parameter"], c["unit"]))
 
 
 def retire_criterion(cid: int, reason: str | None, user) -> None:
@@ -115,6 +136,7 @@ def retire_criterion(cid: int, reason: str | None, user) -> None:
                              RETURNING parameter, unit""", (D._uid(user), reason, cid))
         if not c:
             raise D.DocError("Само одобрен, важечки критериум може да се повлече.")
+        _regrade(c)
         audit.log("lab.criterion_retired", entity_type="lab_criterion", entity_id=cid,
                   summary=f"Повлечен критериум: {c['parameter']} [{c['unit'] or '—'}]. {reason}")
 

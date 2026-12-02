@@ -169,4 +169,4 @@ def test_document_controller_confirms_and_dashboard(admin_client, app, mm_tabs):
     assert r.status_code == 302                             # Боби, прашање 12: и контролорот на документи
     assert _defs(app)[[x["id"] for x in _defs(app)].index(d["id"])]["is_active"]
     page = admin_client.get("/").get_data(as_text=True)
-    assert "Активности и состојба" in page and "Фаза 7" in page  # прашање 14: прикажи „достапно од фаза“
+    assert "Активности и состојба" in page and "Фаза 8" in page  # прашање 14: прикажи „достапно од фаза“

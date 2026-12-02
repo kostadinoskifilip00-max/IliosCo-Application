@@ -331,16 +331,40 @@ def plan(user=None, def_id: int | None = None, today: dt.date | None = None) -> 
         if (end - today).days <= 30:
             end = current_period_end(d["standard"], end + dt.timedelta(days=1))
         # Задачите почнуваат од потврдата: минатите рокови не стануваат „задоцнети“ задачи.
-        start = max(d["anchor_date"], d["confirmed_at"].date())
+        start = max(d["anchor_date"], timefmt.local(d["confirmed_at"]).date())   # датум во Скопје, не на базата
         for due in occurrences(d["periodicity"], d["anchor_date"], start, end):
             if R._off_season(due, d["standard"]):   # GG: нема активности во јули (Боби, прашање 10)
                 continue
             created += db.execute("INSERT INTO activity_tasks (definition_id, due_on) VALUES (%s, %s) "
                                   "ON CONFLICT DO NOTHING", (d["id"], due))
-    if created and not def_id:
+    if not def_id:
         audit.log("activity.planned", entity_type="activity_tasks", summary=f"Нови задачи: {created}",
                   actor=user, actor_label=None if user else "систем")
     return created
+
+
+_planned_on: dt.date | None = None          # кеш во процесот: базата се прашува еднаш дневно
+
+
+def ensure_planned() -> int:
+    """Задачите се продолжуваат сами, најмногу еднаш дневно, при прво отворање на таблата, задачите или
+    календарот (без Cron). Советувачкото заклучување спречува две истовремени планирања."""
+    global _planned_on
+    today = timefmt.today()
+    if _planned_on == today:
+        return 0
+    with db.tx():
+        if not db.fetch_val("SELECT pg_try_advisory_xact_lock(hashtext('activities.plan'))"):
+            return 0
+        if settings_store.get("activities.planned_on") == str(today):
+            _planned_on = today
+            return 0
+        n = plan(None, today=today)
+        db.execute("""INSERT INTO settings (key, value) VALUES ('activities.planned_on', %s)
+                      ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()""",
+                   (db.jsonb(str(today)),))
+    _planned_on = today
+    return n
 
 
 # ------------------------------------------------------------------ задачи

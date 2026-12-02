@@ -17,7 +17,7 @@
   {% for c in rows %}
     <tr><td><a href="{{ url_for('documents.detail', doc_id=c.document_id) }}">{{ c.original_code or c.public_id }}</a><div class="path">{{ c.title }}</div></td>
       {% for k in fields %}<td>{{ c[k] or '—' }}</td>{% endfor %}
-      <td>{{ c.register_name or '—' }}</td><td>{{ c.gov_code or c.gov_public_id or '—' }}</td>
+      <td>{{ ('Ограничен регистар' if c.register_restricted and not can('registers_restricted') else c.register_name) or '—' }}</td><td>{{ c.gov_code or c.gov_public_id or '—' }}</td>
       {% if can('purchasing', 'edit') %}<td class="no-print"><a class="btn btn-secondary btn-small" href="{{ url_for('purchasing.forms', doc=c.document_id) }}#document">Измени</a></td>{% endif %}</tr>
   {% else %}
     <tr><td colspan="{{ fields|length + 3 }}" class="empty">Нема картички.</td></tr>

@@ -9,6 +9,7 @@ from ..catalog import MODULES, PHASE_STATE
 from ..discovery import report
 from ..discovery.analysis import KIND_LABELS
 from ..google import credentials_status
+from .activities import daily_plan
 
 bp = Blueprint("dashboard", __name__)
 
@@ -16,6 +17,8 @@ bp = Blueprint("dashboard", __name__)
 @bp.route("/")
 @security.require("dashboard")
 def index():
+    if security.can("calendar") or security.can("tasks"):
+        daily_plan()
     latest = report.latest_completed()
     approved = report.latest_approved()
     running = db.fetch_one(
