@@ -2,8 +2,8 @@
 
 Сè се чита од регистрите од Фаза 3 (само читање од Drive). Контролите само пријавуваат;
 неусогласеност и CAPA се отвораат во Фаза 7 (точка 30.12). Контролни точки, каренци и
-препарати не се измислуваат: доаѓаат од записите и од табот P&Cs (одговор 2: и официјалниот
-документ, кога ќе биде доставен).
+препарати не се измислуваат: доаѓаат од записите и од табот P&Cs. Официјален документ за стандардот
+не постои; табот P&Cs се ажурира со плановите пред ревизија (ревизорот, Ф9, 02.12.2026).
 """
 from __future__ import annotations
 
@@ -290,4 +290,9 @@ def control_points(rec: dict[str, list[dict]]) -> list[dict]:
         s = by_file.setdefault(f["_file"], {"file": f["_file"], "rows": 0, "broken_rows": 0})
         s["rows"] += 1
         s["broken_rows"] += any("#REF!" in str(v) for k, v in f.items() if not k.startswith("_"))
+    synced = {r["file_name"]: r["at"] for r in db.fetch_all(
+        "SELECT file_name, max(last_synced_at) AS at FROM register_sources WHERE file_name = ANY(%s) GROUP BY file_name",
+        (list(by_file),))} if by_file else {}
+    for s in by_file.values():
+        s["synced_at"] = synced.get(s["file"])
     return list(by_file.values())

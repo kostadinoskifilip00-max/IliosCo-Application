@@ -19,7 +19,7 @@
     {% for r in regs %}
       <tr><td><a href="{{ url_for('registers.detail', reg_id=r.id) }}"><strong>{{ r.name }}</strong></a>
           {% if r.mode != 'sync' %}<div class="path">надворешен: редовите не се читаат (Регистри → измени → синхронизација)</div>
-          {% elif not r.closed_column %}<div class="path">изберете „колона: датум на затворање“ за да се гледаат отворените</div>{% endif %}</td>
+          {% elif not r.closed_column %}<div class="path">изберете ја колоната каде се става финалниот (потпишан, одобрен) документ како „колона: датум на затворање“: празна значи отворена</div>{% endif %}</td>
         <td>{{ standards[r.standard] }}</td><td>{{ r.n_rows|n if r.mode == 'sync' else '—' }}</td>
         <td>{{ r.n_open|n if r.closed_column else '—' }}</td></tr>
     {% else %}

@@ -70,4 +70,10 @@ def load_config(env: dict | None = None) -> dict:
         "DISCOVERY_SYNC": _bool(env.get("DISCOVERY_SYNC"), False),
         "DISCOVERY_STALE_MINUTES": int(env.get("DISCOVERY_STALE_MINUTES", "10")),
         "LOG_LEVEL": env.get("LOG_LEVEL", "INFO").upper(),
+        # Е-пошта: Gmail на iliosco.mk со App Password. Без нив е-поштата е исклучена (app/mail.py).
+        "SMTP_HOST": env.get("SMTP_HOST", "smtp.gmail.com").strip(),
+        "SMTP_PORT": int(env.get("SMTP_PORT", "587")),
+        "SMTP_USER": env.get("SMTP_USER", "").strip(),
+        "SMTP_PASSWORD": env.get("SMTP_PASSWORD", ""),
+        "MAIL_FROM": env.get("MAIL_FROM", "").strip(),
     }

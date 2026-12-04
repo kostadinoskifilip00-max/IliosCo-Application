@@ -8,7 +8,8 @@
     <p class="lead">{{ a.area }} · {{ standards[a.standard] }} · {{ '%02d'|format(a.planned_month) }}.{{ a.year }} · ревизор {{ a.auditor_name }}{% if a.completed_at %} · завршена {{ a.completed_at|dt }}{% else %} · <strong>не е завршена</strong>{% endif %}</p>
   </div>
   <div class="actions no-print">
-    <button type="button" class="btn" data-print>Печати / зачувај PDF</button>
+    <a class="btn" href="{{ url_for('audits.report_pdf', aid=a.id) }}">PDF</a>
+    <button type="button" class="btn btn-secondary" data-print>Печати</button>
     <a class="btn btn-secondary" href="{{ url_for('audits.detail', aid=a.id) }}">Назад</a>
   </div>
 </div>

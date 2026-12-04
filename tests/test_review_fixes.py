@@ -75,6 +75,29 @@ def test_concurrent_runs_open_one_notice(admin_client, app, fake_google):
     assert len(_notices(app)) == 1
 
 
+def test_parallel_check_finishing_between_baseline_reads(admin_client, app, fake_google, monkeypatch):
+    """Друга проверка (посебна врска со базата) завршува точно меѓу двете читања во _baseline.
+    Детерминистички: на стариот код секогаш паѓаше со TypeError; горниот тест го фаќаше само понекогаш."""
+    google, ids = fake_google
+    _setup(admin_client, app, google, ids)
+    google.files[ids["pr02"]].update(md5Checksum="bbb2v9")
+    real, parallel = db.fetch_one, []
+
+    def fetch_one(sql, *a, **kw):
+        row = real(sql, *a, **kw)
+        if not parallel and "FROM reconcile_items" in sql:
+            parallel.append(None)                       # само еднаш: по првото читање во _baseline
+            t = threading.Thread(target=lambda: parallel.append(_reconcile(app, google)))
+            t.start()
+            t.join()
+        return row
+
+    monkeypatch.setattr(db, "fetch_one", fetch_one)
+    out = _reconcile(app, google)
+    assert isinstance(parallel[-1], dict) and isinstance(out, dict)
+    assert len(_notices(app)) == 1
+
+
 def test_ifs_autodetect_skips_configured_gg_file(admin_client, app, fake_google):
     google, ids = fake_google
     _add_gg_mapping(google, ids)

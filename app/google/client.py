@@ -246,6 +246,35 @@ class GoogleClient:
             result[title] = rows
         return result
 
+    def validation_lists(self, spreadsheet_id: str, range_a1: str) -> list[list[str]]:
+        """Опциите на паѓачките менија (валидација на податоци) во опсегот — САМО ЧИТАЊЕ.
+        ONE_OF_LIST: самите вредности; ONE_OF_RANGE: опсегот се чита посебно."""
+        data = self._call(f"{SHEETS_API}/{spreadsheet_id}", {
+            "ranges": [range_a1], "includeGridData": "true",
+            "fields": "sheets(data(rowData(values(dataValidation(condition(type,values(userEnteredValue)))))))"})
+        found: dict[tuple, list[str]] = {}
+        for sheet in data.get("sheets", []):
+            for block in sheet.get("data", []) or []:
+                for row in block.get("rowData", []) or []:
+                    for cell in row.get("values", []) or []:
+                        cond = (cell.get("dataValidation") or {}).get("condition") or {}
+                        vals = tuple(v.get("userEnteredValue", "") for v in cond.get("values", []) or [])
+                        if cond.get("type") == "ONE_OF_LIST":
+                            found[("list", vals)] = list(vals)
+                        elif cond.get("type") == "ONE_OF_RANGE" and vals:
+                            found[("range", vals)] = []
+        tab = range_a1.rsplit("!", 1)[0] if "!" in range_a1 else None
+        out = []
+        for (kind, vals), values in found.items():
+            if kind == "range":
+                ref = vals[0].lstrip("=")
+                if "!" not in ref and tab:          # опсег без таб: Sheets би го читал од првиот таб
+                    ref = f"{tab}!{ref}"
+                rows = self.values_batch(spreadsheet_id, [ref])[0]
+                values = [str(c).strip() for r in rows for c in r if str(c).strip()]
+            out.append(values)
+        return out
+
     def values_batch(self, spreadsheet_id: str, ranges: list[str]) -> list[list[list[str]]]:
         """Еден повик за повеќе опсези (заштеда на квотата на Sheets API)."""
         data = self._call(

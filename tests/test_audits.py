@@ -100,7 +100,11 @@ def test_audit_flow_findings_and_lock(admin_client, app, fake_google):
     assert "data-print" in admin_client.get(f"/audits/{aid}/report").get_data(as_text=True)
 
 
-def test_finding_closes_only_with_register_ref_and_approve(admin_client, app, fake_google):
+def test_finding_closes_with_final_document_and_management_approval(admin_client, app, fake_google):
+    """Ф7 (02.12.2026): финален потпишан документ од QM, затворањето го одобрува раководството."""
+    import io
+
+    from tests.conftest import ADMIN_EMAIL, ADMIN_PASSWORD, login
     loc = _plan(admin_client, kind="recall_test", area="Тест за отповикување").headers["Location"]
     aid = int(loc.rstrip("/").split("/")[-1])
     post(admin_client, f"/audits/{aid}/findings", {"description": "Следливоста трае 6 часа", "classification": "minor"},
@@ -108,21 +112,52 @@ def test_finding_closes_only_with_register_ref_and_approve(admin_client, app, fa
     fid_ = _sql(app, "SELECT id, public_id FROM audit_findings")[0]
     assert fid_["public_id"].startswith("RT-2026-")
     url = f"/audits/findings/{fid_['id']}"
-    post(admin_client, f"{url}/close", {"comment": "Ефективно"}, page=url)        # без број во регистарот
-    assert _sql(app, "SELECT status FROM audit_findings")[0]["status"] == "open"
+    post(admin_client, f"{url}/close", {"comment": "Ефективно", "document_url": "https://drive.google.com/x"},
+         page=url)                                                         # без број во регистарот
     post(admin_client, url, {"nc_ref": "NCR-2026-014", "responsible": "Магацин"}, page=url)
-    _as_user(admin_client, "odd@ilios.mk", "department_responsible")      # може да уредува, не може да одобри
+    post(admin_client, f"{url}/close", {"comment": "Ефективно"}, page=url)  # без документ
+    assert _sql(app, "SELECT close_submitted_at FROM audit_findings")[0]["close_submitted_at"] is None
+    _as_user(admin_client, "odd@ilios.mk", "department_responsible")      # може да уредува, не може да поднесе
     assert post(admin_client, f"{url}/close", {"comment": "ok"}, page=url).status_code == 403
     post(admin_client, "/logout")
-    from tests.conftest import ADMIN_EMAIL, ADMIN_PASSWORD, login
     login(admin_client, ADMIN_EMAIL, ADMIN_PASSWORD)
-    post(admin_client, f"{url}/close", {"comment": "Проверено по 30 дена: тестот трае 2 часа"}, page=url)
-    row = _sql(app, "SELECT status, nc_ref FROM audit_findings")[0]
-    assert row == {"status": "closed", "nc_ref": "NCR-2026-014"}
+    _as_user(admin_client, "qm@ilios.mk", "quality_manager")
+    r = post(admin_client, f"{url}/close", {"comment": "Проверено по 30 дена: тестот трае 2 часа",
+                                            "document_file": (io.BytesIO(b"%PDF-1.4 potpishan"), "zapisnik.pdf")},
+             page=url)
+    assert r.status_code == 302
+    row = _sql(app, "SELECT status, close_document_sha256, close_submitted_by FROM audit_findings")[0]
+    assert row["status"] == "open" and row["close_document_sha256"]
+    assert post(admin_client, url, {"nc_ref": "друг"}, page=url).status_code == 302      # по поднесување: не се менува
+    assert _sql(app, "SELECT nc_ref FROM audit_findings")[0]["nc_ref"] == "NCR-2026-014"
+    assert post(admin_client, f"{url}/decide", {"decision": "approve"}, page=url).status_code == 403   # QM не одобрува
+    post(admin_client, "/logout")
+    login(admin_client, ADMIN_EMAIL, ADMIN_PASSWORD)
+    _as_user(admin_client, "uprava@ilios.mk", "management")
+    post(admin_client, f"{url}/decide", {"decision": "return"}, page=url)                   # враќање бара причина
+    assert _sql(app, "SELECT close_submitted_at FROM audit_findings")[0]["close_submitted_at"] is not None
+    post(admin_client, f"{url}/decide", {"decision": "approve", "note": "Одобрено"}, page=url)
+    row = _sql(app, "SELECT status, nc_ref, closed_by, close_submitted_by FROM audit_findings")[0]
+    assert row["status"] == "closed" and row["nc_ref"] == "NCR-2026-014" and row["closed_by"] != row["close_submitted_by"]
+    assert admin_client.get(f"{url}/document").data == b"%PDF-1.4 potpishan"
+    actions = [r["action"] for r in _sql(app, "SELECT action FROM audit_log WHERE action LIKE 'audit.finding_clos%%'")]
+    assert actions == ["audit.finding_close_submitted", "audit.finding_closed"]
     with app.app_context(), pytest.raises(psycopg.errors.RaiseException):
         db.execute("UPDATE audit_findings SET nc_ref = 'x'")
     with app.app_context(), pytest.raises(psycopg.errors.RaiseException):
         db.execute("DELETE FROM audits")
+
+
+def test_submitter_cannot_approve_own_closure(admin_client, app, fake_google):
+    loc = _plan(admin_client, kind="recall_test", area="Тест").headers["Location"]
+    aid = int(loc.rstrip("/").split("/")[-1])
+    post(admin_client, f"/audits/{aid}/findings", {"description": "x", "classification": "minor"}, page=f"/audits/{aid}")
+    f = _sql(app, "SELECT id FROM audit_findings")[0]
+    url = f"/audits/findings/{f['id']}"
+    post(admin_client, url, {"nc_ref": "NCR-1"}, page=url)
+    post(admin_client, f"{url}/close", {"comment": "ок", "document_url": "https://drive.google.com/d"}, page=url)
+    post(admin_client, f"{url}/decide", {"decision": "approve"}, page=url)    # администраторот и поднел и одобрува
+    assert _sql(app, "SELECT status FROM audit_findings")[0]["status"] == "open"
 
 
 def test_capa_overview_shows_open_rows_and_hides_restricted(admin_client, app, fake_google):

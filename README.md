@@ -154,6 +154,7 @@ TEST_DATABASE_URL=postgresql://localhost/ilios_test pytest
 | `APP_TIMEZONE` | не | Стандардно `Europe/Skopje` |
 | `SESSION_HOURS`, `SESSION_IDLE_MINUTES` | не | 12 и 120 |
 | `LOGIN_MAX_FAILURES`, `LOGIN_LOCK_MINUTES` | не | 5 и 15 |
+| `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM` | не | Е-пошта преку Gmail (службена сметка на iliosco.mk): `SMTP_PASSWORD` е App Password од Google (администраторот на Workspace мора да ги дозволи). Без нив е-поштата е исклучена. `SMTP_HOST`/`SMTP_PORT` стандардно `smtp.gmail.com`/`587`. Пред вклучување проверете дека Render на платениот план дозволува излезен SMTP (порта 587). Дневниот преглед се праќа еднаш дневно по планирањето на задачите, или со `flask --app wsgi send-digests`. |
 | `PYTHON_VERSION` | на Render | `3.13.18`, поставена во `render.yaml` (верзијата на која се тестирани сите тестови) |
 
 ## Структура

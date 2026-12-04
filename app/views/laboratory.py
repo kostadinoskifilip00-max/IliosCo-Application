@@ -15,7 +15,7 @@ from flask import (
     url_for,
 )
 
-from .. import audit, db, security
+from .. import audit, db, pdf, security
 from .. import doccontrol as D
 from .. import laboratory as L
 from ..google import GoogleAuthError
@@ -43,7 +43,7 @@ def _lab_filters() -> dict:
 def index():
     f = _lab_filters()
     return render_template("laboratory/index.html", rows=L.list_analyses(f), f=f, categories=L.CATEGORIES,
-                           n_warnings=len(L.warnings()), active_module="laboratory")
+                           n_warnings=len(L.warnings()), i4=L.i4_after_switch(security.can("registers_restricted")), active_module="laboratory")
 
 
 @bp.route("/export.xlsx")
@@ -57,6 +57,20 @@ def export():
     return Response(data, mimetype=XLSX_MIME,
                     headers={"Content-Disposition": "attachment; filename=\"laboratorija.xlsx\"; "
                                                     f"filename*=UTF-8''{quote('лабораторија')}.xlsx"})
+
+
+@bp.route("/export.pdf")
+@security.require("laboratory")
+def export_pdf():
+    rows = L.list_analyses(_lab_filters())
+    d = pdf.Doc("Лабораториски анализи", g.user, landscape=True)
+    d.table(L.EXPORT_HEAD, [["" if v is None else str(v).replace(".", ",") if isinstance(v, float) else v for v in line]
+                            for line in L.export_lines(rows)],
+            widths=(10, 20, 26, 18, 18, 24, 18, 22, 16, 13, 12, 12, 30, 20, 18), size=7)
+    with db.tx():
+        audit.log("lab.exported", entity_type="lab_analysis", summary=f"Извоз во PDF: {len(rows)} анализи",
+                  after={"args": request.args.to_dict()})
+    return pdf.response(d, "laboratorija", "лабораторија")
 
 
 @bp.route("/new", methods=["GET", "POST"])

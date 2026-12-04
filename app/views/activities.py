@@ -30,7 +30,9 @@ def daily_plan() -> None:
     try:
         Act.ensure_planned()
     except D.DocError as exc:
-        flash(f"Задачите не се продолжија автоматски: {exc}", "error")
+        from .. import mail
+        state = "исклучена (нема SMTP поставки)" if mail.missing() else "дневниот преглед се праќа во позадина"
+        flash(f"Задачите не се продолжија автоматски: {exc} Е-пошта: {state}.", "error")
 VIEWS = {"day": "Ден", "week": "Недела", "month": "Месец", "year": "Година"}
 
 
@@ -116,8 +118,9 @@ def propose():
         flash(str(exc), "error")
     else:
         flash(f"Нови предлози: {res['created']} (видени {res['seen']}). Рокови за преглед без година во табелата: "
-              f"{res['no_year']}." + (f" Непрепознаена периодичност: {len(res['unparsed'])}." if res["unparsed"] else ""),
-              "warning" if res["unparsed"] or res["no_year"] else "success")
+              f"{res['no_year']} (земена {Act.REVIEW_YEAR_DEFAULT}, потоа годишно)."
+              + (f" Непрепознаена периодичност: {len(res['unparsed'])}." if res["unparsed"] else ""),
+              "warning" if res["unparsed"] else "success")
         for u in res["unparsed"][:15]:
             flash(f"Непрепознато: {u}", "warning")
     return redirect(url_for("activities.definitions"))

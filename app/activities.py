@@ -8,7 +8,11 @@ from __future__ import annotations
 
 import calendar
 import datetime as dt
+import logging
 import re
+import threading
+
+from flask import current_app
 
 from . import audit, db, settings_store, timefmt
 from . import doccontrol as D
@@ -16,6 +20,7 @@ from . import registers as R
 from .discovery import analysis as A
 
 Err = D.DocError
+log = logging.getLogger(__name__)
 STANDARDS = R.STANDARDS
 PERIODICITY = {
     "daily": "дневно (пон–саб)", "weekly": "неделно", "twice_monthly": "двапати месечно",
@@ -32,30 +37,54 @@ _MONTHS = ("јануари", "февруари", "март", "април", "ма
            "ноември", "декември")
 
 
-def parse_periodicity(text: str | None) -> str | None:
-    """Една периодичност од текст во табела; повеќе или непозната: None (човек одлучува)."""
+# Редоследот е важен (подолгите први); None = непрецизна периодичност, ја одредува човек.
+_FREQ = (("2хмесечно", "twice_monthly"), ("2xмесечно", "twice_monthly"), ("двапатимесечно", "twice_monthly"),
+         ("тримесечно", "quarterly"), ("шестмесечно", None), ("полумесечно", None), ("полугодишно", None),
+         ("двонеделно", None), ("квартално", "quarterly"), ("годишно", "yearly"), ("потреба", "event"),
+         ("дневно", "daily"), ("неделно", "weekly"), ("месечно", "monthly"))
+
+
+def _freqs(text: str | None, extra: tuple = ()) -> list[str] | None:
     t = re.sub(r"\s+", "", A.normalize_text(text))
-    if not t:
-        return None
     found = []
-    for key, val in (("2хмесечно", "twice_monthly"), ("двапатимесечно", "twice_monthly"),
-                     ("дневно", "daily"), ("неделно", "weekly"), ("квартално", "quarterly"),
-                     ("годишно", "yearly"), ("месечно", "monthly"), ("потреба", "event"), ("при", "event")):
+    for key, val in _FREQ + extra:
         if key in t:
+            if val is None:
+                return None
             found.append(val)
             t = t.replace(key, "")
-    found = list(dict.fromkeys(found))
-    return found[0] if len(found) == 1 else None
+    return list(dict.fromkeys(found))
 
 
-def parse_month_year(text: str | None) -> dt.date | None:
-    """„април 2027“ → 30.04.2027 (крај на месецот). Без година: None (Боби ја додава, прашање 7)."""
+def parse_periodicities(text: str | None) -> list[str]:
+    """Како parse_periodicity; текст со „дневно“ и „неделно“ дава посебна активност за секоја точно препознаена
+    периодичност (ревизорот, Ф4, 02.12.2026), на пр. „дневно/ при косење, неделно на трактори, месечно…“.
+    Непрецизна периодичност (двонеделно, полугодишно…) не се погодува: празно, човек одлучува."""
+    one = parse_periodicity(text)
+    if one:
+        return [one]
+    found = _freqs(text)
+    # Само комбинацијата со „дневно“ и „неделно“ (одговор на ревизорот); другите комбинации ги одредува човек.
+    return found if found and {"daily", "weekly"} <= set(found) else []
+
+
+def parse_periodicity(text: str | None) -> str | None:
+    """Една периодичност од текст во табела; повеќе или непозната: None (човек одлучува)."""
+    found = _freqs(text, (("при", "event"),))
+    return found[0] if found and len(found) == 1 else None
+
+
+REVIEW_YEAR_DEFAULT = 2026   # месец без година = 2026; потоа годишно (ревизорот, Ф4, 02.12.2026)
+
+
+def parse_month_year(text: str | None, default_year: int | None = None) -> dt.date | None:
+    """„април 2027“ → 30.04.2027 (крај на месецот). Без година: default_year, или None."""
     t = A.normalize_text(text)
     m = re.search(r"(\d{4})", t)
     month = next((i + 1 for i, name in enumerate(_MONTHS) if name in t), None)
-    if not m or not month:
+    if not month or not (m or default_year):
         return None
-    y = int(m.group(1))
+    y = int(m.group(1)) if m else default_year
     return dt.date(y, month, calendar.monthrange(y, month)[1])
 
 
@@ -214,14 +243,14 @@ def propose(user, client) -> dict:
                     text = _cell(r, c0 + when).strip()
                     if not text and not _cell(r, c0 + who).strip():
                         continue
-                    per = parse_periodicity(text)
-                    if per is None:
+                    pers = parse_periodicities(text)
+                    if not pers:
                         res["unparsed"].append(f"{title.strip()} ред {n} ({code}, {LEVELS[level]}): „{text}“")
-                        continue
-                    add({"standard": "ifs", "source": "raspored", "source_ref": f"{title.strip()}#{n}",
-                         "code": code, "title": name, "level": level, "periodicity": per, "periodicity_text": text,
-                         "responsible_text": _cell(r, c0 + who).strip() or None,
-                         "evidence_text": _cell(r, c0 + 9).strip() or None})
+                    for per in pers:
+                        add({"standard": "ifs", "source": "raspored", "source_ref": f"{title.strip()}#{n}",
+                             "code": code, "title": name, "level": level, "periodicity": per, "periodicity_text": text,
+                             "responsible_text": _cell(r, c0 + who).strip() or None,
+                             "evidence_text": _cell(r, c0 + 9).strip() or None})
         # MM-GG (колона ФРЕКВЕНЦИЈА) и роковите за преглед од двете листи — од потврдениот Discovery.
         rows = db.fetch_all(
             """SELECT r.*, i.web_view_link FROM discovery_mapping_rows r
@@ -235,10 +264,10 @@ def propose(user, client) -> dict:
             ref = f"{r['sheet_title'].strip()}#{r['row_number']}"
             if r["source"] == "globalgap" and cells.get("фреквенција", "").strip():
                 text = cells["фреквенција"].strip()
-                per = parse_periodicity(text)
-                if per is None:
+                pers = parse_periodicities(text)
+                if not pers:
                     res["unparsed"].append(f"MM-GG ред {r['row_number']} ({code or name}): „{text}“")
-                else:
+                for per in pers:
                     add({"standard": "globalgap", "source": "gg_list", "source_ref": ref, "code": code or None,
                          "title": name, "level": "fill", "periodicity": per, "periodicity_text": text,
                          "responsible_text": (cells.get("одговрност за следење") or cells.get("одговорен") or "").strip()
@@ -249,15 +278,19 @@ def propose(user, client) -> dict:
                 continue
             due = parse_month_year(nxt)
             if due is None:
-                res["no_year"] += 1           # месец без година: чека Боби да ја додаде годината (прашање 7)
-                continue
+                due = parse_month_year(nxt, REVIEW_YEAR_DEFAULT)
+                if due is None:
+                    res["unparsed"].append(f"Преглед {code or name}: „{nxt.strip()}“ (нема месец)")
+                    continue
+                res["no_year"] += 1           # месец без година: 2026, потоа годишно
+
             # „13 месеци“ е печатна грешка за 12 (Боби, прашање 11): прегледот е годишен.
             add({"standard": r["source"], "source": "review", "source_ref": ref, "code": code or None, "title": name,
                  "level": "review", "periodicity": "yearly", "periodicity_text": (freq or "").strip(),
                  "anchor_date": due, "drive_url": r["web_view_link"]})
         audit.log("activity.proposed", entity_type="activity_definitions",
                   summary=f"Предлози за активности: нови {res['created']}, вкупно видени {res['seen']}, "
-                          f"непрепознаени {len(res['unparsed'])}, без година {res['no_year']}",
+                          f"непрепознаени {len(res['unparsed'])}, без година (земена {REVIEW_YEAR_DEFAULT}) {res['no_year']}",
                   after={k: v for k, v in res.items() if k != "unparsed"}, actor=user)
     return res
 
@@ -344,27 +377,55 @@ def plan(user=None, def_id: int | None = None, today: dt.date | None = None) -> 
 
 
 _planned_on: dt.date | None = None          # кеш во процесот: базата се прашува еднаш дневно
+_digest_on: dt.date | None = None           # дневниот преглед се пушта најмногу еднаш дневно по процес
+_digest_thread: threading.Thread | None = None
 
 
 def ensure_planned() -> int:
     """Задачите се продолжуваат сами, најмногу еднаш дневно, при прво отворање на таблата, задачите или
-    календарот (без Cron). Советувачкото заклучување спречува две истовремени планирања."""
+    календарот (без Cron). Советувачкото заклучување спречува две истовремени планирања.
+    Дневниот преглед по е-пошта оди во позадина и не зависи од тоа дали планирањето успеало."""
     global _planned_on
     today = timefmt.today()
     if _planned_on == today:
         return 0
-    with db.tx():
-        if not db.fetch_val("SELECT pg_try_advisory_xact_lock(hashtext('activities.plan'))"):
-            return 0
-        if settings_store.get("activities.planned_on") == str(today):
-            _planned_on = today
-            return 0
-        n = plan(None, today=today)
-        db.execute("""INSERT INTO settings (key, value) VALUES ('activities.planned_on', %s)
-                      ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()""",
-                   (db.jsonb(str(today)),))
-    _planned_on = today
+    try:
+        with db.tx():
+            if not db.fetch_val("SELECT pg_try_advisory_xact_lock(hashtext('activities.plan'))"):
+                return 0
+            if settings_store.get("activities.planned_on") == str(today):
+                _planned_on = today
+                return 0
+            n = plan(None, today=today)
+            db.execute("""INSERT INTO settings (key, value) VALUES ('activities.planned_on', %s)
+                          ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()""",
+                       (db.jsonb(str(today)),))
+        _planned_on = today
+    finally:
+        _start_digests(today)
     return n
+
+
+def _start_digests(today: dt.date) -> None:
+    """SMTP никогаш на патот на барањето: посебна нишка со своја врска со базата."""
+    global _digest_on, _digest_thread
+    if _digest_on == today:
+        return
+    _digest_on = today
+    app = current_app._get_current_object()
+
+    def run():
+        from . import mail
+        with app.app_context():
+            try:
+                mail.send_digests(today)
+            except Exception as exc:  # нишка во позадина: грешката се запишува и се прикажува
+                log.exception("Дневниот преглед по е-пошта не успеа")
+                mail._save_last({"sent": 0, "failed": 0, "skipped": f"Грешка: {exc.__class__.__name__}: {exc}"})
+            finally:
+                db.close_conn()
+    _digest_thread = threading.Thread(target=run, name="mail-digest", daemon=True)
+    _digest_thread.start()
 
 
 # ------------------------------------------------------------------ задачи

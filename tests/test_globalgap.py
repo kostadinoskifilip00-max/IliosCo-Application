@@ -101,7 +101,9 @@ def test_controls_kpis_and_crops(app, gg_data):
     assert kpi["harvests"] == 2 and kpi["phi_ok"] == 50.0 and kpi["justified"] == 50.0
     assert kpi["water"] == [("С1", 12.5)] and kpi["checked_days"] == 2 and kpi["label"] == "2025/26"
     assert len(crops) == 1 and crops[0]["culture"] == "рукола" and str(crops[0]["last_harvest"]) == "2025-09-10"
-    assert cps == [{"file": "Интерна проверка Глобал ГАП 2026.xlsx", "rows": 2, "broken_rows": 1}]
+    assert [{k: v for k, v in c.items() if k != "synced_at"} for c in cps] == [
+        {"file": "Интерна проверка Глобал ГАП 2026.xlsx", "rows": 2, "broken_rows": 1}]
+    assert cps[0]["synced_at"] is not None          # изворот (P&Cs) и кога е синхронизиран
 
 
 def test_plots_registry_and_sector_check(admin_client, app, gg_data):
@@ -135,7 +137,8 @@ def test_findings_visible_only_to_quality_manager(admin_client, app, gg_data):
     login(admin_client, ADMIN_EMAIL, ADMIN_PASSWORD)
     _as_user(admin_client, "qm@ilios.mk", "quality_manager")
     page = admin_client.get("/globalgap/").get_data(as_text=True)
-    assert "Берба пред истекот на каренцата" in page and "Официјалниот документ IFA v6 Smart не е доставен" in page
+    assert "Берба пред истекот на каренцата" in page and "Официјалниот документ IFA v6 Smart не е доставен" not in page \
+            and "се ажурира со плановите пред ревизија" in page
 
 
 def test_season_unset_is_explicit(admin_client, app, gg_data):

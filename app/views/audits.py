@@ -1,8 +1,11 @@
 """ФАЗА 7: интерни проверки (план, чек-листи, наоди) и преглед на неусогласености и CAPA."""
 from __future__ import annotations
 
+from urllib.parse import quote
+
 from flask import (
     Blueprint,
+    Response,
     abort,
     flash,
     g,
@@ -12,8 +15,8 @@ from flask import (
     url_for,
 )
 
+from .. import audit, db, pdf, security, timefmt
 from .. import audits as AU
-from .. import db, security, timefmt
 from .. import doccontrol as D
 from .. import registers as R
 from .documents import _client
@@ -76,6 +79,35 @@ def report(aid: int):
                            kinds=AU.KINDS, results=AU.RESULTS, classes=AU.CLASSES, standards=R.STANDARDS)
 
 
+@bp.route("/<int:aid>/report.pdf")
+@security.require("audits")
+def report_pdf(aid: int):
+    a = _audit(aid)
+    d = pdf.Doc(f"Извештај од {AU.KINDS[a['kind']].lower()}: {a['area']}", g.user)
+    done = f"завршена {timefmt.fmt_datetime(a['completed_at'])}" if a["completed_at"] else "НЕ Е ЗАВРШЕНА"
+    d.para(f"{R.STANDARDS[a['standard']]} · {a['planned_month']:02d}.{a['year']} · ревизор {a['auditor_name']} · {done}")
+    if a["independence_warning"]:
+        d.para(f"Независност: {a['independence_warning']}")
+    if a["checklist_name"]:
+        d.para(f"Чек-листа: {a['checklist_name']}")
+    d.para(f"Заклучок: {a['summary'] or '—'}")
+    items = AU.items_with_answers(a)
+    if items:
+        d.table(["Барање", "Одговор", "Забелешка"],
+                [[f"{it['code'] or it['seq']} {it['requirement']}",
+                  AU.RESULTS.get(it["result"], "без одговор") + (f" ({it['finding']})" if it["finding"] else ""),
+                  it["note"] or ""] for it in items], widths=(110, 35, 45))
+    d.heading("Наоди")
+    fs = AU.findings(aid)
+    d.table(["Наод", "Опис", "Класификација", "Одговорно лице", "Рок", "Бр. во регистарот", "Статус"],
+            [[f["public_id"], f["description"], AU.CLASSES[f["classification"]], f["responsible"] or "—",
+              timefmt.fmt_date(f["due_date"]) if f["due_date"] else "—", f["nc_ref"] or "—",
+              "Затворен" if f["status"] == "closed" else "Отворен"] for f in fs] or [["", "Нема наоди.", "", "", "", "", ""]],
+            widths=(24, 52, 25, 26, 18, 25, 20), size=7)
+    audit.log("audit.report_exported", entity_type="audit", entity_id=aid, summary=f"Извештај во PDF: {a['area']}")
+    return pdf.response(d, f"izvestaj-{aid}", f"Извештај {a['area']}")
+
+
 def _act(fn, ok: str, back: str):
     try:
         fn()
@@ -127,8 +159,30 @@ def finding(fid: int):
 @bp.post("/findings/<int:fid>/close")
 @security.require("audits", "approve")
 def close_finding(fid: int):
-    return _act(lambda: AU.close_finding(fid, request.form.get("comment"), g.user), "Наодот е затворен.",
+    return _act(lambda: AU.submit_closure(fid, request.form, request.files.get("document_file"), g.user),
+                "Затворањето е поднесено. Наодот се затвора кога раководството ќе го одобри.",
                 url_for("audits.finding", fid=fid))
+
+
+@bp.post("/findings/<int:fid>/decide")
+@security.require("capa", "approve")
+def decide_closure(fid: int):
+    approve = request.form.get("decision") == "approve"
+    return _act(lambda: AU.decide_closure(fid, approve, request.form.get("note"), g.user),
+                "Наодот е затворен." if approve else "Затворањето е вратено.", url_for("audits.finding", fid=fid))
+
+
+@bp.route("/findings/<int:fid>/document")
+@security.require("audits")
+def finding_document(fid: int):
+    f = db.fetch_one("SELECT close_document_sha256, close_document_name FROM audit_findings WHERE id = %s", (fid,))
+    sf = D.stored_file(f["close_document_sha256"]) if f and f["close_document_sha256"] else None
+    if not sf:
+        abort(404)
+    name = AU.safe_name(f["close_document_name"])[:120]
+    ascii_name = name.encode("ascii", "ignore").decode() or "dokument"
+    return Response(bytes(sf["content"]), mimetype=sf["mime_type"], headers={
+        "Content-Disposition": f"attachment; filename=\"{ascii_name}\"; filename*=UTF-8''{quote(name)}"})
 
 
 @bp.route("/checklists", methods=["GET", "POST"])

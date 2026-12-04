@@ -13,7 +13,7 @@ import re
 import psycopg
 import xlsxwriter
 
-from . import audit, db
+from . import audit, db, settings_store
 from . import doccontrol as D
 from .google import GoogleApiError
 
@@ -286,6 +286,29 @@ def confirm_analysis(aid: int, user) -> dict:
     return counts
 
 
+def app_from() -> dt.date:
+    """Од 01.01.2027 апликацијата е единственото место за внесување анализи; I4 е историја (ревизорот, Ф6)."""
+    return dt.date.fromisoformat(str(settings_store.get("lab.app_from")))
+
+
+def i4_after_switch(restricted_ok: bool) -> dict:
+    """Редови во I4 со датум од преминот наваму: се прикажуваат како предупредување, не се увезуваат.
+    Сите регистри I4; ограничените само за корисник со право registers_restricted."""
+    since = app_from()
+    regs = db.fetch_all("SELECT id, name, mode, date_column, restricted FROM registers WHERE name LIKE 'I4 %%' ORDER BY id")
+    hidden = sum(1 for r in regs if r["restricted"] and not restricted_ok)
+    regs = [r for r in regs if restricted_ok or not r["restricted"]]
+    usable = [r for r in regs if r["mode"] == "sync" and r["date_column"]]
+    if not usable:
+        return {"since": since, "reg": regs[0] if regs else None, "rows": None, "hidden": hidden}
+    rows = db.fetch_all("""SELECT g.name AS register, rr.sheet_title, rr.row_number, rr.occurred_on
+                             FROM register_records rr JOIN registers g ON g.id = rr.register_id
+                            WHERE rr.register_id = ANY(%s) AND rr.occurred_on >= %s
+                            ORDER BY rr.occurred_on, g.name, rr.sheet_title, rr.row_number""",
+                        ([r["id"] for r in usable], since))
+    return {"since": since, "reg": usable[0], "rows": rows, "hidden": hidden}
+
+
 def warnings() -> list[dict]:
     """Резултати надвор од одобрен критериум (предупредување; неусогласеност е Фаза 7)."""
     return db.fetch_all(
@@ -309,8 +332,13 @@ def trend(parameter: str) -> list[dict]:
             WHERE lower(btrim(r.parameter)) = lower(btrim(%s)) ORDER BY a.sampled_on, r.id""", (parameter,))
 
 
-def export_xlsx(rows: list[dict]) -> bytes:
-    """Анализите и резултатите (филтрирани), еден ред по резултат."""
+EXPORT_HEAD = ["Бр.", "Категорија", "Предмет / место", "Датум на примерок", "Датум на анализа", "Лабораторија",
+               "Бр. на извештај", "Параметар", "Резултат", "Единица", "Мин.", "Макс.", "Извор на критериум",
+               "Оценка", "Потврдено"]
+
+
+def export_lines(rows: list[dict]) -> list[list]:
+    """Анализите и резултатите (филтрирани), еден ред по резултат; исто за Excel и PDF."""
     ids = [r["id"] for r in rows]
     res = db.fetch_all(
         """SELECT r.*, c.min_value, c.max_value, c.source_note FROM lab_results r
@@ -319,24 +347,22 @@ def export_xlsx(rows: list[dict]) -> bytes:
     by = {}
     for r in res:
         by.setdefault(r["analysis_id"], []).append(r)
+    return [[a["id"], CATEGORIES[a["category"]], a["subject"] or "", a["sampled_on"].strftime("%d.%m.%Y"),
+             a["analysed_on"].strftime("%d.%m.%Y") if a["analysed_on"] else "", a["laboratory"],
+             a["report_no"] or "", r and r["parameter"] or "", r and r["value_text"] or "", r and r["unit"] or "",
+             "" if not r or r["min_value"] is None else float(r["min_value"]),
+             "" if not r or r["max_value"] is None else float(r["max_value"]),
+             r and r["source_note"] or "", CONFORMITY[r["conformity"]] if r else "",
+             "да" if a["confirmed_at"] else "не"]
+            for a in rows for r in by.get(a["id"]) or [None]]
+
+
+def export_xlsx(rows: list[dict]) -> bytes:
     buf = io.BytesIO()
     wb = xlsxwriter.Workbook(buf, {"in_memory": True, "strings_to_urls": False, "strings_to_formulas": False})
     ws = wb.add_worksheet("Анализи")
-    head = ["Бр.", "Категорија", "Предмет / место", "Датум на примерок", "Датум на анализа", "Лабораторија",
-            "Бр. на извештај", "Параметар", "Резултат", "Единица", "Мин.", "Макс.", "Извор на критериум",
-            "Оценка", "Потврдено"]
-    ws.write_row(0, 0, head, wb.add_format({"bold": True}))
-    n = 1
-    for a in rows:
-        for r in by.get(a["id"]) or [None]:
-            ws.write_row(n, 0, [
-                a["id"], CATEGORIES[a["category"]], a["subject"] or "", a["sampled_on"].strftime("%d.%m.%Y"),
-                a["analysed_on"].strftime("%d.%m.%Y") if a["analysed_on"] else "", a["laboratory"],
-                a["report_no"] or "", r and r["parameter"] or "", r and r["value_text"] or "", r and r["unit"] or "",
-                "" if not r or r["min_value"] is None else float(r["min_value"]),
-                "" if not r or r["max_value"] is None else float(r["max_value"]),
-                r and r["source_note"] or "", CONFORMITY[r["conformity"]] if r else "",
-                "да" if a["confirmed_at"] else "не"])
-            n += 1
+    ws.write_row(0, 0, EXPORT_HEAD, wb.add_format({"bold": True}))
+    for n, line in enumerate(export_lines(rows), start=1):
+        ws.write_row(n, 0, line)
     wb.close()
     return buf.getvalue()
