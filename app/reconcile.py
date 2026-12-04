@@ -33,19 +33,22 @@ SELECT f.*, v.document_id, v.version_label, d.public_id,
 
 def _baseline(f: dict) -> tuple[dict, list[str]]:
     """Со што се споредува: последната успешна проверка или поврзувањето. Враќа и состојбите од претходната."""
-    prev = db.fetch_one("SELECT states FROM reconcile_items WHERE document_file_id = %s ORDER BY id DESC LIMIT 1",
-                        (f["id"],))
+    # Редоследот е намерен: прво последната успешна, па последната проверка. Редовите само се додаваат, па ако
+    # паралелна проверка запише ред помеѓу двете читања, второто читање го гледа и `prev` не останува празен
+    # додека `last` е пополнет (порано: TypeError кога две проверки тргнуваат истовремено).
     last = db.fetch_one(
         """SELECT name, parents, md5, drive_revision_id, drive_modified_at FROM reconcile_items
             WHERE document_file_id = %s AND NOT states && ARRAY['missing', 'error']
             ORDER BY id DESC LIMIT 1""", (f["id"],))
+    prev = db.fetch_one("SELECT states FROM reconcile_items WHERE document_file_id = %s ORDER BY id DESC LIMIT 1",
+                        (f["id"],))
+    prev_states = (prev or {}).get("states") or []
     if last:
-        return last, prev["states"]
+        return last, prev_states
     parent = db.fetch_val("SELECT parent_drive_id FROM discovery_items WHERE drive_file_id = %s "
                           "ORDER BY run_id DESC LIMIT 1", (f["drive_file_id"],))
     return {"name": f["file_name"], "parents": [parent] if parent else None, "md5": f["md5"],
-            "drive_revision_id": f["drive_revision_id"], "drive_modified_at": f["drive_modified_at"]}, \
-        (prev or {}).get("states") or []
+            "drive_revision_id": f["drive_revision_id"], "drive_modified_at": f["drive_modified_at"]}, prev_states
 
 
 def check_file(f: dict, base: dict, client) -> tuple[dict[str, str], str | None, dict]:
