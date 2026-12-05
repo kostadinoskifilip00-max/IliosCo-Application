@@ -26,7 +26,8 @@ from .discovery import mapping as M
 from .google import GoogleApiError
 
 STANDARDS = {"ifs": "IFS Food v8", "globalgap": "GlobalG.A.P."}
-MODES = {"external": "Надворешен", "sync": "Синхронизација"}
+MODES = {"external": "Надворешен", "sync": "Синхронизација", "app": "Во апликацијата"}
+DATA_MODES = ("sync", "app")            # регистри со редови во базата (огледало од Drive или водени во апликацијата)
 ALL_TABS = "*"
 BATCH = 10
 BUDGET_S = 45.0
@@ -220,6 +221,8 @@ def sync_source(src: dict, reg: dict, client) -> dict:
         if not db.fetch_val("SELECT pg_try_advisory_xact_lock_shared(%s, 0)", (LOCK_CLASS,)):
             return {"error": "Годишно затворање е во тек: синхронизацијата е прескокната, обидете се повторно."}
         db.execute("SELECT pg_advisory_xact_lock(%s, %s)", (LOCK_SOURCE, src["id"]))
+        if db.fetch_val("SELECT mode FROM registers WHERE id = %s", (reg["id"],)) != "sync":
+            return {"error": "Регистарот е префрлен во апликацијата: Drive повеќе не се чита."}
         locked = {p["id"]: Counter(_fp(x["cells"]) for x in db.fetch_all(
             "SELECT cells FROM register_records WHERE source_id = %s AND period_id = %s", (src["id"], p["id"])))
             for p in periods}
@@ -335,17 +338,45 @@ def records(reg: dict, f: dict) -> list[dict]:
     if f.get("q"):
         p["q"] = f"%{f['q']}%"
         where.append("x.cells::text ILIKE %(q)s")
+    if f.get("hide_voided"):
+        where.append("x.voided_at IS NULL")
     return db.fetch_all(
-        f"""SELECT x.*, s.file_name, s.path, pr.label AS period_label,
+        f"""SELECT x.*, s.file_name, s.path, pr.label AS period_label, cu.full_name AS created_name,
+                   uu.full_name AS updated_name, vu.full_name AS voided_name,
                    (x.period_id IS NULL AND EXISTS (SELECT 1 FROM periods c WHERE c.standard = %(std)s
                         AND x.occurred_on BETWEEN c.start_date AND c.end_date)) AS outside_archive
               FROM register_records x
-              JOIN register_sources s ON s.id = x.source_id LEFT JOIN periods pr ON pr.id = x.period_id
-             WHERE {' AND '.join(where)} ORDER BY x.occurred_on NULLS LAST, s.id, x.sheet_title, x.row_number""", p)
+              LEFT JOIN register_sources s ON s.id = x.source_id LEFT JOIN periods pr ON pr.id = x.period_id
+              LEFT JOIN users cu ON cu.id = x.created_by LEFT JOIN users uu ON uu.id = x.updated_by
+              LEFT JOIN users vu ON vu.id = x.voided_by
+             WHERE {' AND '.join(where)}
+             ORDER BY x.occurred_on NULLS LAST, x.entry_no NULLS LAST, s.id, x.sheet_title, x.row_number""", p)
 
 
 def headers_of(rows: list[dict]) -> list[str]:
     return list(dict.fromkeys(h for r in rows for h, _v in r["cells"]))
+
+
+def columns(reg: dict) -> list[dict]:
+    """Колоните на регистар во апликацијата, по редоследот од Excel."""
+    return db.fetch_all("SELECT * FROM register_columns WHERE register_id = %s ORDER BY position", (reg["id"],))
+
+
+def column_names(reg: dict, rows: list[dict]) -> list[str]:
+    """Колоните за приказ и извоз: потврдените (во апликацијата) или тие што ги има во редовите (Drive)."""
+    cols = [c["name"] for c in columns(reg)] if reg.get("mode") == "app" else []
+    return cols + [h for h in headers_of(rows) if h not in cols]
+
+
+def ref(r: dict) -> str:
+    """Каде е записот: ред во Drive (датотека / таб / ред) и/или запис во апликацијата."""
+    parts = []
+    if r.get("row_number") is not None:
+        parts.append(" / ".join([p for p in (r.get("file_name"), r.get("sheet_title")) if p]
+                                + [f"ред {r['row_number']}"]))
+    if r.get("entry_no"):
+        parts.append(f"запис бр. {r['entry_no']}")
+    return " · ".join(parts) or "—"
 
 
 def to_xlsx(reg: dict, rows: list[dict]) -> bytes:
@@ -354,15 +385,22 @@ def to_xlsx(reg: dict, rows: list[dict]) -> bytes:
     wb = xlsxwriter.Workbook(buf, {"in_memory": True, "strings_to_urls": False, "strings_to_formulas": False})
     head = wb.add_format({"bold": True, "bg_color": "#E8F3E3", "border": 1, "text_wrap": True, "valign": "top"})
     ws = wb.add_worksheet("Записи")
-    cols = headers_of(rows)
-    fixed = ["Извор", "Таб", "Ред во Drive", "Датум на настанување", "Затворен период"]
+    cols = column_names(reg, rows)
+    in_app = reg.get("mode") == "app"
+    fixed = (["Бр.", "Потекло", "Датум на настанување", "Затворен период", "Поништен"] if in_app
+             else ["Извор", "Таб", "Ред во Drive", "Датум на настанување", "Затворен период"])
     for c, h in enumerate(fixed + cols):
         ws.write(0, c, h, head)
         ws.set_column(c, c, 18)
     for i, r in enumerate(rows, start=1):
         vals = dict(r["cells"])
-        line = [r["file_name"], r["sheet_title"], r["row_number"],
-                timefmt.fmt_date(r["occurred_on"]) if r["occurred_on"] else "без датум", r.get("period_label") or ""]
+        when = timefmt.fmt_date(r["occurred_on"]) if r["occurred_on"] else "без датум"
+        if in_app:
+            origin = f"Excel: {ref({**r, 'entry_no': None})}" if r.get("row_number") is not None else "Апликација"
+            line = [r["entry_no"], origin, when, r.get("period_label") or "",
+                    f"Да: {r['void_reason']}" if r.get("voided_at") else ""]
+        else:
+            line = [r["file_name"], r["sheet_title"], r["row_number"], when, r.get("period_label") or ""]
         for c, v in enumerate(line + [vals.get(h, "") for h in cols]):
             ws.write(i, c, v)
     ws.freeze_panes(1, 0)
@@ -376,12 +414,13 @@ def to_pdf(reg: dict, rows: list[dict], user, filters: str) -> pdf.Doc:
     """Истите редови како Excel извозот; секој запис е блок, бидејќи регистрите имаат до 52 колони."""
     d = pdf.Doc(f"Регистар: {reg['name']}", user)
     d.para(f"{label(reg)} · {filters or 'без филтри'} · записи: {len(rows)}")
-    cols = headers_of(rows)
+    cols = column_names(reg, rows)
     for r in rows:
         vals = dict(r["cells"])
         when = timefmt.fmt_date(r["occurred_on"]) if r["occurred_on"] else "без датум"
         closed = f" · затворен период {r['period_label']}" if r.get("period_label") else ""
-        d.record(f"{when} · {r['file_name']} / {r['sheet_title']}, ред {r['row_number']}{closed}",
+        void = f" · ПОНИШТЕН: {r['void_reason']}" if r.get("voided_at") else ""
+        d.record(f"{when} · {ref(r)}{closed}{void}",
                  " · ".join(f"{h}: {vals[h]}" for h in cols if vals.get(h) not in (None, "")))
     return d
 
@@ -394,14 +433,14 @@ def closing_report(standard: str, year: int) -> dict:
                            (standard, end, start))
     regs, total = [], Counter()
     for reg in db.fetch_all("SELECT * FROM registers WHERE standard = %s ORDER BY name", (standard,)):
-        if reg["mode"] != "sync":
+        if reg["mode"] not in DATA_MODES:
             regs.append({"id": reg["id"], "name": reg["name"], "mode": reg["mode"], "restricted": reg["restricted"]})
             continue
         rows = db.fetch_all("SELECT occurred_on, closed_value FROM register_records WHERE register_id = %s",
                             (reg["id"],))
         in_p = [r for r in rows if r["occurred_on"] and start <= r["occurred_on"] <= end]
         srcs = db.fetch_all("SELECT last_synced_at, last_error FROM register_sources WHERE register_id = %s",
-                            (reg["id"],))
+                            (reg["id"],)) if reg["mode"] == "sync" else []
         c = {"rows": len(in_p),
              "no_date": sum(r["occurred_on"] is None for r in rows),
              "future": sum(bool(r["occurred_on"] and r["occurred_on"] > today) for r in rows),
@@ -410,7 +449,7 @@ def closing_report(standard: str, year: int) -> dict:
              "stale": sum(1 for s in srcs if s["last_error"] or not s["last_synced_at"]
                           or s["last_synced_at"] < dt.datetime.now(dt.UTC) - dt.timedelta(hours=FRESH_HOURS))}
         total.update(c)
-        regs.append({"id": reg["id"], "name": reg["name"], "mode": "sync", "restricted": reg["restricted"], **c,
+        regs.append({"id": reg["id"], "name": reg["name"], "mode": reg["mode"], "restricted": reg["restricted"], **c,
                      "no_closed_column": not reg["closed_column"]})
     return {"standard": standard, "year": year, "label": label, "start": start.isoformat(), "end": end.isoformat(),
             "ended": end < today, "already_closed": overlap["label"] if overlap else None,
@@ -443,7 +482,8 @@ def close_period(standard: str, year: int, note: str | None, user) -> int:
                                   VALUES (%s, %s, %s, %s, %s, %s, %s) RETURNING id""",
                                (standard, report["label"], start, end, db.jsonb(redacted(report)), note,
                                 D._uid(user)))
-            for reg in db.fetch_all("SELECT * FROM registers WHERE standard = %s AND mode = 'sync'", (standard,)):
+            for reg in db.fetch_all("SELECT * FROM registers WHERE standard = %s AND mode IN ('sync', 'app')",
+                                    (standard,)):
                 rows = [r for r in records(reg, {"from": start, "to": end}) if not _is_open(reg, r)]
                 if not rows:
                     continue
@@ -483,6 +523,12 @@ def save_register(form, user, reg_id: int | None = None) -> int:
     standard, mode = form.get("standard"), form.get("mode")
     if not name or standard not in STANDARDS or mode not in MODES:
         raise Err("Внесете назив, стандард и режим.")
+    if reg_id:
+        if db.fetch_val("SELECT mode FROM registers WHERE id = %s", (reg_id,)) == "app":
+            mode = "app"                        # регистар во апликацијата не се враќа на Drive
+        elif mode == "app":
+            raise Err("Постоечки регистар се префрла со „Префрли во апликацијата“: последна синхронизација, "
+                      "копија од Excel датотеката и потврдени колони.")
     doc_ref = (form.get("document") or "").strip()
     doc_id = None
     if doc_ref:

@@ -1,22 +1,29 @@
 {% extends "base.html" %}
 {% from "macros.html" import csrf %}
 {% set active_module = 'registers' %}
+{% set in_app = reg.mode == 'app' %}
 {% block title %}{{ reg.name }}{% endblock %}
 {% block content %}
 <div class="page-head">
   <div>
     <div class="crumbs"><a href="{{ url_for('registers.index') }}">Регистри</a> / {{ reg.name }}</div>
     <h1>{{ reg.name }}</h1>
-    <p class="lead">{{ standards[reg.standard] }} · {{ modes[reg.mode] }}{% if reg.restricted %} · <strong>ограничен пристап</strong>{% endif %}{% if doc %} · регулира <a href="{{ url_for('documents.detail', doc_id=doc.id) }}">{{ doc.public_id }} {{ doc.title }}</a>{% endif %}</p>
+    <p class="lead">{{ standards[reg.standard] }} · {% if in_app %}<span class="badge ok">{{ modes[reg.mode] }}</span>{% else %}{{ modes[reg.mode] }}{% endif %}{% if reg.restricted %} · <strong>ограничен пристап</strong>{% endif %}{% if doc %} · регулира <a href="{{ url_for('documents.detail', doc_id=doc.id) }}">{{ doc.public_id }} {{ doc.title }}</a>{% endif %}</p>
   </div>
   <div class="actions">
-    {% if reg.mode == 'sync' %}<form method="post" action="{{ url_for('registers.sync') }}">{{ csrf() }}<input type="hidden" name="register" value="{{ reg.id }}"><button class="btn btn-secondary" type="submit">Синхронизирај</button></form>
+    {% if in_app and columns and can('registers', 'create') %}<a class="btn" href="{{ url_for('registers.record_new', reg_id=reg.id) }}">Нов запис</a>{% endif %}
+    {% if reg.mode == 'sync' %}<form method="post" action="{{ url_for('registers.sync') }}">{{ csrf() }}<input type="hidden" name="register" value="{{ reg.id }}"><button class="btn btn-secondary" type="submit">Синхронизирај</button></form>{% endif %}
+    {% if reg.mode in ('sync', 'app') %}
     <a class="btn btn-secondary" href="{{ url_for('registers.export', reg_id=reg.id, **request.args) }}">Извоз во Excel</a>
-    <a class="btn btn-secondary" href="{{ url_for('registers.export_pdf', reg_id=reg.id, **request.args) }}" title="PDF до 2000 редови; за повеќе — Excel">PDF</a> <span class="muted small">PDF до 2000 редови</span>{% endif %}
+    <a class="btn btn-secondary" href="{{ url_for('registers.export_pdf', reg_id=reg.id, **request.args) }}" title="PDF до 2000 редови; за повеќе: Excel">PDF</a>
+    {% endif %}
+    {% if reg.mode == 'sync' and can('registers', 'approve') %}<a class="btn btn-secondary" href="{{ url_for('registers.move', reg_id=reg.id) }}">Префрли во апликацијата</a>{% endif %}
     {% if can('registers', 'edit') %}<a class="btn btn-secondary" href="{{ url_for('registers.edit', reg_id=reg.id) }}">Измени</a>{% endif %}
   </div>
 </div>
 {% if reg.note %}<div class="callout">{{ reg.note }}</div>{% endif %}
+{% if in_app and move %}<div class="callout neutral">Префрлен од Excel на {{ move.moved_at|dt }} ({{ move.full_name }}, {{ move.rows_moved|n }} записи). Записите се внесуваат и менуваат само тука; Excel датотеката останува во Drive како архива.</div>{% endif %}
+{% if in_app and not columns %}<div class="callout">Регистарот уште нема колони. Додадете ги подолу, па можете да внесувате записи.</div>{% endif %}
 
 {% for n in notices %}
 <div class="callout">
@@ -29,7 +36,7 @@
 </div>
 {% endfor %}
 
-{% if reg.mode == 'sync' %}
+{% if reg.mode in ('sync', 'app') %}
 <nav class="role-tabs" aria-label="Записи">
   <a href="{{ url_for('registers.detail', reg_id=reg.id) }}"{% if not f.nodate %} class="active" aria-current="page"{% endif %}>Записи</a>
   <a href="{{ url_for('registers.detail', reg_id=reg.id, tab='nodate') }}"{% if f.nodate %} class="active" aria-current="page"{% endif %}>Без датум {{ nodate|n }}</a>
@@ -50,47 +57,86 @@
     {% for v in choices[key] %}<option{% if f[key] == v %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
   {% endfor %}
   <div class="field grow"><label for="q">Барај</label><input type="search" id="q" name="q" value="{{ f.q }}"></div>
+  {% if in_app %}<div class="field"><label class="check"><input type="checkbox" name="hide_voided" value="1"{% if f.hide_voided %} checked{% endif %}> <span>Без поништени</span></label></div>{% endif %}
   <button class="btn btn-secondary" type="submit">Филтрирај</button>
 </form>
 <p class="muted small">{{ total|n }} записи{% if total > rows|length %}, прикажани првите {{ rows|length|n }} (извозот ги содржи сите){% endif %}. Колона за датум: {{ reg.date_column or 'не е избрана' }}.</p>
 <div class="table-wrap">
   <table class="table">
-    <thead><tr><th>Датум</th><th>Извор</th>{% for h in headers %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+    <thead><tr>{% if in_app %}<th>Бр.</th>{% endif %}<th>Датум</th>{% if not in_app %}<th>Извор</th>{% endif %}{% for h in headers %}<th>{{ h }}</th>{% endfor %}</tr></thead>
     <tbody>
     {% for r in rows %}{% set cells = dict(r.cells) %}
-      <tr>
+      <tr{% if r.voided_at %} class="voided"{% endif %}>
+        {% if in_app %}<td class="nowrap"><a href="{{ url_for('registers.record', reg_id=reg.id, rec_id=r.id) }}"><strong>{{ r.entry_no }}</strong></a></td>{% endif %}
         <td class="nowrap">{{ r.occurred_on|d if r.occurred_on else 'без датум' }}
+          {% if r.voided_at %}<div><span class="badge crit">поништен</span></div>{% endif %}
           {% if r.period_label %}<div><span class="badge plain">заклучено {{ r.period_label }}</span></div>{% endif %}
           {% if f.year and r.occurred_on and r.occurred_on.year < f.year %}<div><span class="badge warn">отворено, пренесено</span></div>{% endif %}
           {% if r.outside_archive and (not reg.closed_column or r.closed_value) %}<div><span class="badge warn">надвор од архивата</span></div>{% endif %}</td>
-        <td class="path">{{ r.file_name }} / {{ r.sheet_title }} / ред {{ r.row_number }}</td>
+        {% if not in_app %}<td class="path">{{ r.file_name }} / {{ r.sheet_title }} / ред {{ r.row_number }}</td>{% endif %}
         {% for h in headers %}<td>{{ cells.get(h, '') }}</td>{% endfor %}
       </tr>
     {% else %}
-      <tr><td colspan="{{ headers|length + 2 }}" class="empty">Нема записи{% if not sources %}: додадете извор{% else %} за избраните филтри (или регистарот уште не е синхронизиран){% endif %}.</td></tr>
+      <tr><td colspan="{{ headers|length + 2 }}" class="empty">Нема записи{% if in_app %}{% if columns and can('registers', 'create') %}. <a href="{{ url_for('registers.record_new', reg_id=reg.id) }}">Внесете го првиот запис</a>.{% else %}.{% endif %}{% elif not sources %}: додадете извор{% else %} за избраните филтри (или регистарот уште не е синхронизиран){% endif %}.</td></tr>
     {% endfor %}
     </tbody>
   </table>
 </div>
 {% endif %}
 
-<h2>Извори во Google Drive</h2>
+{% if in_app %}
+<h2 id="koloni">Колони</h2>
 <div class="table-wrap">
   <table class="table">
-    <thead><tr><th>Датотека</th><th>Таб</th><th>Ред со заглавија</th><th>Последна синхронизација</th></tr></thead>
+    <thead><tr><th>Колона</th><th>Вид</th><th>Задолжително</th></tr></thead>
     <tbody>
-    {% for s in sources %}
-      <tr><td>{{ s.file_name }}{% if s.path %}<div class="path">{{ s.path }}</div>{% endif %}</td>
-        <td>{{ 'сите табови' if s.sheet_title == '*' else s.sheet_title }}</td><td>{{ s.header_row or 'автоматски' }}</td>
-        <td>{{ s.last_synced_at|dt if s.last_synced_at else '—' }}{% if s.last_rows is not none %}, {{ s.last_rows|n }} редови{% endif %}{% if s.last_sparse %}, {{ s.last_sparse|n }} реда со една ќелија (не се записи){% endif %}
-          {% if s.last_error %}<div><span class="badge crit">{{ s.last_error }}</span></div>{% endif %}</td></tr>
+    {% for c in columns %}
+      <tr><td>{{ c.name }}{% if c.choices %}<div class="path">{{ c.choices|join(' · ') }}</div>{% endif %}</td><td>{{ kinds[c.kind] }}</td><td>{{ 'да' if c.required else 'не' }}</td></tr>
     {% else %}
-      <tr><td colspan="4" class="empty">Нема извор.</td></tr>
+      <tr><td colspan="3" class="empty">Нема колони.</td></tr>
     {% endfor %}
     </tbody>
   </table>
 </div>
 {% if can('registers', 'edit') %}
+<form method="post" action="{{ url_for('registers.add_column', reg_id=reg.id) }}" class="form">{{ csrf() }}
+  <h3>Додај колона</h3>
+  <div class="form-row">
+    <div class="field grow"><label for="col_name">Назив</label><input type="text" id="col_name" name="name" required></div>
+    <div class="field"><label for="col_kind">Вид</label><select id="col_kind" name="kind">{% for k, v in kinds.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></div>
+    <div class="field"><label class="check"><input type="checkbox" name="required"> <span>Задолжително</span></label></div>
+  </div>
+  <div class="field"><label for="col_choices">Вредности за избор од листа</label><textarea id="col_choices" name="choices" placeholder="Секоја вредност во нов ред"></textarea><div class="help">Само за вид „Избор од листа“. Новата колона се додава на крајот; постоечките записи остануваат какви што се.</div></div>
+  <button class="btn btn-secondary" type="submit">Додај колона</button>
+</form>
+{% endif %}
+{% endif %}
+
+{% if sources %}
+<h2>{{ 'Excel датотеки (архива во Drive)' if in_app else 'Извори во Google Drive' }}</h2>
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Датотека</th><th>Таб</th>{% if in_app %}<th>Копија при префрлањето</th>{% else %}<th>Ред со заглавија</th><th>Последна синхронизација</th>{% endif %}</tr></thead>
+    <tbody>
+    {% for s in sources %}
+      <tr><td>{{ s.file_name }}{% if s.path %}<div class="path">{{ s.path }}</div>{% endif %}</td>
+        <td>{{ 'сите табови' if s.sheet_title == '*' else s.sheet_title }}</td>
+        {% if in_app %}
+        <td>{% if move_files.get(s.id) %}<a href="{{ url_for('registers.move_file', reg_id=reg.id, source_id=s.id) }}">Преземи (xlsx)</a>{% else %}—{% endif %}</td>
+        {% else %}
+        <td>{{ s.header_row or 'автоматски' }}</td>
+        <td>{{ s.last_synced_at|dt if s.last_synced_at else '—' }}{% if s.last_rows is not none %}, {{ s.last_rows|n }} редови{% endif %}{% if s.last_sparse %}, {{ s.last_sparse|n }} реда со една ќелија (не се записи){% endif %}
+          {% if s.last_error %}<div><span class="badge crit">{{ s.last_error }}</span></div>{% endif %}</td>
+        {% endif %}</tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% elif not in_app %}
+<h2>Извори во Google Drive</h2>
+<p class="muted">Нема извор.</p>
+{% endif %}
+{% if not in_app and can('registers', 'edit') %}
 <form method="post" action="{{ url_for('registers.add_source', reg_id=reg.id) }}" class="form">{{ csrf() }}
   <h3>Додај извор</h3>
   <div class="form-row">

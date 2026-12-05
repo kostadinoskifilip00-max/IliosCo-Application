@@ -36,7 +36,7 @@
     <tbody>
     {% for x in rows %}
       <tr><td class="nowrap">{{ x.occurred_on|d if x.occurred_on else 'без датум' }}</td>
-        <td>{{ x.register_name }}<div class="path">{{ x.file_name }} / {{ x.sheet_title }} / ред {{ x.row_number }}</div></td>
+        <td>{{ x.register_name }}<div class="path">{{ x|rowref }}</div></td>
         <td>{% for h, v in x.cells if v %}<span class="muted">{{ h }}:</span> {{ v }}{% if not loop.last %} · {% endif %}{% endfor %}</td></tr>
     {% else %}
       <tr><td colspan="3" class="empty">Нема отворени записи (или регистрите немаат колона за датум на затворање).</td></tr>

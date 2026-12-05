@@ -40,7 +40,7 @@
 <p class="muted small">Ред во I1 со „датум“ постар од {{ days }} дена и празна колона „Датум на прием“.</p>
 <div class="table-wrap"><table class="table">
   <thead><tr><th>Датум</th><th>Добавувач</th><th>Таб / ред</th></tr></thead>
-  <tbody>{% for r in rep.no_receipt %}<tr><td class="nowrap">{{ r.date|d }}</td><td>{{ r.supplier or '—' }}</td><td>{{ r.sheet_title }} / {{ r.row_number }}</td></tr>
+  <tbody>{% for r in rep.no_receipt %}<tr><td class="nowrap">{{ r.date|d }}</td><td>{{ r.supplier or '—' }}</td><td>{% if r.row_number is not none %}{{ r.sheet_title }} / {{ r.row_number }}{% else %}запис бр. {{ r.entry_no }}{% endif %}</td></tr>
   {% else %}<tr><td colspan="3" class="empty">Нема.</td></tr>{% endfor %}</tbody>
 </table></div>
 
@@ -48,7 +48,7 @@
 <p class="muted small">Секој ваков прием треба да има запис за неусогласеност во регистарот I5. Апликацијата не ги поврзува сама, бидејќи двата регистри немаат заеднички клуч.</p>
 <div class="table-wrap"><table class="table">
   <thead><tr><th>Датум на прием</th><th>Добавувач</th><th>Одлука</th><th>Таб / ред</th></tr></thead>
-  <tbody>{% for r in rep.not_accepted %}<tr><td class="nowrap">{{ r.date or '—' }}</td><td>{{ r.supplier or '—' }}</td><td>{{ r.decision }}</td><td>{{ r.sheet_title }} / {{ r.row_number }}</td></tr>
+  <tbody>{% for r in rep.not_accepted %}<tr><td class="nowrap">{{ r.date or '—' }}</td><td>{{ r.supplier or '—' }}</td><td>{{ r.decision }}</td><td>{% if r.row_number is not none %}{{ r.sheet_title }} / {{ r.row_number }}{% else %}запис бр. {{ r.entry_no }}{% endif %}</td></tr>
   {% else %}<tr><td colspan="4" class="empty">Нема.</td></tr>{% endfor %}</tbody>
 </table></div>
 

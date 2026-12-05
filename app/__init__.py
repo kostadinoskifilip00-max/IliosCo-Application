@@ -132,6 +132,8 @@ def create_app(overrides: dict | None = None) -> Flask:
     app.add_template_filter(timefmt.fmt_date, "d")
     app.add_template_filter(timefmt.fmt_int, "n")
     app.add_template_filter(timefmt.fmt_bytes, "bytes")
+    from .registers import ref as _rowref
+    app.add_template_filter(_rowref, "rowref")
     app.add_template_global(timefmt.fmt_pct, "pct")
     app.add_template_global(timefmt.fmt_duration, "duration")
 

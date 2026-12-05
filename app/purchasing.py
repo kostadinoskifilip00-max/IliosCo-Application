@@ -69,8 +69,8 @@ def choose_registers(form, user) -> None:
 def _records(reg: dict | None) -> list[dict]:
     if not reg:
         return []
-    return db.fetch_all("SELECT sheet_title, row_number, cells FROM register_records WHERE register_id = %s "
-                        "ORDER BY sheet_title, row_number", (reg["id"],))
+    return db.fetch_all("SELECT sheet_title, row_number, entry_no, cells FROM register_records WHERE register_id = %s "
+                        "AND voided_at IS NULL ORDER BY sheet_title, row_number, entry_no", (reg["id"],))
 
 
 def aliases() -> dict[str, str]:

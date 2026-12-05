@@ -18,6 +18,7 @@ from flask import (
 
 from .. import audit, db, pdf, security, timefmt
 from .. import doccontrol as D
+from .. import register_app as RA
 from .. import registers as R
 from ..google import GoogleAuthError
 from .documents import _client
@@ -51,7 +52,8 @@ def _filters() -> dict:
         except ValueError:
             return None
     return {"year": y, "year_raw": year, "from": day("from"), "to": day("to"), "status": a.get("status") or "",
-            "responsible": a.get("responsible") or "", "q": (a.get("q") or "").strip(), "nodate": a.get("tab") == "nodate"}
+            "responsible": a.get("responsible") or "", "q": (a.get("q") or "").strip(), "nodate": a.get("tab") == "nodate",
+            "hide_voided": a.get("hide_voided") == "1"}
 
 
 @bp.route("/")
@@ -70,7 +72,8 @@ def new():
         except D.DocError as exc:
             flash(str(exc), "error")
         else:
-            flash("Регистарот е додаден. Додадете извор (датотека и таб во Drive).", "success")
+            flash("Регистарот е додаден. Додадете ги колоните." if request.form.get("mode") == "app"
+                  else "Регистарот е додаден. Додадете извор (датотека и таб во Drive).", "success")
             return redirect(url_for("registers.detail", reg_id=rid))
     return render_template("registers/form.html", reg=None, form=request.form, standards=R.STANDARDS, modes=R.MODES)
 
@@ -85,11 +88,13 @@ def edit(reg_id: int):
         except D.DocError as exc:
             flash(str(exc), "error")
         else:
-            flash("Регистарот е зачуван. Промената на колоните важи од следната синхронизација.", "success")
+            flash("Регистарот е зачуван." if reg["mode"] == "app"
+                  else "Регистарот е зачуван. Промената на колоните важи од следната синхронизација.", "success")
             return redirect(url_for("registers.detail", reg_id=reg_id))
     doc = db.fetch_val("SELECT public_id FROM documents WHERE id = %s", (reg["document_id"],)) if reg["document_id"] else ""
+    modes = {"app": R.MODES["app"]} if reg["mode"] == "app" else {k: v for k, v in R.MODES.items() if k != "app"}
     return render_template("registers/form.html", reg=reg, form=request.form or {**reg, "document": doc},
-                           standards=R.STANDARDS, modes=R.MODES)
+                           standards=R.STANDARDS, modes=modes)
 
 
 @bp.post("/<int:reg_id>/sources")
@@ -117,8 +122,14 @@ def detail(reg_id: int):
                for k in ("status", "responsible") if reg[f"{k}_column"]}
     years = [int(r["y"]) for r in db.fetch_all("SELECT DISTINCT extract(year FROM occurred_on) AS y FROM register_records "
                                                "WHERE register_id = %s AND occurred_on IS NOT NULL ORDER BY 1 DESC", (reg_id,))]
+    in_app = reg["mode"] == "app"
     return render_template(
-        "registers/detail.html", reg=reg, f=f, rows=rows[:500], total=len(rows), headers=R.headers_of(rows[:500]),
+        "registers/detail.html", reg=reg, f=f, rows=rows[:500], total=len(rows),
+        headers=R.column_names(reg, rows[:500]), columns=R.columns(reg) if in_app else [], kinds=RA.KINDS,
+        move=db.fetch_one("""SELECT m.*, u.full_name FROM register_moves m JOIN users u ON u.id = m.moved_by
+                              WHERE m.register_id = %s""", (reg_id,)) if in_app else None,
+        move_files={mf["source_id"]: mf for mf in db.fetch_all(
+            "SELECT * FROM register_move_files WHERE register_id = %s", (reg_id,))} if in_app else {},
         choices=choices, years=years, standards=R.STANDARDS, modes=R.MODES,
         sources=db.fetch_all("SELECT * FROM register_sources WHERE register_id = %s ORDER BY id", (reg_id,)),
         nodate=db.fetch_val("SELECT count(*) FROM register_records WHERE register_id = %s AND occurred_on IS NULL",
@@ -156,7 +167,7 @@ def export_pdf(reg_id: int):
               "Стеснете ги филтрите или користете Excel.", "error")
         return redirect(url_for("registers.detail", reg_id=reg_id, **request.args))
     names = {"year": "година", "from": "од", "to": "до", "status": "статус", "responsible": "одговорен",
-             "q": "пребарување", "nodate": "само без датум"}
+             "q": "пребарување", "nodate": "само без датум", "hide_voided": "без поништени"}
     shown = ", ".join(names[k] if v is True else f"{names[k]}: {timefmt.fmt_date(v) if isinstance(v, dt.date) else v}"
                       for k, v in f.items() if v and k in names)
     audit.log("register.exported", entity_type="register", entity_id=reg_id, summary=f"{R.label(reg)}: PDF, {len(rows)} редови",
@@ -258,3 +269,148 @@ def frozen(period_id: int, reg_id: int):
     return Response(bytes(f["content"]), mimetype=XLSX_MIME,
                     headers={"Content-Disposition": f"attachment; filename=arhiva-{period_id}-{reg_id}.xlsx; "
                                                     f"filename*=UTF-8''{quote(reg['name'][:80])}.xlsx"})
+
+
+# ------------------------------------------------------------------ ФАЗА 10: регистри во апликацијата
+def _record_or_404(reg_id: int, rec_id: int) -> dict:
+    try:
+        return RA.get_record(reg_id, rec_id)
+    except D.DocError:
+        abort(404)
+
+
+@bp.route("/<int:reg_id>/move", methods=["GET", "POST"])
+@security.require("registers", "approve")
+def move(reg_id: int):
+    reg = _register(reg_id)
+    if request.method == "POST":
+        try:
+            n = RA.move_register(reg_id, request.form, g.user, _client())
+        except D.DocError as exc:
+            flash(str(exc), "error")
+        else:
+            flash(f"Регистарот е префрлен во апликацијата: {n} записи. Отсега записите се внесуваат тука, а Excel "
+                  "датотеката останува во Drive како архива.", "success")
+            return redirect(url_for("registers.detail", reg_id=reg_id))
+    return render_template("registers/move.html", reg=reg, p=RA.move_preview(reg_id), kinds=RA.KINDS)
+
+
+@bp.post("/<int:reg_id>/columns")
+@security.require("registers", "edit")
+def add_column(reg_id: int):
+    _register(reg_id)
+    try:
+        RA.add_column(reg_id, request.form, g.user)
+    except D.DocError as exc:
+        flash(str(exc), "error")
+    else:
+        flash("Колоната е додадена.", "success")
+    return redirect(url_for("registers.detail", reg_id=reg_id) + "#koloni")
+
+
+def _form_values(reg: dict, rec: dict | None) -> dict:
+    """Вредностите за формата: од внесот (по грешка) или од записот; датумите за <input type=date>."""
+    if request.method == "POST":
+        return request.form
+    if not rec:
+        return {}
+    vals, out = dict(rec["cells"]), {}
+    for c in R.columns(reg):
+        v = vals.get(c["name"], "")
+        if c["kind"] == "date" and R.parse_date(v):
+            v = R.parse_date(v).isoformat()
+        out[f"c{c['position']}"] = v
+    return out
+
+
+@bp.route("/<int:reg_id>/records/new", methods=["GET", "POST"])
+@security.require("registers", "create")
+def record_new(reg_id: int):
+    reg = _register(reg_id)
+    if reg["mode"] != "app":
+        flash("Записите се внесуваат само во регистар што се води во апликацијата.", "error")
+        return redirect(url_for("registers.detail", reg_id=reg_id))
+    if request.method == "POST":
+        try:
+            res = RA.add_record(reg_id, request.form, g.user)
+        except D.DocError as exc:
+            flash(str(exc), "error")
+        else:
+            flash(f"Записот бр. {res['entry_no']} е внесен.", "success")
+            if request.form.get("next") == "new":
+                return redirect(url_for("registers.record_new", reg_id=reg_id))
+            return redirect(url_for("registers.record", reg_id=reg_id, rec_id=res["id"]))
+    return render_template("registers/record_form.html", reg=reg, rec=None, columns=R.columns(reg),
+                           values=_form_values(reg, None))
+
+
+@bp.route("/<int:reg_id>/records/<int:rec_id>")
+@security.require("registers")
+def record(reg_id: int, rec_id: int):
+    reg = _register(reg_id)
+    rec = _record_or_404(reg_id, rec_id)
+    return render_template("registers/record.html", reg=reg, rec=rec, headers=R.column_names(reg, [rec]),
+                           values=dict(rec["cells"]), history=RA.history(rec_id), ref=R.ref(rec))
+
+
+@bp.route("/<int:reg_id>/records/<int:rec_id>/edit", methods=["GET", "POST"])
+@security.require("registers", "edit")
+def record_edit(reg_id: int, rec_id: int):
+    reg = _register(reg_id)
+    rec = _record_or_404(reg_id, rec_id)
+    if request.method == "POST":
+        try:
+            RA.edit_record(reg_id, rec_id, request.form, g.user)
+        except D.DocError as exc:
+            flash(str(exc), "error")
+        else:
+            flash(f"Записот бр. {rec['entry_no']} е изменет.", "success")
+            return redirect(url_for("registers.record", reg_id=reg_id, rec_id=rec_id))
+    return render_template("registers/record_form.html", reg=reg, rec=rec, columns=R.columns(reg),
+                           values=_form_values(reg, rec))
+
+
+@bp.post("/<int:reg_id>/records/<int:rec_id>/void")
+@security.require("registers", "edit")
+def record_void(reg_id: int, rec_id: int):
+    _register(reg_id)
+    rec = _record_or_404(reg_id, rec_id)
+    try:
+        RA.void_record(reg_id, rec_id, request.form.get("reason"), g.user)
+    except D.DocError as exc:
+        flash(str(exc), "error")
+    else:
+        flash(f"Записот бр. {rec['entry_no']} е поништен. Останува видлив, со причината.", "success")
+    return redirect(url_for("registers.record", reg_id=reg_id, rec_id=rec_id))
+
+
+@bp.route("/<int:reg_id>/records/<int:rec_id>.pdf")
+@security.require("registers")
+def record_pdf(reg_id: int, rec_id: int):
+    reg = _register(reg_id)
+    rec = _record_or_404(reg_id, rec_id)
+    with db.tx():
+        audit.log("register.record_exported", entity_type="register_record", entity_id=rec_id,
+                  summary=f"{R.label(reg)}: запис бр. {rec['entry_no']} во PDF")
+    return pdf.response(RA.record_pdf(reg, rec, g.user), f"register-{reg_id}-{rec['entry_no']}",
+                        f"{reg['name']} {rec['entry_no']}")
+
+
+@bp.route("/<int:reg_id>/move-files/<int:source_id>")
+@security.require("registers")
+def move_file(reg_id: int, source_id: int):
+    """Копијата од Excel датотеката во моментот на префрлањето (доказ)."""
+    reg = _register(reg_id)
+    f = db.fetch_one("""SELECT m.sha256, m.mime_type, s.file_name FROM register_move_files m
+                         JOIN register_sources s ON s.id = m.source_id
+                        WHERE m.register_id = %s AND m.source_id = %s""", (reg_id, source_id))
+    if not f:
+        abort(404)
+    data = D.stored_file(f["sha256"])
+    name = f["file_name"] if f["file_name"].lower().endswith(".xlsx") else f"{f['file_name']}.xlsx"
+    with db.tx():
+        audit.log("register.exported", entity_type="register", entity_id=reg_id,
+                  summary=f"{R.label(reg)}: копија од Excel при префрлањето")
+    return Response(bytes(data["content"]), mimetype=f["mime_type"],
+                    headers={"Content-Disposition": f"attachment; filename=register-{reg_id}-source.xlsx; "
+                                                    f"filename*=UTF-8''{quote(name[:120])}"})

@@ -26,10 +26,10 @@
           {% if r.n_notices %} <span class="badge crit">{{ r.n_notices }} известување</span>{% endif %}
           {% if r.note %}<div class="path">{{ r.note }}</div>{% endif %}</td>
         <td>{{ standards[r.standard] }}</td>
-        <td>{{ modes[r.mode] }}{% if r.mode == 'sync' and not r.date_column %}<div class="path">без колона за датум</div>{% endif %}</td>
+        <td>{% if r.mode == 'app' %}<span class="badge ok">{{ modes[r.mode] }}</span>{% else %}{{ modes[r.mode] }}{% endif %}{% if r.mode in ('sync', 'app') and not r.date_column %}<div class="path">без колона за датум</div>{% endif %}</td>
         <td class="nowrap">{{ r.n_sources|n }}</td>
-        <td class="nowrap">{{ r.n_rows|n if r.mode == 'sync' else '—' }}</td>
-        <td class="nowrap">{{ r.synced_at|dt if r.synced_at else '—' }}</td>
+        <td class="nowrap">{{ r.n_rows|n if r.mode in ('sync', 'app') else '—' }}</td>
+        <td class="nowrap">{% if r.mode == 'app' %}<span class="muted">не се чита од Drive</span>{% else %}{{ r.synced_at|dt if r.synced_at else '—' }}{% endif %}</td>
       </tr>
     {% else %}
       <tr><td colspan="6" class="empty">Нема регистри. Администраторот ги додава (или ги внесува со <code>flask seed-registers</code>).</td></tr>

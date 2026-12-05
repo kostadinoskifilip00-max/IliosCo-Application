@@ -356,8 +356,10 @@ def decide_closure(fid: int, approve: bool, note: str | None, user) -> None:
 
 # ------------------------------------------------------------------ преглед на неусогласености и CAPA
 def capa_registers(can_restricted: bool) -> list[dict]:
-    return db.fetch_all("""SELECT r.*, (SELECT count(*) FROM register_records x WHERE x.register_id = r.id) AS n_rows,
+    return db.fetch_all("""SELECT r.*, (SELECT count(*) FROM register_records x WHERE x.register_id = r.id
+                                            AND x.voided_at IS NULL) AS n_rows,
                                   (SELECT count(*) FROM register_records x WHERE x.register_id = r.id
+                                     AND x.voided_at IS NULL
                                      AND r.closed_column IS NOT NULL AND x.closed_value IS NULL) AS n_open
                              FROM registers r WHERE r.capa_view AND (%s OR NOT r.restricted)
                             ORDER BY r.standard, r.name""", (can_restricted,))
@@ -365,9 +367,11 @@ def capa_registers(can_restricted: bool) -> list[dict]:
 
 def open_rows(reg_ids: list[int], limit: int = 300) -> list[dict]:
     return db.fetch_all("""SELECT x.*, r.name AS register_name, s.file_name FROM register_records x
-                             JOIN registers r ON r.id = x.register_id JOIN register_sources s ON s.id = x.source_id
+                             JOIN registers r ON r.id = x.register_id LEFT JOIN register_sources s ON s.id = x.source_id
                             WHERE x.register_id = ANY(%s) AND r.closed_column IS NOT NULL AND x.closed_value IS NULL
-                            ORDER BY x.occurred_on NULLS LAST, r.name, x.row_number LIMIT %s""", (reg_ids, limit))
+                              AND x.voided_at IS NULL
+                            ORDER BY x.occurred_on NULLS LAST, r.name, x.entry_no, x.row_number LIMIT %s""",
+                        (reg_ids, limit))
 
 
 def set_capa_view(ids: list[int], user, can_restricted: bool) -> None:

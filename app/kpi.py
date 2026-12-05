@@ -128,7 +128,7 @@ def _capa_regs(standard: str) -> list[dict]:
 
 def _rows(reg_ids: list[int]) -> list[dict]:
     return db.fetch_all("SELECT register_id, cells, occurred_on, closed_value FROM register_records "
-                        "WHERE register_id = ANY(%s)", (reg_ids,)) if reg_ids else []
+                        "WHERE register_id = ANY(%s) AND voided_at IS NULL", (reg_ids,)) if reg_ids else []
 
 
 def _kpi(code: str, value=None, n: int | None = None, detail: str = "", months: list[int] | None = None) -> dict:
@@ -408,7 +408,7 @@ def build_pack(standard: str, year: int, process: str, user) -> tuple[str, str]:
                 add("Документи без стандард", f"{d['public_id']} {d['original_code'] or ''} {d['title']}"
                     .replace("  ", " "), None, None, None, note="без стандард — не е во пакетот; доделете стандард")
 
-            regs = db.fetch_all("SELECT * FROM registers WHERE standard = %s AND mode = 'sync' "
+            regs = db.fetch_all("SELECT * FROM registers WHERE standard = %s AND mode IN ('sync', 'app') "
                                 "AND (%s OR NOT restricted) ORDER BY name", (standard, can_r))
             period = db.fetch_one("SELECT * FROM periods WHERE standard = %s AND start_date = %s", (standard, start))
             for g in regs:

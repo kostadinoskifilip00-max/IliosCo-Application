@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% set active_module = 'registers' %}
+{% block title %}Префрли во апликацијата: {{ reg.name }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('registers.index') }}">Регистри</a> / <a href="{{ url_for('registers.detail', reg_id=reg.id) }}">{{ reg.name }}</a> / Префрлање</div>
+    <h1>Префрли во апликацијата</h1>
+    <p class="lead">По префрлањето записите се внесуваат и менуваат само во апликацијата. Excel датотеката останува во Drive неменувана, како архива, а нејзина копија се зачувува во апликацијата.</p>
+  </div>
+</div>
+
+{% for msg in p.problems %}<div class="callout"><strong>Не може да се префрли:</strong> {{ msg }}</div>{% endfor %}
+{% for msg in p.warnings %}<div class="callout neutral">{{ msg }}</div>{% endfor %}
+
+<section class="panel">
+  <h2>Што се префрла</h2>
+  <dl class="facts">
+    <dt>Записи</dt><dd>{{ p.rows|n }}{% if p.no_date %}, од кои {{ p.no_date|n }} без датум{% endif %}{% if p.locked %}; {{ p.locked|n }} се од затворен период и остануваат заклучени{% endif %}</dd>
+    <dt>Извори</dt><dd>{% for s in p.sources %}{{ s.file_name }} ({{ 'сите табови' if s.sheet_title == '*' else s.sheet_title }}){% if not loop.last %}; {% endif %}{% else %}нема{% endfor %}</dd>
+  </dl>
+  <p class="muted small">При префрлањето регистарот се синхронизира уште еднаш. Ако некој ред или колона не може да се прочита, префрлањето се запира, за да не се изгуби ниту еден податок.</p>
+</section>
+
+{% if not p.problems %}
+<form method="post" class="form">
+  {{ csrf() }}
+  <h2>Колони</h2>
+  <p class="muted">Видот е предлог од податоците. Проверете го: од него зависи како се внесува полето (датум, број, избор од листа или текст).</p>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Колона</th><th>Пополнети</th><th>Примери</th><th>Вид</th><th>Задолжително</th></tr></thead>
+      <tbody>
+      {% for c in p.columns %}
+        <tr>
+          <td><strong>{{ c.name }}</strong><input type="hidden" name="col" value="{{ c.name }}"></td>
+          <td class="nowrap">{{ c.filled|n }} од {{ p.rows|n }}</td>
+          <td class="path">{{ c.samples|join(' · ') or '—' }}</td>
+          <td><label class="visually-hidden" for="kind_{{ c.position }}">Вид за {{ c.name }}</label>
+            <select id="kind_{{ c.position }}" name="kind_{{ c.position }}">{% for k, v in kinds.items() %}<option value="{{ k }}"{% if c.kind == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></td>
+          <td><label class="check"><input type="checkbox" name="req_{{ c.position }}"{% if c.required %} checked{% endif %}> <span class="visually-hidden">{{ c.name }} е задолжително</span></label></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5" class="empty">Нема прочитани записи. Синхронизирајте го регистарот прво.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="field"><label for="note">Белешка</label><textarea id="note" name="note" placeholder="на пр. договорено со QM на состанок"></textarea></div>
+  <label class="check"><input type="checkbox" name="confirm" value="yes" required> <span>Ги прегледав колоните. Excel датотеката повеќе нема да се пополнува: записите отсега се внесуваат во апликацијата.</span></label>
+  <div class="form-actions"><button class="btn" type="submit"{% if not p.columns %} disabled{% endif %}>Префрли во апликацијата</button>
+    <a class="btn btn-secondary" href="{{ url_for('registers.detail', reg_id=reg.id) }}">Откажи</a></div>
+</form>
+{% endif %}
+{% endblock %}
