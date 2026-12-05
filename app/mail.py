@@ -51,10 +51,17 @@ def send_test(user) -> None:
 
 
 def _digest(user_id: int, today: dt.date) -> list[dict]:
-    return db.fetch_all(
+    rows = db.fetch_all(
         """SELECT t.due_on, d.title, d.code FROM activity_tasks t JOIN activity_definitions d ON d.id = t.definition_id
             WHERE t.status = 'open' AND d.responsible_user_id = %s AND t.due_on <= %s ORDER BY t.due_on, d.title""",
         (user_id, today + dt.timedelta(days=NOTIFY_DAYS)))
+    # ФАЗА 10: и налозите и задачите од „+ Задача“ (итните секогаш, другите со рок во следните 7 дена).
+    from .work import digest_rows
+
+    rows += [{"due_on": r["due_on"], "code": r["code"],
+              "title": r["title"] + (" (За веднаш)" if r["urgency"] == "urgent" else "")}
+             for r in digest_rows(user_id, today)]
+    return sorted(rows, key=lambda r: (r["due_on"], r["title"]))
 
 
 def send_digests(today: dt.date | None = None) -> dict:

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% set active_module = 'work' %}
+{% block title %}Налози и задачи{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <span class="phase-chip">Фаза 10</span>
+    <h1>Налози и задачи</h1>
+    <p class="lead">Налози за набавки, обуки, интерни ревизии и задачи од мастер-планот, со итност, рок, статус и документи. Планираните задачи од календарот се во <a href="{{ url_for('activities.task_center') }}">Центар за задачи</a>.</p>
+  </div>
+  <div class="actions">
+    {% if can('work', 'approve') %}<a class="btn btn-secondary" href="{{ url_for('work.settings') }}">Поставки</a>{% endif %}
+    {% if can('work', 'create') %}<a class="btn" href="{{ url_for('work.choose') }}">+ Задача</a>{% endif %}
+  </div>
+</div>
+
+<nav class="role-tabs" aria-label="Филтер">
+  {% for key, label in tabs.items() %}<a href="{{ url_for('work.index', tab=key, kind=kind or None, q=q or None) }}"{% if tab == key %} class="active" aria-current="page"{% endif %}>{{ label }} {{ counts[key]|n }}</a>{% endfor %}
+</nav>
+<form class="filters" method="get">
+  <input type="hidden" name="tab" value="{{ tab }}">
+  <div class="field"><label for="kind">Вид</label><select id="kind" name="kind"><option value="">Сите</option>{% for k, v in kinds.items() %}<option value="{{ k }}"{% if kind == k %} selected{% endif %}>{{ v.label }}</option>{% endfor %}</select></div>
+  <div class="field grow"><label for="q">Барај</label><input type="search" id="q" name="q" value="{{ q }}" placeholder="Број или назив"></div>
+  <button class="btn btn-secondary" type="submit">Филтрирај</button>
+</form>
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Број</th><th>Назив</th><th>Итност</th><th>Статус</th><th>Рок</th><th>Одговорен</th><th>Документи</th></tr></thead>
+    <tbody>
+    {% for w in rows %}
+      <tr>
+        <td class="nowrap"><a href="{{ url_for('work.detail', item_id=w.id) }}"><strong>{{ w.public_no }}</strong></a><div class="path">{{ kinds[w.kind].label }}</div></td>
+        <td>{{ w.title }}{% if w.parent_no %}<div class="path">следен чекор од {{ w.parent_no }}</div>{% endif %}</td>
+        <td>{% if w.urgency == 'urgent' %}<span class="badge crit">{{ urgency.urgent }}</span>{% else %}<span class="muted">{{ urgency.regular }}</span>{% endif %}</td>
+        <td><span class="badge {{ status[w.status][1] }}">{{ status[w.status][0] }}</span></td>
+        <td class="nowrap">{{ w.due_on|d }}{% if w.status in ('open', 'in_progress', 'postponed') and w.due_on < today %}<div><span class="badge warn">задоцнета</span></div>{% endif %}</td>
+        <td>{{ w.assignee_name or '—' }}</td>
+        <td>{% if w.n_files %}{{ w.n_files|n }}{% elif w.kind in ('training', 'internal_audit') and w.status != 'cancelled' %}<span class="badge warn">нема</span>{% else %}—{% endif %}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="7" class="empty">Нема задачи во оваа листа.{% if can('work', 'create') %} <a href="{{ url_for('work.choose') }}">Отворете нова задача</a>.{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

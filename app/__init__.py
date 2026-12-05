@@ -54,9 +54,17 @@ def create_app(overrides: dict | None = None) -> Flask:
     app.register_blueprint(globalgap.bp)
     from .views import kpi as kpi_views  # ФАЗА 8
     app.register_blueprint(kpi_views.bp)
+    from .views import work as work_views  # ФАЗА 10
+    app.register_blueprint(work_views.bp)
+
+    # Поголемо ограничување само за прикачувањето докази кај „+ Задача“ (обука, ревизија): извештаи,
+    # листи на присутни, сертификати. Мора да се постави пред проверката на CSRF, која ја чита формата.
+    upload_endpoints = {"work.new_item", "work.add_files"}
 
     @app.before_request
     def _before():
+        if request.endpoint in upload_endpoints:
+            request.max_content_length = 40 * 1024 * 1024
         g.request_id = uuid.uuid4().hex[:16]
         g.user = None
         if request.endpoint in _PUBLIC_ENDPOINTS:

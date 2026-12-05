@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% set active_module = 'work' %}
+{% block title %}{{ k.label }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('work.index') }}">Налози и задачи</a> / <a href="{{ url_for('work.choose') }}">Нова задача</a> / {{ k.label }}</div>
+    <h1>{{ k.label }}</h1>
+    <p class="lead">{% if reg %}Се запишува во регистарот „{{ reg.name }}“, со број, итност и статус. {% endif %}По зачувувањето апликацијата го генерира документот (PDF).</p>
+  </div>
+</div>
+{% if needs_register and not reg %}
+<div class="callout">Регистарот за овој вид не е поставен.{% if can('work', 'approve') %} <a href="{{ url_for('work.settings') }}">Поставете го</a>.{% endif %}</div>
+{% else %}
+<form method="post" class="form" enctype="multipart/form-data">
+  {{ csrf() }}
+  <section class="panel">
+    <h2>Итност и рок</h2>
+    <fieldset class="field"><legend>Итност</legend>
+      {% for key, label in urgency.items() %}<label class="check"><input type="radio" name="urgency" value="{{ key }}"{% if form.get('urgency', 'regular') == key %} checked{% endif %}> <span>{{ label }}</span></label>{% endfor %}
+    </fieldset>
+    <div class="form-row">
+      <div class="field"><label for="due_on">Рок</label><input type="date" id="due_on" name="due_on" value="{{ form.get('due_on') or (today_iso if form.get('urgency') == 'urgent' else '') }}"><div class="help">За „За веднаш“ рокот е денес ако не внесете друг.</div></div>
+      <div class="field"><label for="assignee">Одговорен</label><select id="assignee" name="assignee"><option value="">Јас</option>{% for u in users %}<option value="{{ u.id }}"{% if form.get('assignee') == u.id|string %} selected{% endif %}>{{ u.full_name }}</option>{% endfor %}</select></div>
+    </div>
+    {% if kind == 'task' %}
+    <div class="field"><label for="definition">Активност од мастер-планот</label><select id="definition" name="definition"><option value="">Друга (внесете назив)</option>{% for d in definitions %}<option value="{{ d.id }}"{% if form.get('definition') == d.id|string %} selected{% endif %}>{{ (d.code ~ ' ') if d.code else '' }}{{ d.title }}{% if d.periodicity_text %} ({{ d.periodicity_text }}){% endif %}</option>{% endfor %}</select><div class="help">Одговорниот од активноста се предлага ако не изберете друг.</div></div>
+    {% endif %}
+    <div class="field"><label for="title">Назив{% if kind == 'task' %} (ако не е од листата){% else %} (кратко, по избор){% endif %}</label><input type="text" id="title" name="title" value="{{ form.get('title', '') }}"></div>
+  </section>
+
+  {% if reg %}
+  <section class="panel">
+    <h2>{{ reg.name }}</h2>
+    {% for c in columns %}{% set key = 'c' ~ c.position %}
+    <div class="field">
+      <label for="{{ key }}">{{ c.name }}{% if c.required %} <span class="req" aria-hidden="true">*</span>{% endif %}</label>
+      {% if c.kind == 'date' %}
+      <input type="date" id="{{ key }}" name="{{ key }}" value="{{ form.get(key) or (today_iso if date_column and c.name == date_column else '') }}"{% if c.required %} required{% endif %}>
+      {% elif c.kind == 'number' %}
+      <input type="text" id="{{ key }}" name="{{ key }}" inputmode="decimal" value="{{ form.get(key, '') }}"{% if c.required %} required{% endif %}>
+      {% elif c.kind == 'choice' %}
+      <input type="text" id="{{ key }}" name="{{ key }}" list="dl{{ c.position }}" value="{{ form.get(key, '') }}"{% if c.required %} required{% endif %}>
+      <datalist id="dl{{ c.position }}">{% for v in c.choices or [] %}<option value="{{ v }}">{% endfor %}</datalist>
+      {% else %}
+      <input type="text" id="{{ key }}" name="{{ key }}" value="{{ form.get(key, '') }}"{% if c.required %} required{% endif %}>
+      {% endif %}
+    </div>
+    {% else %}
+    <p class="muted">Регистарот нема колони за пополнување.</p>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <section class="panel">
+    <h2>Документи и белешка</h2>
+    <div class="field"><label for="files">Прикачи датотеки</label><input type="file" id="files" name="files" multiple>
+      <div class="help">Можете да изберете повеќе датотеки одеднаш (до {{ max_files }}, до 25 MB секоја, вкупно до 40 MB).{% if kind in ('training', 'internal_audit') %} Без барем еден документ задачата не може да се затвори.{% endif %}</div></div>
+    <div class="field"><label for="note">Белешка</label><textarea id="note" name="note">{{ form.get('note', '') }}</textarea></div>
+  </section>
+
+  {% if kind == 'internal_audit' %}
+  <section class="panel">
+    <h2>Следни чекори</h2>
+    <p class="muted small">Секој чекор станува задача кај одговорниот, со рок. Се појавува и во неговиот дневен преглед по е-пошта.</p>
+    {% for i in followups %}
+    <div class="form-row">
+      <div class="field grow"><label for="next_title_{{ i }}">Чекор {{ i }}</label><input type="text" id="next_title_{{ i }}" name="next_title_{{ i }}" value="{{ form.get('next_title_' ~ i, '') }}"></div>
+      <div class="field"><label for="next_user_{{ i }}">Одговорен</label><select id="next_user_{{ i }}" name="next_user_{{ i }}"><option value="">—</option>{% for u in users %}<option value="{{ u.id }}"{% if form.get('next_user_' ~ i) == u.id|string %} selected{% endif %}>{{ u.full_name }}</option>{% endfor %}</select></div>
+      <div class="field"><label for="next_due_{{ i }}">Рок</label><input type="date" id="next_due_{{ i }}" name="next_due_{{ i }}" value="{{ form.get('next_due_' ~ i, '') }}"></div>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <div class="form-actions"><button class="btn" type="submit">Зачувај и генерирај документ</button><a class="btn btn-secondary" href="{{ url_for('work.choose') }}">Откажи</a></div>
+</form>
+{% endif %}
+{% endblock %}

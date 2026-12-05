@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% set active_module = 'work' %}
+{% block title %}Нова задача{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('work.index') }}">Налози и задачи</a> / Нова задача</div>
+    <h1>Нова задача</h1>
+    <p class="lead">Изберете вид и итност. „За веднаш“ е итен налог без претходно планиран циклус, со рок денес.</p>
+  </div>
+</div>
+{% set texts = {
+  'purchase_order': 'Полињата се колоните на регистарот за набавки. Налогот добива број, ред во регистарот и PDF документ.',
+  'training': 'Прикачете ги извештајот, листата на присутни, тестовите и сертификатите. Се запишува во регистарот за обуки.',
+  'internal_audit': 'Прикачете го извештајот и доказите. Се запишува во регистарот, а следните чекори одат кај одговорните.',
+  'task': 'Анализа, контрола, калибрација, одржување и другите активности од мастер-планот, со доказ и статус.'} %}
+<div class="choice-grid">
+  {% for key, k in kinds.items() %}
+  <section class="panel choice">
+    <h2>{{ k.label }}</h2>
+    <p>{{ texts[key] }}</p>
+    {% if key in regs and not regs[key] %}
+    <p class="muted small">Регистарот за овој вид уште не е поставен.{% if can('work', 'approve') %} <a href="{{ url_for('work.settings') }}">Поставете го</a>.{% endif %}</p>
+    {% else %}
+    <div class="form-actions">
+      <a class="btn" href="{{ url_for('work.new_item', kind=key, urgency='regular') }}">{{ urgency.regular }}</a>
+      <a class="btn btn-danger" href="{{ url_for('work.new_item', kind=key, urgency='urgent') }}">{{ urgency.urgent }}</a>
+    </div>
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

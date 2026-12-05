@@ -24,7 +24,7 @@
       <input type="text" id="{{ key }}" name="{{ key }}" list="dl{{ c.position }}" value="{{ values.get(key, '') }}"{% if c.required %} required{% endif %}>
       <datalist id="dl{{ c.position }}">{% for v in c.choices or [] %}<option value="{{ v }}">{% endfor %}</datalist>
       {% else %}
-      <textarea id="{{ key }}" name="{{ key }}" rows="2"{% if c.required %} required{% endif %}>{{ values.get(key, '') }}</textarea>
+      <input type="text" id="{{ key }}" name="{{ key }}" value="{{ values.get(key, '') }}"{% if c.required %} required{% endif %}>
       {% endif %}
     </div>
     {% endfor %}

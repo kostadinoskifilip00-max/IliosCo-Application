@@ -379,6 +379,14 @@ legend { font-weight: 600; padding: 0 6px; }
 .record-fields th { width: 34%; text-align: left; vertical-align: top; color: var(--ink-2); font-weight: 600; }
 .record-fields td { white-space: pre-wrap; }
 .field .req { color: var(--red-500, #b93a2a); }
+.choice-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+.choice-grid .choice { margin: 0; display: flex; flex-direction: column; }
+.choice-grid .choice p { flex: 1; }
+.file-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
+.appbar .btn-new { margin-right: 6px; }
+a.metric { color: inherit; text-decoration: none; }
+.table td select { min-width: 190px; }
+a.metric:hover { border-color: var(--leaf-600); }
 .history { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .history li { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
 .history li:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -409,6 +417,8 @@ legend { font-weight: 600; padding: 0 6px; }
 @media (max-width: 520px) {
   .appbar-brand strong { display: none; }
   .avatar { display: none; }
+  .appbar-user > a.badge { display: none; }
+  .appbar-user { gap: 6px; }
   .path-steps li { grid-template-columns: 34px 1fr; }
   .path-steps li > :last-child { grid-column: 2; justify-self: start; }
 }

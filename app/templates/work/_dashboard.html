@@ -1,0 +1,18 @@
+{%- set w = work_dashboard() -%}
+{% if w %}
+<section class="panel">
+  <div class="panel-head"><h2>Налози и задачи</h2>{% if can('work', 'create') %}<a class="btn btn-small" href="{{ url_for('work.choose') }}">+ Задача</a>{% endif %}</div>
+  <div class="metrics">
+    <a class="metric" href="{{ url_for('work.index', tab='urgent') }}"><strong>{{ w.urgent|n }}</strong><span>итни налози (За веднаш)</span></a>
+    <a class="metric" href="{{ url_for('work.index', tab='overdue') }}"><strong>{{ w.overdue|n }}</strong><span>задоцнети</span></a>
+    <a class="metric" href="{{ url_for('work.index', tab='open') }}"><strong>{{ w.in_progress|n }}</strong><span>во тек</span></a>
+    <a class="metric" href="{{ url_for('work.index', tab='missing') }}"><strong>{{ w.missing|n }}</strong><span>без документ (обуки, ревизии)</span></a>
+  </div>
+  {% if w.top %}
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Број</th><th>Назив</th><th>Рок</th><th>Одговорен</th></tr></thead>
+    <tbody>{% for x in w.top %}<tr><td class="nowrap"><a href="{{ url_for('work.detail', item_id=x.id) }}">{{ x.public_no }}</a>{% if x.urgency == 'urgent' %} <span class="badge crit">За веднаш</span>{% endif %}</td><td>{{ x.title }}</td><td class="nowrap">{{ x.due_on|d }}</td><td>{{ x.assignee_name or '—' }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% endif %}
+</section>
+{% endif %}

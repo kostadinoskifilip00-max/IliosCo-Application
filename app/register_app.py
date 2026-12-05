@@ -380,3 +380,34 @@ def record_pdf(reg: dict, rec: dict, user) -> pdf.Doc:
         d.para(line, size=8)
     d.para("Изготвил: ______________________        Одобрил: ______________________", size=9)
     return d
+
+
+# ------------------------------------------------------------------ за задачите (ФАЗА 10, „+ Задача“)
+def ensure_columns(reg_id: int, specs: list[tuple[str, str, list[str] | None]], user) -> list[str]:
+    """Ги додава колоните што ги нема (на пр. „Број“, „Итност“, „Статус“ за регистарот на налозите)."""
+    reg = _in_app(reg_id)
+    have = {R._norm(c["name"]) for c in R.columns(reg)}
+    added = []
+    for name, kind, choices in specs:
+        if R._norm(name) not in have:
+            add_column(reg_id, {"name": name, "kind": kind, "choices": "\n".join(choices or [])}, user)
+            added.append(name)
+    return added
+
+
+def set_values(reg_id: int, rec_id: int, values: dict[str, str], user) -> bool:
+    """Ги менува само дадените колони, преку истата проверка и Audit Trail како рачната измена.
+    Враќа False ако записот е поништен или заклучен (затворен период): тогаш останува каков што е."""
+    reg = _in_app(reg_id)
+    rec = get_record(reg_id, rec_id)
+    if rec["voided_at"] or rec["period_id"]:
+        return False
+    cells = dict(rec["cells"])
+    wanted = {R._norm(k): v for k, v in values.items()}
+    form = {f"c{c['position']}": wanted.get(R._norm(c["name"]), cells.get(c["name"], "")) for c in R.columns(reg)}
+    try:
+        edit_record(reg_id, rec_id, form, user)
+    except Err as exc:
+        if str(exc) != "Нема промена.":
+            raise
+    return True

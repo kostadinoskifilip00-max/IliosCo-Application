@@ -72,4 +72,4 @@ def test_catalog_sync_keeps_admin_changes(app):
         ).fetchone()
         assert v["can_read"] is False
         n = conn.execute("SELECT count(*) AS n FROM app_modules").fetchone()["n"]
-        assert n == 21  # + registers_restricted (Фаза 3)
+        assert n == 22  # + registers_restricted (Фаза 3), + work (Фаза 10)

@@ -59,6 +59,8 @@ MODULES: tuple[Module, ...] = (
         "Планирани активности генерирани од постојните процедури и планови.")),
     Module("tasks", "Центар за задачи", "4", "operations", True, "activities.task_center", description=(
         "Задачи што ги отвораат соодветниот документ, формулар и регистар.")),
+    Module("work", "Налози и задачи", "10", "operations", True, "work.index", description=(
+        "„+ Задача“: налог за набавки, обука, интерна ревизија и задачи од мастер-планот, со итност и статус.")),
     Module("purchasing", "Набавки и прием", "5", "operations", True, "purchasing.index", description=(
         "Барање за набавка и прием, поврзани со постојните регистри.")),
     Module("suppliers", "Добавувачи", "5", "operations", True, "purchasing.suppliers", description=(
@@ -89,10 +91,10 @@ MODULES_BY_CODE = {m.code: m for m in MODULES}
 
 # Состојба на изградбата. Фазата е „изградена“ откако корисникот ќе ја одобри.
 PHASE_STATE = {"1": "built", "2": "built", "3": "built", "4": "built", "5": "built", "6": "built", "7": "built",
-               "8": "built", "9": "built"}
+               "8": "built", "9": "built", "10": "in_progress"}
 
 OPERATIONAL = (
-    "ifs", "globalgap", "document_control", "master_mapping", "registers", "calendar", "tasks",
+    "ifs", "globalgap", "document_control", "master_mapping", "registers", "calendar", "tasks", "work",
     "purchasing", "suppliers", "laboratory", "audits", "capa", "kpi", "annual_archive", "audit_pack",
 )
 
@@ -131,13 +133,14 @@ def default_actions(role_code: str, module_code: str) -> set[str]:
             return {"read"}
         return set()
     if role_code == "department_responsible":
-        if module_code in ("registers", "calendar", "tasks", "purchasing", "suppliers", "laboratory", "audits", "capa"):
+        if module_code in ("registers", "calendar", "tasks", "work", "purchasing", "suppliers", "laboratory", "audits",
+                           "capa"):
             return {"read", "create", "edit"}
         if module_code in ("dashboard", "ifs", "globalgap", "document_control", "master_mapping", "kpi", "annual_archive"):
             return {"read"}
         return set()
     if role_code == "operator":
-        if module_code == "tasks":
+        if module_code in ("tasks", "work"):
             return {"read", "create", "edit"}
         if module_code == "registers":
             return {"read", "create"}

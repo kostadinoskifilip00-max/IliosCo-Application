@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% set active_module = 'work' %}
+{% set is_open = item.status in ('open', 'in_progress', 'postponed') %}
+{% block title %}{{ item.public_no }} {{ item.title }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('work.index') }}">Налози и задачи</a> / {{ item.public_no }}</div>
+    <h1>{{ k.doc }} бр. {{ item.public_no }}</h1>
+    <p class="lead">{{ item.title }} · {% if item.urgency == 'urgent' %}<span class="badge crit">{{ urgency.urgent }}</span>{% else %}{{ urgency.regular }}{% endif %} · <span class="badge {{ status[item.status][1] }}">{{ status[item.status][0] }}</span></p>
+  </div>
+  <div class="actions"><a class="btn btn-secondary" href="{{ url_for('work.item_pdf', item_id=item.id) }}">Документ (PDF)</a></div>
+</div>
+{% if needs_files and not files and item.status != 'cancelled' %}<div class="callout">Недостасува документ (извештај, листа на присутни, сертификат). Без него задачата не може да се затвори.</div>{% endif %}
+{% if item.status_note %}<div class="callout neutral">{{ status[item.status][0] }}: {{ item.status_note }}</div>{% endif %}
+
+<div class="doc-layout">
+  <div class="stack">
+    <section class="panel">
+      <h2>Податоци</h2>
+      <dl class="facts">
+        <dt>Рок</dt><dd>{{ item.due_on|d }}{% if is_open and item.due_on < today %} <span class="badge warn">задоцнета</span>{% endif %}</dd>
+        <dt>Одговорен</dt><dd>{{ item.assignee_name or '—' }}</dd>
+        <dt>Отворил</dt><dd>{{ item.created_name }}, {{ item.created_at|dt }}</dd>
+        {% if item.parent_no %}<dt>Следен чекор од</dt><dd><a href="{{ url_for('work.detail', item_id=item.parent_id) }}">{{ item.parent_no }}</a></dd>{% endif %}
+        {% if item.updated_at %}<dt>Последна промена</dt><dd>{{ item.updated_name }}, {{ item.updated_at|dt }}</dd>{% endif %}
+        {% if item.closed_at %}<dt>{{ status[item.status][0] }}</dt><dd>{{ item.closed_name }}, {{ item.closed_at|dt }}</dd>{% endif %}
+        {% if item.note %}<dt>Белешка</dt><dd>{{ item.note }}</dd>{% endif %}
+      </dl>
+    </section>
+    {% if rec %}
+    <section class="panel">
+      <h2>{{ item.register_name }}, <a href="{{ url_for('registers.record', reg_id=item.register_id, rec_id=rec.id) }}">запис бр. {{ rec.entry_no }}</a></h2>
+      {% set vals = dict(rec.cells) %}
+      <table class="table record-fields"><tbody>{% for h in rec_headers %}<tr><th scope="row">{{ h }}</th><td>{{ vals.get(h, '') or '—' }}</td></tr>{% endfor %}</tbody></table>
+    </section>
+    {% endif %}
+    {% if children %}
+    <section class="panel">
+      <h2>Следни чекори</h2>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>Број</th><th>Што</th><th>Одговорен</th><th>Рок</th><th>Статус</th></tr></thead>
+        <tbody>{% for c in children %}<tr><td class="nowrap"><a href="{{ url_for('work.detail', item_id=c.id) }}">{{ c.public_no }}</a></td><td>{{ c.title }}</td><td>{{ c.assignee_name or '—' }}</td><td class="nowrap">{{ c.due_on|d }}</td><td><span class="badge {{ status[c.status][1] }}">{{ status[c.status][0] }}</span></td></tr>{% endfor %}</tbody>
+      </table></div>
+    </section>
+    {% endif %}
+  </div>
+  <div class="stack">
+    <section class="panel">
+      <h2>Документи</h2>
+      <ul class="file-list">
+        {% for f in files %}<li><a href="{{ url_for('work.file', item_id=item.id, file_id=f.id) }}">{{ f.file_name }}</a><div class="path">{{ f.full_name }}, {{ f.uploaded_at|dt }}</div></li>{% else %}<li class="muted">Нема прикачени документи.</li>{% endfor %}
+      </ul>
+      {% if item.status != 'cancelled' and can('work', 'create') %}
+      <form method="post" action="{{ url_for('work.add_files', item_id=item.id) }}" class="form" enctype="multipart/form-data">{{ csrf() }}
+        <div class="field"><label for="files">Прикачи уште</label><input type="file" id="files" name="files" multiple required></div>
+        <button class="btn btn-secondary" type="submit">Прикачи</button>
+      </form>
+      {% endif %}
+    </section>
+    {% if is_open and can('work', 'edit') %}
+    <section class="panel">
+      <h2>Статус</h2>
+      <form method="post" action="{{ url_for('work.set_status', item_id=item.id) }}" class="form">{{ csrf() }}
+        <div class="field"><label for="status">Нов статус</label><select id="status" name="status">{% for key, s in status.items() if key != item.status %}<option value="{{ key }}">{{ s[0] }}</option>{% endfor %}</select></div>
+        <div class="field"><label for="due_on">Нов рок (само за „Одложена“)</label><input type="date" id="due_on" name="due_on"></div>
+        <div class="field"><label for="note">Белешка или причина</label><textarea id="note" name="note" placeholder="Задолжително за „Одложена“ и „Откажана“"></textarea></div>
+        <button class="btn" type="submit">Зачувај статус</button>
+      </form>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
