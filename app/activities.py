@@ -566,9 +566,10 @@ def dashboard(can_restricted: bool) -> dict:
              (SELECT min(s.last_synced_at) FROM register_sources s JOIN registers r ON r.id = s.register_id
                WHERE r.mode = 'sync' AND (%(r)s OR NOT r.restricted)) AS registers_synced,
              (SELECT count(*) FROM register_records x JOIN registers r ON r.id = x.register_id
-               WHERE x.occurred_on IS NULL AND (%(r)s OR NOT r.restricted)) AS registers_nodate,
+               WHERE x.occurred_on IS NULL AND x.voided_at IS NULL AND (%(r)s OR NOT r.restricted)) AS registers_nodate,
              (SELECT count(*) FROM register_records x JOIN registers r ON r.id = x.register_id
-               WHERE r.closed_column IS NOT NULL AND x.closed_value IS NULL AND (%(r)s OR NOT r.restricted)) AS open_items
+               WHERE r.closed_column IS NOT NULL AND x.closed_value IS NULL AND x.voided_at IS NULL
+                 AND (%(r)s OR NOT r.restricted)) AS open_items
         """, p)
     out["realization"] = round(100 * out["due_done"] / out["due_all"]) if out["due_all"] else None
     return out

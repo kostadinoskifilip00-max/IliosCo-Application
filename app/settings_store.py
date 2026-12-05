@@ -30,6 +30,9 @@ DEFAULTS: dict = {
 }
 
 LABELS = {
+    "work.register.purchase_order": "Регистар за налози за набавки",
+    "work.register.training": "Регистар за обуки",
+    "work.register.internal_audit": "Регистар за интерни ревизии",
     "drive.root_folder_id": "Коренски фолдер (Google Drive)",
     "drive.master_mapping_file_id": "Master Mapping (датотека)",
     "mapping.sheet_title": "Master Mapping — таб",

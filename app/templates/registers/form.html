@@ -16,7 +16,7 @@
   <div class="form-row">
     <div class="field"><label for="standard">Стандард</label><select id="standard" name="standard">{% for k, v in standards.items() %}<option value="{{ k }}"{% if form.get('standard') == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
     <div class="field"><label for="mode">Режим</label><select id="mode" name="mode">{% for k, v in modes.items() %}<option value="{{ k }}"{% if form.get('mode') == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select>
-      <div class="help">Надворешен: само линк. Синхронизација: редовите се читаат од Drive, без промена на датотеката.</div></div>
+      <div class="help">Надворешен: само линк. Синхронизација: редовите се читаат од Drive, без промена на датотеката. Во апликацијата: регистарот се води само тука (нов регистар без Excel; постоечкиот од Drive се префрла со „Префрли во апликацијата“).</div></div>
   </div>
   <div class="form-row">
     <div class="field"><label for="date_column">Колона: датум на настанување</label><input type="text" id="date_column" name="date_column" value="{{ form.get('date_column') or '' }}">

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% set active_module = 'registers' %}
+{% set editable = reg.mode == 'app' and not rec.voided_at and not rec.period_id %}
+{% block title %}Запис бр. {{ rec.entry_no }}: {{ reg.name }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('registers.index') }}">Регистри</a> / <a href="{{ url_for('registers.detail', reg_id=reg.id) }}">{{ reg.name }}</a> / Запис бр. {{ rec.entry_no }}</div>
+    <h1>Запис бр. {{ rec.entry_no }}</h1>
+    <p class="lead">{{ reg.name }} · {{ ref }}{% if rec.occurred_on %} · {{ rec.occurred_on|d }}{% endif %}</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-secondary" href="{{ url_for('registers.record_pdf', reg_id=reg.id, rec_id=rec.id) }}">PDF</a>
+    {% if editable and can('registers', 'edit') %}<a class="btn" href="{{ url_for('registers.record_edit', reg_id=reg.id, rec_id=rec.id) }}">Измени</a>{% endif %}
+  </div>
+</div>
+{% if rec.voided_at %}<div class="callout"><strong>Поништен запис:</strong> {{ rec.void_reason }} ({{ rec.voided_name }}, {{ rec.voided_at|dt }})</div>{% endif %}
+{% if rec.period_label %}<div class="callout neutral">Записот е од затворениот период {{ rec.period_label }} и е заклучен.</div>{% endif %}
+
+<div class="doc-layout">
+  <section class="panel">
+    <h2>Податоци</h2>
+    <table class="table record-fields">
+      <tbody>{% for h in headers %}<tr><th scope="row">{{ h }}</th><td>{{ values.get(h, '') or '—' }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </section>
+  <div class="stack">
+    <section class="panel">
+      <h2>Потекло</h2>
+      <dl class="facts small">
+        {% if rec.created_at %}<dt>Внесено</dt><dd>{{ rec.created_name or '—' }}, {{ rec.created_at|dt }}</dd>{% endif %}
+        {% if rec.row_number is not none %}<dt>Од Excel</dt><dd>{{ rec.file_name }} / {{ rec.sheet_title }} / ред {{ rec.row_number }}</dd>{% endif %}
+        {% if rec.updated_at %}<dt>Последна измена</dt><dd>{{ rec.updated_name or '—' }}, {{ rec.updated_at|dt }}</dd>{% endif %}
+      </dl>
+    </section>
+    {% if history %}
+    <section class="panel">
+      <h2>Историја</h2>
+      <ol class="history">
+        {% for a in history %}<li><span class="muted small">{{ a.occurred_at|dt }} · {{ a.full_name or a.actor_label or 'систем' }}</span><div>{{ a.summary }}</div>
+          {% if a.before_data is mapping %}<div class="path">Пред: {% for k, v in a.before_data.items() %}{{ k }}: {{ v if v is not none else '—' }}{% if not loop.last %} · {% endif %}{% endfor %}</div>{% endif %}
+          {% if a.after_data is mapping %}<div class="path">Потоа: {% for k, v in a.after_data.items() %}{{ k }}: {{ v if v is not none else '—' }}{% if not loop.last %} · {% endif %}{% endfor %}</div>{% endif %}</li>{% endfor %}
+      </ol>
+    </section>
+    {% endif %}
+    {% if editable and can('registers', 'edit') %}
+    <section class="panel">
+      <h2>Поништи</h2>
+      <form method="post" action="{{ url_for('registers.record_void', reg_id=reg.id, rec_id=rec.id) }}" class="form" data-confirm="Да се поништи записот бр. {{ rec.entry_no }}?">{{ csrf() }}
+        <div class="field"><label for="reason">Причина</label><textarea id="reason" name="reason" required placeholder="на пр. внесен двапати"></textarea><div class="help">Записот не се брише: останува видлив, означен како поништен, со причината.</div></div>
+        <button class="btn btn-danger" type="submit">Поништи запис</button>
+      </form>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

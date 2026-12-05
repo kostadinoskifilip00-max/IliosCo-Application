@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% set active_module = 'registers' %}
+{% block title %}{{ 'Измени запис бр. ' ~ rec.entry_no if rec else 'Нов запис' }}: {{ reg.name }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('registers.index') }}">Регистри</a> / <a href="{{ url_for('registers.detail', reg_id=reg.id) }}">{{ reg.name }}</a> / {{ 'Запис бр. ' ~ rec.entry_no if rec else 'Нов запис' }}</div>
+    <h1>{{ 'Измени запис бр. ' ~ rec.entry_no if rec else 'Нов запис' }}</h1>
+    <p class="lead">{{ reg.name }}. Полињата означени со * се задолжителни.{% if rec %} Промената се запишува во Audit Trail, со вредностите пред и потоа.{% endif %}</p>
+  </div>
+</div>
+<section class="panel">
+  <form method="post" class="form">
+    {{ csrf() }}
+    {% for c in columns %}{% set key = 'c' ~ c.position %}
+    <div class="field">
+      <label for="{{ key }}">{{ c.name }}{% if c.required %} <span class="req" aria-hidden="true">*</span>{% endif %}</label>
+      {% if c.kind == 'date' %}
+      <input type="date" id="{{ key }}" name="{{ key }}" value="{{ values.get(key, '') }}"{% if c.required %} required{% endif %}>
+      {% elif c.kind == 'number' %}
+      <input type="text" id="{{ key }}" name="{{ key }}" inputmode="decimal" value="{{ values.get(key, '') }}"{% if c.required %} required{% endif %}>
+      {% elif c.kind == 'choice' %}
+      <input type="text" id="{{ key }}" name="{{ key }}" list="dl{{ c.position }}" value="{{ values.get(key, '') }}"{% if c.required %} required{% endif %}>
+      <datalist id="dl{{ c.position }}">{% for v in c.choices or [] %}<option value="{{ v }}">{% endfor %}</datalist>
+      {% else %}
+      <input type="text" id="{{ key }}" name="{{ key }}" value="{{ values.get(key, '') }}"{% if c.required %} required{% endif %}>
+      {% endif %}
+    </div>
+    {% endfor %}
+    <div class="form-actions">
+      <button class="btn" type="submit">{{ 'Зачувај ги измените' if rec else 'Зачувај запис' }}</button>
+      {% if not rec %}<button class="btn btn-secondary" type="submit" name="next" value="new">Зачувај и внеси нов</button>{% endif %}
+      <a class="btn btn-secondary" href="{{ url_for('registers.record', reg_id=reg.id, rec_id=rec.id) if rec else url_for('registers.detail', reg_id=reg.id) }}">Откажи</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

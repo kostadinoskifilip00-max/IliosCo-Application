@@ -19,7 +19,7 @@
 {% if i4.hidden %}<br>{{ i4.hidden }} ограничени регистри I4 не се прикажани (немате право).{% endif %}
 {% if i4.rows is none %}<br>Проверката на I4 не е можна: {% if not i4.reg %}регистарот I4 не е во каталогот{% else %}„{{ i4.reg.name }}“ не е синхронизиран со избрана колона за датум (Регистри){% endif %}.
 {% elif i4.rows %}<br><strong>Внесено во I4 по преминот: {{ i4.rows|length }} редови</strong> — внесете ги во апликацијата:
-<ul>{% for r in i4.rows[:50] %}<li>{{ r.occurred_on|d }} · {{ r.register }} · {{ r.sheet_title }}, ред {{ r.row_number }}</li>{% endfor %}</ul>{% if i4.rows|length > 50 %}… и уште {{ i4.rows|length - 50 }}.{% endif %}
+<ul>{% for r in i4.rows[:50] %}<li>{{ r.occurred_on|d }} · {{ r.register }} · {% if r.row_number is not none %}{{ r.sheet_title }}, ред {{ r.row_number }}{% else %}запис бр. {{ r.entry_no }}{% endif %}</li>{% endfor %}</ul>{% if i4.rows|length > 50 %}… и уште {{ i4.rows|length - 50 }}.{% endif %}
 {% else %}<br>Во I4 нема редови внесени по преминот.{% endif %}</div>
 {% if n_warnings %}<p><a class="badge crit" href="{{ url_for('lab.warnings') }}">{{ n_warnings|n }} резултати надвор од критериум</a></p>{% endif %}
 <form class="filters" method="get">

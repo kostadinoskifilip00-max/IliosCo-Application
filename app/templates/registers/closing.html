@@ -16,7 +16,7 @@
   <thead><tr><th>Регистар</th><th>Записи во периодот</th><th>Без датум</th><th>Датум во иднина</th><th>Отворени ставки</th>{% if report.standard == 'globalgap' %}<th>Надвор од сезона</th>{% endif %}<th>Несинхронизирани извори</th></tr></thead>
   <tbody>
   {% for r in report.registers %}
-    {% if r.mode == 'sync' %}
+    {% if r.mode in ('sync', 'app') %}
     <tr><td>{{ r.name }}</td><td>{{ r.rows|n }}</td>
       <td>{% if r.no_date %}<span class="badge warn">{{ r.no_date|n }}</span>{% else %}0{% endif %}</td>
       <td>{% if r.future %}<span class="badge warn">{{ r.future|n }}</span>{% else %}0{% endif %}</td>

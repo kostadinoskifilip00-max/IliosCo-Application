@@ -42,6 +42,8 @@
       {% if g.user %}
       {%- set name_parts = (g.user.full_name or g.user.email).split() -%}
       <div class="appbar-user">
+        {% if can('work', 'create') %}<a class="btn btn-small btn-new" href="{{ url_for('work.choose') }}">+ Задача</a>{% endif %}
+        {%- set mw = my_work() %}{% if mw and mw.total %}<a class="badge crit" href="{{ url_for('work.index', tab='mine') }}" title="Итни: {{ mw.urgent }}, задоцнети: {{ mw.overdue }}">{{ mw.total }} итни / задоцнети</a>{% endif %}
         {%- set al = my_alerts() %}{% if al and al.total %}<a class="badge {{ 'crit' if al.overdue else 'warn' }}" href="{{ url_for('activities.task_center') }}" title="Задачи: задоцнети {{ al.overdue }}, во следните 7 дена {{ al.soon }}">{{ al.total }} задачи</a>{% endif %}
         <span class="avatar" aria-hidden="true">{{ (name_parts[0][:1] ~ (name_parts[1][:1] if name_parts|length > 1 else ''))|upper }}</span>
         <span class="who"><strong>{{ g.user.full_name }}</strong><span>{{ g.user.email }}</span></span>

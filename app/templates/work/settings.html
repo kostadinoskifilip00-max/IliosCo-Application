@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf %}
+{% set active_module = 'work' %}
+{% block title %}Поставки за задачи{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="{{ url_for('work.index') }}">Налози и задачи</a> / Поставки</div>
+    <h1>Поставки за задачи</h1>
+    <p class="lead">За секој вид изберете регистар што се води во апликацијата. Формата за новата задача ги нуди колоните на регистарот, а апликацијата ги пополнува „Број“, „Итност“ и „Статус“ (ги додава ако ги нема).</p>
+  </div>
+</div>
+{% if not regs %}<div class="callout">Нема регистар во апликацијата. Префрлете постоечки регистар од Excel или <a href="{{ url_for('registers.new') }}">создадете нов</a> (режим „Во апликацијата“).</div>{% endif %}
+<section class="panel">
+  <form method="post" class="form">{{ csrf() }}
+    {% for kind in register_kinds %}
+    <div class="field"><label for="{{ kind }}">{{ kinds[kind].label }}</label>
+      <select id="{{ kind }}" name="{{ kind }}"><option value="">Не е поставен</option>
+        {% for r in regs %}<option value="{{ r.id }}"{% if current[kind] and current[kind].id == r.id %} selected{% endif %}>{{ r.name }} ({{ standards[r.standard] }})</option>{% endfor %}
+      </select></div>
+    {% endfor %}
+    <div class="form-actions"><button class="btn" type="submit">Зачувај</button></div>
+  </form>
+</section>
+{% endblock %}

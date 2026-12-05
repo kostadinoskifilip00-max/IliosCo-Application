@@ -74,15 +74,20 @@ def records() -> dict[str, list[dict]]:
     """GG записите по улога; секој ред: полиња по нормализирано име на колона + потекло."""
     out = defaultdict(list)
     for r in db.fetch_all(
-            """SELECT x.cells, x.occurred_on, x.sheet_title, x.row_number, s.file_name, g.name AS register
-                 FROM register_records x JOIN register_sources s ON s.id = x.source_id
+            """SELECT x.cells, x.occurred_on, x.sheet_title, x.row_number, x.entry_no,
+                      COALESCE(s.file_name, s0.file_name, '') AS file_name, g.name AS register
+                 FROM register_records x LEFT JOIN register_sources s ON s.id = x.source_id
                  JOIN registers g ON g.id = x.register_id
-                WHERE g.standard = 'globalgap' AND NOT g.restricted ORDER BY x.occurred_on NULLS LAST, x.id"""):
-        role = "products" if "листа на препарати" in _n(r["file_name"]) else ROLES.get(_n(r["sheet_title"]))
+                 LEFT JOIN LATERAL (SELECT file_name FROM register_sources WHERE register_id = g.id
+                                     ORDER BY id LIMIT 1) s0 ON true
+                WHERE g.standard = 'globalgap' AND NOT g.restricted AND x.voided_at IS NULL
+                ORDER BY x.occurred_on NULLS LAST, x.id"""):
+        role = "products" if "листа на препарати" in _n(r["file_name"]) else ROLES.get(_n(r["sheet_title"] or ""))
         if role:
             f = {_n(h): v for h, v in r["cells"]}
             # Со датотеката: трите копии на G1–G4 се различни записи (одговор 4) и не смеат да се спојат.
-            f["_ref"] = f"{r['register']}, {r['file_name']}, „{r['sheet_title'].strip()}“ ред {r['row_number']}"
+            f["_ref"] = (f"{r['register']}, {r['file_name']}, „{r['sheet_title'].strip()}“ ред {r['row_number']}"
+                         if r["row_number"] is not None else f"{r['register']}, запис бр. {r['entry_no']}")
             f["_date"] = r["occurred_on"]
             f["_file"] = r["file_name"]
             out[role].append(f)
