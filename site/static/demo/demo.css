@@ -22,7 +22,7 @@
 }
 @media print { .demo-ribbon, .demo-toast { display: none !important; } }
 .demo-chip {
-  display: inline-flex; align-items: center; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 0.3em; white-space: nowrap;
   padding: 6px 12px; border-radius: 999px;
   background: var(--surface-3, #edf1ea); color: var(--ink-2, #3a4a40);
   border: 1px solid var(--line-strong, #c9d3c3); font-size: 13px;
