@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="mk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I1 Регистар за набавки — ILIOS стандарди</title>
+  <link rel="icon" type="image/png" href="static/img/favicon.png">
+  <link rel="apple-touch-icon" href="static/img/apple-touch-icon.png">
+  <link rel="preload" href="static/fonts/FiraSans-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="static/css/app.css">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="csrf-token" content="b64deca1ebc40ae4f469f81e1f6567dc37682927f18459ee8816017a095156f4">
+<meta name="demo-path" content="/registers/1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="static/demo/demo.css">
+</head>
+<body>
+
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="kontrolna-tabla.html">
+      <img src="static/img/ilios-symbol.png" alt="" width="46" height="38">
+      <span class="brand-name">ILIOS стандарди<span class="brand-sub">IFS Food v8 и GlobalG.A.P.</span></span>
+    </a>
+    <nav class="nav" aria-label="Модули">
+      
+      <div class="nav-group">
+        <div class="nav-group-label">Преглед</div>
+        
+          
+          <a href="kontrolna-tabla.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="nav-text">Контролна табла</span></a>
+          
+        
+      </div>
+      
+      <div class="nav-group">
+        <div class="nav-group-label">Стандарди</div>
+        
+          
+          <a href="m-ifs.html" class="planned" title="Не е изграден; фаза 2–8"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span class="nav-text">IFS Food v8</span><span class="phase-tag">Ф2–8</span></a>
+          
+        
+          
+          <a href="globalgap.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13C12 8 8 5 3 5c0 5 4 8 9 8zM12 13c0-4 3-7 8-7 0 4-3 7-8 7z"/></svg><span class="nav-text">GlobalG.A.P.</span></a>
+          
+        
+      </div>
+      
+      <div class="nav-group">
+        <div class="nav-group-label">Документи и регистри</div>
+        
+          
+          <a href="documents.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="nav-text">Контрола на документи</span></a>
+          
+        
+          
+          <a href="documents-master-mapping.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M10 4v16"/></svg><span class="nav-text">Master Mapping</span></a>
+          
+        
+          
+          <a href="registers.html" class="active" aria-current="page"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg><span class="nav-text">Регистри</span></a>
+          
+        
+      </div>
+      
+      <div class="nav-group">
+        <div class="nav-group-label">Оперативни процеси</div>
+        
+          
+          <a href="calendar.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="nav-text">Календар и активности</span></a>
+          
+        
+          
+          <a href="tasks.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/></svg><span class="nav-text">Центар за задачи</span></a>
+          
+        
+          
+          <a href="work.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM12 10v6M9 13h6"/></svg><span class="nav-text">Налози и задачи</span></a>
+          
+        
+          
+          <a href="purchasing.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span class="nav-text">Набавки и прием</span></a>
+          
+        
+          
+          <a href="purchasing-suppliers.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg><span class="nav-text">Добавувачи</span></a>
+          
+        
+          
+          <a href="laboratory.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg><span class="nav-text">Лабораторија</span></a>
+          
+        
+      </div>
+      
+      <div class="nav-group">
+        <div class="nav-group-label">Квалитет</div>
+        
+          
+          <a href="audits.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 12l2 2 4-4"/></svg><span class="nav-text">Интерни контроли и аудити</span></a>
+          
+        
+          
+          <a href="audits-capa.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></svg><span class="nav-text">Неусогласености и CAPA</span></a>
+          
+        
+      </div>
+      
+      <div class="nav-group">
+        <div class="nav-group-label">Анализа и аудит</div>
+        
+          
+          <a href="kpi.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/></svg><span class="nav-text">KPI и аналитика</span></a>
+          
+        
+          
+          <a href="registers-archive.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></svg><span class="nav-text">Годишна архива</span></a>
+          
+        
+          
+          <a href="kpi-pack.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg><span class="nav-text">Audit Pack</span></a>
+          
+        
+      </div>
+      
+      <div class="nav-group">
+        <div class="nav-group-label">Администрација</div>
+        
+          
+          <a href="integration.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg><span class="nav-text">Интеграција (Discovery)</span></a>
+          
+        
+          
+          <a href="admin-users.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a5.5 5.5 0 0 1 3.5 6"/></svg><span class="nav-text">Корисници и одговорности</span></a>
+          
+        
+          
+          <a href="admin-audit.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span class="nav-text">Audit Trail</span></a>
+          
+        
+          
+          <a href="admin-settings.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="nav-text">Поставки и администрација</span></a>
+          
+        
+      </div>
+      
+    </nav>
+  </aside>
+  <div class="main-col">
+    <header class="appbar">
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Мени</span></button>
+      <a class="appbar-brand" href="kontrolna-tabla.html"><img src="static/img/ilios-symbol.png" alt="" width="36" height="30"><strong>ILIOS стандарди</strong></a>
+      <span class="demo-chip" role="note"><b>Демо<span class="demo-mid"> верзија</span></b><span class="demo-long"> · примерни податоци, промените не се зачувуваат</span></span>
+      <div class="appbar-user">
+        <a class="btn btn-small btn-new" href="work-new.html">+ Задача</a><a class="badge crit" href="work--tab-mine.html" title="Итни: 2, задоцнети: 0">2 итни / задоцнети</a><a class="badge warn" href="tasks.html" title="Задачи: задоцнети 0, во следните 7 дена 5">5 задачи</a>
+        <span class="avatar" aria-hidden="true">МН</span>
+        <span class="who"><strong>Марија Николовска</strong><span>marija.nikolovska@ilios.mk</span></span>
+        <a class="icon-btn" href="password.html" title="Промени лозинка"><svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M16 7l2 2M14 9l2 2"/></svg><span class="visually-hidden">Лозинка</span></a>
+        <form method="post" action="#" data-demo-action="/logout" class="inline">
+          <input type="hidden" name="csrf_token" value="b64deca1ebc40ae4f469f81e1f6567dc37682927f18459ee8816017a095156f4">
+          <button type="submit" class="icon-btn" title="Одјава"><svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4"/></svg><span class="visually-hidden">Одјава</span></button>
+        </form>
+      </div>
+      
+    </header>
+    <main class="main" id="main">
+      <div class="content">
+        
+        
+        
+        
+<div class="page-head">
+  <div>
+    <div class="crumbs"><a href="registers.html">Регистри</a> / I1 Регистар за набавки</div>
+    <h1>I1 Регистар за набавки</h1>
+    <p class="lead">IFS Food v8 · Синхронизација</p>
+  </div>
+  <div class="actions">
+    
+    <form method="post" action="#" data-demo-action="/registers/sync"><input type="hidden" name="csrf_token" value="b64deca1ebc40ae4f469f81e1f6567dc37682927f18459ee8816017a095156f4"><input type="hidden" name="register" value="1"><button class="btn btn-secondary" type="submit">Синхронизирај</button></form>
+    
+    <a class="btn btn-secondary" href="registers-1-export-xlsx--year-current.xlsx">Извоз во Excel</a>
+    <a class="btn btn-secondary" href="registers-1-export-pdf--year-current.pdf" title="PDF до 2000 редови; за повеќе: Excel">PDF</a>
+    
+    <a class="btn btn-secondary" href="registers-1-move.html">Префрли во апликацијата</a>
+    <a class="btn btn-secondary" href="registers-1-edit.html">Измени</a>
+  </div>
+</div>
+
+
+
+
+
+
+
+<nav class="role-tabs" aria-label="Записи">
+  <a href="registers-1.html" class="active" aria-current="page">Записи</a>
+  <a href="registers-1--tab-nodate.html">Без датум 0</a>
+</nav>
+<form class="filters" method="get">
+  
+  <div class="field"><label for="year">Година</label><select id="year" name="year">
+    <option value="">Сите години</option>
+    <option value="current" selected>Тековна</option>
+    <option value="previous">Претходна</option>
+    <option value="2026">2026</option><option value="2025">2025</option>
+  </select></div>
+  <div class="field"><label for="from">Од</label><input type="date" id="from" name="from" value=""></div>
+  <div class="field"><label for="to">До</label><input type="date" id="to" name="to" value=""></div>
+  
+  
+  <div class="field grow"><label for="q">Барај</label><input type="search" id="q" name="q" value=""></div>
+  
+  <button class="btn btn-secondary" type="submit">Филтрирај</button>
+</form>
+<p class="muted small">28 записи. Колона за датум: Датум.</p>
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Датум</th><th>Извор</th><th>Датум</th><th>Добавувач</th><th>Производ/услуга</th><th>Количина</th><th>Датум на прием</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="nowrap">11.02.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / регистар на набавки - услуги / ред 4</td>
+        <td>11.02.2026</td><td>Пакомак ДООЕЛ</td><td>Картонски кутии</td><td>250</td><td>15.02.2026</td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">24.03.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / регистар на набавки - пакување / ред 6</td>
+        <td>24.03.2026</td><td>Хигиена Про ДОО</td><td>Средство за дезинфекција</td><td>50</td><td>25.03.2026</td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">08.04.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / Регистар на набавки - производство / ред 8</td>
+        <td>08.04.2026</td><td>Пакомак ДООЕЛ</td><td>Ракавици за еднократна употреба</td><td>250</td><td>09.04.2026</td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">29.04.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / Регистар на набавки - производство / ред 9</td>
+        <td>29.04.2026</td><td>Хигиена Про ДОО</td><td>Средство за дезинфекција</td><td>250</td><td>30.04.2026</td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">04.05.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / Регистар на набавки - производство / ред 10</td>
+        <td>04.05.2026</td><td>Хигиена Про ДОО</td><td>Семе спанаќ</td><td>20</td><td>06.05.2026</td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">16.05.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / регистар на набавки - услуги / ред 5</td>
+        <td>16.05.2026</td><td>Хигиена Про ДОО</td><td>Семе рукола</td><td>100</td><td>19.05.2026</td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">21.05.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / регистар на набавки - услуги / ред 6</td>
+        <td>21.05.2026</td><td>Пакомак ДООЕЛ</td><td>Семе спанаќ</td><td>50</td><td>24.05.2026</td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">21.05.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / Регистар на набавки - производство / ред 11</td>
+        <td>21.05.2026</td><td>Пакомак ДООЕЛ</td><td>Семе рукола</td><td>50</td><td>25.05.2026</td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">24.05.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / Регистар на набавки - производство / ред 12</td>
+        <td>24.05.2026</td><td>Семе Ко ДОО</td><td>Семе спанаќ</td><td>20</td><td>28.05.2026</td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">26.05.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / Регистар на набавки - производство / ред 13</td>
+        <td>26.05.2026</td><td>Агро Лаб ДООЕЛ</td><td>Семе рукола</td><td>50</td><td>30.05.2026</td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">08.06.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / регистар на набавки - пакување / ред 7</td>
+        <td>08.06.2026</td><td>Хигиена Про ДОО</td><td>Семе спанаќ</td><td>250</td><td>11.06.2026</td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">16.06.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / Регистар на набавки - производство / ред 14</td>
+        <td>16.06.2026</td><td>Агро Лаб ДООЕЛ</td><td>Средство за дезинфекција</td><td>100</td><td>17.06.2026</td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">22.06.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / Регистар на набавки - производство / ред 15</td>
+        <td>22.06.2026</td><td>Агро Лаб ДООЕЛ</td><td>Семе спанаќ</td><td>50</td><td>25.06.2026</td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">04.07.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / регистар на набавки - пакување / ред 8</td>
+        <td>04.07.2026</td><td>Пакомак ДООЕЛ</td><td>Семе спанаќ</td><td>250</td><td>06.07.2026</td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">16.07.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / Регистар на набавки - производство / ред 16</td>
+        <td>16.07.2026</td><td>Агро Лаб ДООЕЛ</td><td>Кеси за пакување 150 g</td><td>100</td><td>20.07.2026</td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">29.07.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / регистар на набавки - услуги / ред 7</td>
+        <td>29.07.2026</td><td>Агро Плус ДООЕЛ</td><td>Ракавици за еднократна употреба</td><td>100</td><td>01.08.2026</td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">29.07.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / регистар на набавки - пакување / ред 9</td>
+        <td>29.07.2026</td><td>Агро Плус ДООЕЛ</td><td>Картонски кутии</td><td>50</td><td>01.08.2026</td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">10.08.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / Регистар на набавки - производство / ред 17</td>
+        <td>10.08.2026</td><td>Семе Ко ДОО</td><td>Средство за дезинфекција</td><td>250</td><td>12.08.2026</td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">14.08.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / регистар на набавки - пакување / ред 10</td>
+        <td>14.08.2026</td><td>Агро Плус ДООЕЛ</td><td>Семе спанаќ</td><td>100</td><td></td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">27.08.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / Регистар на набавки - производство / ред 18</td>
+        <td>27.08.2026</td><td>Агро Лаб ДООЕЛ</td><td>Картонски кутии</td><td>250</td><td>29.08.2026</td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">30.08.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / регистар на набавки - пакување / ред 11</td>
+        <td>30.08.2026</td><td>Агро Плус ДООЕЛ</td><td>Ракавици за еднократна употреба</td><td>50</td><td>01.09.2026</td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">03.09.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / Регистар на набавки - производство / ред 19</td>
+        <td>03.09.2026</td><td>Агро Плус ДООЕЛ</td><td>Етикети</td><td>20</td><td></td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">28.09.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / Регистар на набавки - производство / ред 20</td>
+        <td>28.09.2026</td><td>Пакомак ДООЕЛ</td><td>Ракавици за еднократна употреба</td><td>20</td><td></td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">18.10.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / Регистар на набавки - производство / ред 21</td>
+        <td>18.10.2026</td><td>Хигиена Про ДОО</td><td>Ракавици за еднократна употреба</td><td>100</td><td></td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">24.10.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / Регистар на набавки - производство / ред 22</td>
+        <td>24.10.2026</td><td>Хигиена Про ДОО</td><td>Семе спанаќ</td><td>50</td><td>25.10.2026</td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">15.11.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / регистар на набавки - услуги / ред 8</td>
+        <td>15.11.2026</td><td>Хигиена Про ДОО</td><td>Семе спанаќ</td><td>20</td><td>16.11.2026</td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">27.11.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / регистар на набавки - услуги / ред 9</td>
+        <td>27.11.2026</td><td>Хигиена Про ДОО</td><td>Средство за дезинфекција</td><td>250</td><td>01.12.2026</td>
+      </tr>
+    
+      <tr>
+        <td class="nowrap">29.11.2026
+          
+          
+          
+          </td>
+        <td class="path">Регистар за набавки / Регистар на набавки - производство / ред 23</td>
+        <td>29.11.2026</td><td>Хигиена Про ДОО</td><td>Ракавици за еднократна употреба</td><td>250</td><td>01.12.2026</td>
+      </tr>
+    
+    </tbody>
+  </table>
+</div>
+
+
+
+
+
+<section class="panel">
+<h2>Извори во Google Drive</h2>
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Датотека</th><th>Таб</th><th>Ред со заглавија</th><th>Последна синхронизација</th></tr></thead>
+    <tbody>
+    
+      <tr><td>Регистар за набавки<div class="path">/ILIOS Документација/IFS Food v.8/02_Имплементација/01_Регистри/NAB_DOB_OSLPRO/Регистар за набавки</div></td>
+        <td>регистар на набавки - услуги</td>
+        
+        <td>1</td>
+        <td>10.12.2026 03:31, 8 редови
+          </td>
+        </tr>
+    
+      <tr><td>Регистар за набавки<div class="path">/ILIOS Документација/IFS Food v.8/02_Имплементација/01_Регистри/NAB_DOB_OSLPRO/Регистар за набавки</div></td>
+        <td>Регистар на набавки - производство</td>
+        
+        <td>1</td>
+        <td>10.12.2026 03:31, 22 редови
+          </td>
+        </tr>
+    
+      <tr><td>Регистар за набавки<div class="path">/ILIOS Документација/IFS Food v.8/02_Имплементација/01_Регистри/NAB_DOB_OSLPRO/Регистар за набавки</div></td>
+        <td>регистар на набавки - пакување</td>
+        
+        <td>1</td>
+        <td>10.12.2026 03:31, 10 редови
+          </td>
+        </tr>
+    
+    </tbody>
+  </table>
+</div>
+</section>
+
+
+<form method="post" action="#" data-demo-action="/registers/1/sources" class="form"><input type="hidden" name="csrf_token" value="b64deca1ebc40ae4f469f81e1f6567dc37682927f18459ee8816017a095156f4">
+  <h3>Додај извор</h3>
+  <div class="form-row">
+    <div class="field grow"><label for="drive">Линк до табелата (Google Sheet или .xlsx)</label><input type="text" id="drive" name="drive" required></div>
+    <div class="field"><label for="sheet_title">Таб</label><input type="text" id="sheet_title" name="sheet_title"><div class="help">Празно = сите табови со истото заглавие.</div></div>
+    <div class="field"><label for="header_row">Ред со заглавија</label><input type="number" id="header_row" name="header_row" min="1" max="100"></div>
+  </div>
+  <button class="btn btn-secondary" type="submit">Додај извор</button>
+</form>
+
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="static/js/app.js"></script>
+<script src="static/demo/routes.js"></script>
+<script src="static/demo/demo.js"></script>
+</body>
+</html>

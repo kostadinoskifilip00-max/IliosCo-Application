@@ -1,0 +1,1183 @@
+<!doctype html>
+<html lang="mk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audit Trail — ILIOS стандарди</title>
+  <link rel="icon" type="image/png" href="static/img/favicon.png">
+  <link rel="apple-touch-icon" href="static/img/apple-touch-icon.png">
+  <link rel="preload" href="static/fonts/FiraSans-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="static/css/app.css">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="csrf-token" content="b64deca1ebc40ae4f469f81e1f6567dc37682927f18459ee8816017a095156f4">
+<meta name="demo-path" content="/admin/audit">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="static/demo/demo.css">
+</head>
+<body>
+
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="kontrolna-tabla.html">
+      <img src="static/img/ilios-symbol.png" alt="" width="46" height="38">
+      <span class="brand-name">ILIOS стандарди<span class="brand-sub">IFS Food v8 и GlobalG.A.P.</span></span>
+    </a>
+    <nav class="nav" aria-label="Модули">
+      
+      <div class="nav-group">
+        <div class="nav-group-label">Преглед</div>
+        
+          
+          <a href="kontrolna-tabla.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="nav-text">Контролна табла</span></a>
+          
+        
+      </div>
+      
+      <div class="nav-group">
+        <div class="nav-group-label">Стандарди</div>
+        
+          
+          <a href="m-ifs.html" class="planned" title="Не е изграден; фаза 2–8"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span class="nav-text">IFS Food v8</span><span class="phase-tag">Ф2–8</span></a>
+          
+        
+          
+          <a href="globalgap.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13C12 8 8 5 3 5c0 5 4 8 9 8zM12 13c0-4 3-7 8-7 0 4-3 7-8 7z"/></svg><span class="nav-text">GlobalG.A.P.</span></a>
+          
+        
+      </div>
+      
+      <div class="nav-group">
+        <div class="nav-group-label">Документи и регистри</div>
+        
+          
+          <a href="documents.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="nav-text">Контрола на документи</span></a>
+          
+        
+          
+          <a href="documents-master-mapping.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M10 4v16"/></svg><span class="nav-text">Master Mapping</span></a>
+          
+        
+          
+          <a href="registers.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg><span class="nav-text">Регистри</span></a>
+          
+        
+      </div>
+      
+      <div class="nav-group">
+        <div class="nav-group-label">Оперативни процеси</div>
+        
+          
+          <a href="calendar.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="nav-text">Календар и активности</span></a>
+          
+        
+          
+          <a href="tasks.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/></svg><span class="nav-text">Центар за задачи</span></a>
+          
+        
+          
+          <a href="work.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM12 10v6M9 13h6"/></svg><span class="nav-text">Налози и задачи</span></a>
+          
+        
+          
+          <a href="purchasing.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span class="nav-text">Набавки и прием</span></a>
+          
+        
+          
+          <a href="purchasing-suppliers.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg><span class="nav-text">Добавувачи</span></a>
+          
+        
+          
+          <a href="laboratory.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg><span class="nav-text">Лабораторија</span></a>
+          
+        
+      </div>
+      
+      <div class="nav-group">
+        <div class="nav-group-label">Квалитет</div>
+        
+          
+          <a href="audits.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 12l2 2 4-4"/></svg><span class="nav-text">Интерни контроли и аудити</span></a>
+          
+        
+          
+          <a href="audits-capa.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></svg><span class="nav-text">Неусогласености и CAPA</span></a>
+          
+        
+      </div>
+      
+      <div class="nav-group">
+        <div class="nav-group-label">Анализа и аудит</div>
+        
+          
+          <a href="kpi.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/></svg><span class="nav-text">KPI и аналитика</span></a>
+          
+        
+          
+          <a href="registers-archive.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></svg><span class="nav-text">Годишна архива</span></a>
+          
+        
+          
+          <a href="kpi-pack.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg><span class="nav-text">Audit Pack</span></a>
+          
+        
+      </div>
+      
+      <div class="nav-group">
+        <div class="nav-group-label">Администрација</div>
+        
+          
+          <a href="integration.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg><span class="nav-text">Интеграција (Discovery)</span></a>
+          
+        
+          
+          <a href="admin-users.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a5.5 5.5 0 0 1 3.5 6"/></svg><span class="nav-text">Корисници и одговорности</span></a>
+          
+        
+          
+          <a href="admin-audit.html" class="active" aria-current="page"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span class="nav-text">Audit Trail</span></a>
+          
+        
+          
+          <a href="admin-settings.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="nav-text">Поставки и администрација</span></a>
+          
+        
+      </div>
+      
+    </nav>
+  </aside>
+  <div class="main-col">
+    <header class="appbar">
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Мени</span></button>
+      <a class="appbar-brand" href="kontrolna-tabla.html"><img src="static/img/ilios-symbol.png" alt="" width="36" height="30"><strong>ILIOS стандарди</strong></a>
+      <span class="demo-chip" role="note"><b>Демо<span class="demo-mid"> верзија</span></b><span class="demo-long"> · примерни податоци, промените не се зачувуваат</span></span>
+      <div class="appbar-user">
+        <a class="btn btn-small btn-new" href="work-new.html">+ Задача</a><a class="badge crit" href="work--tab-mine.html" title="Итни: 2, задоцнети: 0">2 итни / задоцнети</a><a class="badge warn" href="tasks.html" title="Задачи: задоцнети 0, во следните 7 дена 5">5 задачи</a>
+        <span class="avatar" aria-hidden="true">МН</span>
+        <span class="who"><strong>Марија Николовска</strong><span>marija.nikolovska@ilios.mk</span></span>
+        <a class="icon-btn" href="password.html" title="Промени лозинка"><svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M16 7l2 2M14 9l2 2"/></svg><span class="visually-hidden">Лозинка</span></a>
+        <form method="post" action="#" data-demo-action="/logout" class="inline">
+          <input type="hidden" name="csrf_token" value="b64deca1ebc40ae4f469f81e1f6567dc37682927f18459ee8816017a095156f4">
+          <button type="submit" class="icon-btn" title="Одјава"><svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4"/></svg><span class="visually-hidden">Одјава</span></button>
+        </form>
+      </div>
+      
+    </header>
+    <main class="main" id="main">
+      <div class="content">
+        
+        
+        
+        
+<div class="page-head">
+  <div>
+    <h1>Audit Trail</h1>
+    <p class="lead">Секоја важна активност: кој, што, кога и од каде, со состојбата пред и потоа. Записите не може да се менуваат ни бришат, а секој е врзан со хаш за претходниот.</p>
+  </div>
+  <div class="actions">
+    <form method="post" action="#" data-demo-action="/admin/audit/verify"><input type="hidden" name="csrf_token" value="b64deca1ebc40ae4f469f81e1f6567dc37682927f18459ee8816017a095156f4"><button class="btn btn-secondary" type="submit">Провери интегритет</button></form>
+  </div>
+</div>
+<form method="get" class="filters">
+  <div class="field grow"><label for="q">Барај</label><input type="search" id="q" name="q" value=""></div>
+  <div class="field"><label for="action">Активност</label>
+    <select id="action" name="action"><option value="">Сите</option><option value="auth.login" >Најава</option><option value="auth.logout" >Одјава</option><option value="auth.login_failed" >Неуспешна најава</option><option value="auth.locked" >Привремено заклучена сметка</option><option value="auth.password_changed" >Променета лозинка</option><option value="user.created" >Нов корисник</option><option value="user.updated" >Изменет корисник</option><option value="user.deactivated" >Деактивиран корисник</option><option value="user.reactivated" >Повторно активиран корисник</option><option value="user.password_reset" >Ресетирана лозинка</option><option value="user.roles_changed" >Променети улоги</option><option value="responsibility.added" >Додадена одговорност</option><option value="responsibility.ended" >Завршена одговорност</option><option value="role.permissions_changed" >Променети дозволи</option><option value="settings.changed" >Променети поставки</option><option value="google.connection_tested" >Тест на конекција со Google</option><option value="discovery.started" >Започнат Discovery</option><option value="discovery.completed" >Завршен Discovery</option><option value="discovery.failed" >Неуспешен Discovery</option><option value="discovery.interrupted" >Прекинат Discovery</option><option value="discovery.approved" >Потврдена интеграција</option><option value="document.imported" >Документ преземен од Master Mapping</option><option value="document.created" >Нов документ</option><option value="document.version_created" >Нова верзија (нацрт)</option><option value="document.version_submitted" >Верзија поднесена на одобрување</option><option value="document.version_returned" >Верзија вратена со коментар</option><option value="document.version_cancelled" >Нацрт откажан</option><option value="document.version_activated" >Верзија одобрена и во сила</option><option value="document.withdrawn" >Документ повлечен</option><option value="document.frozen" >Замрзната копија зачувана</option><option value="master_mapping.exported" >Извоз на Master Mapping</option><option value="reconcile.completed" >Проверка на документите во сила со Drive</option><option value="reconcile.notice_opened" >Известување: документ во сила е сменет во Drive</option><option value="reconcile.notice_closed" >Затворено известување за промена во Drive</option><option value="reconcile.interrupted" >Прекината проверка на документите во сила</option><option value="register.created" >Нов регистар</option><option value="register.updated" >Изменет регистар</option><option value="register.source_added" >Додаден извор на регистар</option><option value="register.exported" >Извоз на регистар</option><option value="register.notice_opened" >Известување: промена на ред од затворен период</option><option value="register.notice_closed" >Затворено известување за регистар</option><option value="register.moved" >Регистар префрлен во апликацијата</option><option value="register.column_added" >Нова колона во регистар</option><option value="register.record_added" >Нов запис во регистар</option><option value="register.record_edited" >Изменет запис во регистар</option><option value="register.record_voided" >Поништен запис во регистар</option><option value="register.record_exported" >Запис од регистар извезен во PDF</option><option value="registers.synced" >Синхронизација на регистрите</option><option value="supplier_alias.added" >Додаден алијас на добавувач</option><option value="supplier_alias.removed" >Отстранет алијас на добавувач</option><option value="form_card.saved" >Картичка на формулар</option><option value="period.closed" >Годишно затворање (Архива Б)</option><option value="discovery.exported" >Извезен интеграциски извештај</option><option value="audit.verified" >Проверка на интегритет на Audit Trail</option><option value="system.bootstrap_admin" >Создаден почетен администратор</option><option value="system.migrated" >Применети миграции</option><option value="activity.proposed" >Предлози за активности од Master Mapping</option><option value="activity.confirmed" >Потврдена активност</option><option value="activity.deactivated" >Деактивирана активност</option><option value="activity.planned" >Создадени задачи од активностите</option><option value="task.opened" >Отворена задача на настан</option><option value="task.done" >Затворена задача со доказ</option><option value="lab.criterion_created" >Лабораторија: нов критериум (нацрт)</option><option value="lab.criterion_approved" >Лабораторија: одобрен критериум</option><option value="lab.criterion_retired" >Лабораторија: повлечен критериум</option><option value="lab.analysis_created" >Лабораторија: нова анализа</option><option value="lab.result_added" >Лабораторија: внесен резултат</option><option value="lab.result_deleted" >Лабораторија: избришан резултат пред потврдата</option><option value="lab.analysis_confirmed" >Лабораторија: потврдени резултати</option><option value="lab.exported" >Лабораторија: извоз во Excel</option><option value="audit.checklist_created" >Внесена чек-листа за интерна проверка</option><option value="audit.checklist_approved" >Одобрена чек-листа за интерна проверка</option><option value="audit.planned" >Планирана интерна проверка</option><option value="audit.answers_saved" >Одговори во интерна проверка</option><option value="audit.finding_opened" >Отворен наод од интерна проверка</option><option value="audit.finding_updated" >Изменет наод од интерна проверка</option><option value="audit.finding_closed" >Затворен наод по проверка на ефективност</option><option value="audit.finding_close_submitted" >Поднесено затворање на наод со финален документ</option><option value="audit.finding_close_returned" >Вратено затворање на наод</option><option value="mail.sent" >Испратена е-пошта</option><option value="mail.failed" >Неуспешно праќање е-пошта</option><option value="audit.completed" >Завршена интерна проверка</option><option value="audit.report_exported" >Извештај од интерна проверка во PDF</option><option value="audit.capa_registers_changed" >Променети регистри во прегледот на CAPA</option><option value="gg.plot_added" >Додадена парцела (GlobalG.A.P.)</option><option value="gg.plot_toggled" >Активирана/деактивирана парцела (GlobalG.A.P.)</option><option value="kpi.target_set" >Поставена цел за KPI</option><option value="kpi.method_confirmed" >Потврдена методологија за KPI</option><option value="kpi.exported" >Извоз на KPI</option><option value="audit_pack.built" >Подготвен Audit Pack</option></select></div>
+  <div class="field"><label for="actor">Корисник</label>
+    <select id="actor" name="actor"><option value="">Сите</option><option value="2" >Горан Трајковски</option><option value="5" >Дејан Ристовски</option><option value="3" >Елена Стојановска</option><option value="4" >Ивана Петрова</option><option value="1" >Марија Николовска</option><option value="7" >Надворешен ревизор</option><option value="6" >Сашко Илиевски</option></select></div>
+  <div class="field"><label for="from">Од</label><input type="date" id="from" name="from" value=""></div>
+  <div class="field"><label for="to">До</label><input type="date" id="to" name="to" value=""></div>
+  <div class="field"><button class="btn btn-secondary" type="submit">Филтрирај</button></div>
+</form>
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>#</th><th>Време</th><th>Корисник</th><th>Активност</th><th>Опис и промени</th><th>IP</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="num">309</td>
+        <td class="nowrap">10.12.2026 03:31:13</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Извоз на Master Mapping<div class="path">master_mapping</div></td>
+        <td class="break">Excel, 19 документи
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">308</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">систем</td>
+        <td>Создадени задачи од активностите<div class="path">activity_tasks</div></td>
+        <td class="break">Нови задачи: 0
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">307</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Поставена цел за KPI<div class="path">kpi #K11</div></td>
+        <td class="break">K11 IFS Food v8 2026: ≥ 90
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "code": "K11",
+ "direction": "min",
+ "standard": "ifs",
+ "target": "90",
+ "year": 2026
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">306</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Поставена цел за KPI<div class="path">kpi #K1</div></td>
+        <td class="break">K1 IFS Food v8 2026: ≥ 95
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "code": "K1",
+ "direction": "min",
+ "standard": "ifs",
+ "target": "95",
+ "year": 2026
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">305</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Додадена парцела (GlobalG.A.P.)<div class="path">gg_plot #3</div></td>
+        <td class="break">Оранжерии Југ / М2 / С3
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "location": "\u041e\u0440\u0430\u043d\u0436\u0435\u0440\u0438\u0438 \u0408\u0443\u0433",
+ "module": "\u041c2",
+ "sector": "\u04213",
+ "subsector": null
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">304</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Додадена парцела (GlobalG.A.P.)<div class="path">gg_plot #2</div></td>
+        <td class="break">Оранжерии Север / М1 / С2
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "location": "\u041e\u0440\u0430\u043d\u0436\u0435\u0440\u0438\u0438 \u0421\u0435\u0432\u0435\u0440",
+ "module": "\u041c1",
+ "sector": "\u04212",
+ "subsector": null
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">303</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Додадена парцела (GlobalG.A.P.)<div class="path">gg_plot #1</div></td>
+        <td class="break">Оранжерии Север / М1 / С1
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "location": "\u041e\u0440\u0430\u043d\u0436\u0435\u0440\u0438\u0438 \u0421\u0435\u0432\u0435\u0440",
+ "module": "\u041c1",
+ "sector": "\u04211",
+ "subsector": null
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">302</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Изменет наод од интерна проверка<div class="path">audit_finding #1</div></td>
+        <td class="break">
+          
+          <details><summary class="small">Пред и потоа</summary>
+            <pre class="diff">Пред: {
+ "due_date": "",
+ "evidence": "",
+ "nc_ref": "",
+ "responsible": ""
+}</pre>
+            <pre class="diff">Потоа: {
+ "due_date": "2026-12-30",
+ "evidence": "\u041b\u043e\u0442\u043e\u0442 \u0435 \u0437\u0430\u0434\u0440\u0436\u0430\u043d; \u043a\u0430\u0440\u0435\u043d\u0446\u0430\u0442\u0430 \u0441\u0435 \u043f\u0440\u043e\u0432\u0435\u0440\u0443\u0432\u0430 \u043f\u0440\u0435\u0434 \u0441\u0435\u043a\u043e\u0458\u0430 \u0431\u0435\u0440\u0431\u0430",
+ "nc_ref": "I5-26-014",
+ "responsible": "\u0413\u043e\u0440\u0430\u043d \u0422\u0440\u0430\u0458\u043a\u043e\u0432\u0441\u043a\u0438"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">301</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Одговори во интерна проверка<div class="path">audit #3</div></td>
+        <td class="break">Зачувани 6 одговори
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">300</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Отворен наод од интерна проверка<div class="path">audit_finding #IA-2026-003-01</div></td>
+        <td class="break">IA-2026-003-01 (Minor): Записите од хигиена не се чуваат на едно место
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">299</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Завршена интерна проверка<div class="path">audit #2</div></td>
+        <td class="break">Завршена: Магацин и прием
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">298</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Одговори во интерна проверка<div class="path">audit #2</div></td>
+        <td class="break">Зачувани 6 одговори
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">297</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Отворен наод од интерна проверка<div class="path">audit_finding #IA-2026-002-01</div></td>
+        <td class="break">IA-2026-002-01 (Minor): Два приеми без записник F-07 во октомври
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">296</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Завршена интерна проверка<div class="path">audit #1</div></td>
+        <td class="break">Завршена: Оранжерии
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">295</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Одговори во интерна проверка<div class="path">audit #1</div></td>
+        <td class="break">Зачувани 9 одговори
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">294</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Отворен наод од интерна проверка<div class="path">audit_finding #IA-2026-001-01</div></td>
+        <td class="break">IA-2026-001-01 (Major): Берба на С2 два дена пред истекот на каренцата
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">293</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Планирана интерна проверка<div class="path">audit #4</div></td>
+        <td class="break">Интерна проверка 2026-12: Хигиена
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "area": "\u0425\u0438\u0433\u0438\u0435\u043d\u0430",
+ "auditor": "3",
+ "checklist": "2",
+ "kind": "internal_audit",
+ "month": "12",
+ "standard": "ifs",
+ "year": "2026"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">292</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Планирана интерна проверка<div class="path">audit #3</div></td>
+        <td class="break">Интерна проверка 2026-11: Пакување
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "area": "\u041f\u0430\u043a\u0443\u0432\u0430\u045a\u0435",
+ "auditor": "4",
+ "checklist": "2",
+ "kind": "internal_audit",
+ "month": "11",
+ "standard": "ifs",
+ "year": "2026"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">291</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Планирана интерна проверка<div class="path">audit #2</div></td>
+        <td class="break">Интерна проверка 2026-06: Магацин и прием
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "area": "\u041c\u0430\u0433\u0430\u0446\u0438\u043d \u0438 \u043f\u0440\u0438\u0435\u043c",
+ "auditor": "3",
+ "checklist": "2",
+ "kind": "internal_audit",
+ "month": "6",
+ "standard": "ifs",
+ "year": "2026"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">290</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Планирана интерна проверка<div class="path">audit #1</div></td>
+        <td class="break">Интерна проверка 2026-03: Оранжерии
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "area": "\u041e\u0440\u0430\u043d\u0436\u0435\u0440\u0438\u0438",
+ "auditor": "4",
+ "checklist": "1",
+ "kind": "internal_audit",
+ "month": "3",
+ "standard": "globalgap",
+ "year": "2026"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">289</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Одобрена чек-листа за интерна проверка<div class="path">audit_checklist #2</div></td>
+        <td class="break">Одобрена чек-листа
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">288</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Внесена чек-листа за интерна проверка<div class="path">audit_checklist #2</div></td>
+        <td class="break">IFS Food v8 интерна проверка 2026: 6 прашања од „PR-08 Интерни проверки.pdf“
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "problems": 0
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">287</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Одобрена чек-листа за интерна проверка<div class="path">audit_checklist #1</div></td>
+        <td class="break">Одобрена чек-листа
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">286</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Внесена чек-листа за интерна проверка<div class="path">audit_checklist #1</div></td>
+        <td class="break">GlobalG.A.P. IFA v6 Smart 2026: 9 прашања од „Интерна проверка Глобал ГАП 2026.xlsx“
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "problems": 0
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">285</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Лабораторија: внесен резултат<div class="path">lab_analysis #19</div></td>
+        <td class="break">pH = 7,4 (Усогласено)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "conformity": "conforming",
+ "criterion_id": 2,
+ "parameter": "pH",
+ "result_id": 47,
+ "unit": "",
+ "value": "7,4"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">284</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Лабораторија: внесен резултат<div class="path">lab_analysis #19</div></td>
+        <td class="break">Нитрати = 36 mg/l (Усогласено)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "conformity": "conforming",
+ "criterion_id": 1,
+ "parameter": "\u041d\u0438\u0442\u0440\u0430\u0442\u0438",
+ "result_id": 46,
+ "unit": "mg/l",
+ "value": "36"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">283</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Лабораторија: нова анализа<div class="path">lab_analysis #19</div></td>
+        <td class="break">Вода, 06.12.2026, Акредитирана лабораторија А
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "category": "water",
+ "drive_file_id": null,
+ "laboratory": "\u0410\u043a\u0440\u0435\u0434\u0438\u0442\u0438\u0440\u0430\u043d\u0430 \u043b\u0430\u0431\u043e\u0440\u0430\u0442\u043e\u0440\u0438\u0458\u0430 \u0410",
+ "report_sha256": null,
+ "sampled_on": "2026-12-06"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">282</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Лабораторија: потврдени резултати<div class="path">lab_analysis #18</div></td>
+        <td class="break">Потврдени резултати: усогласени 0, неусогласени 0, неоценети 3
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "bad": 0,
+ "ok": 0,
+ "unrated": 3
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">281</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Лабораторија: внесен резултат<div class="path">lab_analysis #18</div></td>
+        <td class="break">Фосфор = 18 mg/100 g (Неоценето)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "conformity": null,
+ "criterion_id": null,
+ "parameter": "\u0424\u043e\u0441\u0444\u043e\u0440",
+ "result_id": 45,
+ "unit": "mg/100 g",
+ "value": "18"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">280</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Лабораторија: внесен резултат<div class="path">lab_analysis #18</div></td>
+        <td class="break">Органска материја = 2,9 % (Неоценето)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "conformity": null,
+ "criterion_id": null,
+ "parameter": "\u041e\u0440\u0433\u0430\u043d\u0441\u043a\u0430 \u043c\u0430\u0442\u0435\u0440\u0438\u0458\u0430",
+ "result_id": 44,
+ "unit": "%",
+ "value": "2,9"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">279</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Лабораторија: внесен резултат<div class="path">lab_analysis #18</div></td>
+        <td class="break">pH = 6,8 (Неоценето)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "conformity": null,
+ "criterion_id": null,
+ "parameter": "pH",
+ "result_id": 43,
+ "unit": "",
+ "value": "6,8"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">278</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Лабораторија: нова анализа<div class="path">lab_analysis #18</div></td>
+        <td class="break">Почва, 02.04.2026, Земјоделски институт
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "category": "soil",
+ "drive_file_id": null,
+ "laboratory": "\u0417\u0435\u043c\u0458\u043e\u0434\u0435\u043b\u0441\u043a\u0438 \u0438\u043d\u0441\u0442\u0438\u0442\u0443\u0442",
+ "report_sha256": null,
+ "sampled_on": "2026-04-02"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">277</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Лабораторија: потврдени резултати<div class="path">lab_analysis #17</div></td>
+        <td class="break">Потврдени резултати: усогласени 1, неусогласени 0, неоценети 0
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "bad": 0,
+ "ok": 1,
+ "unrated": 0
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">276</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Лабораторија: внесен резултат<div class="path">lab_analysis #17</div></td>
+        <td class="break">Вкупни аеробни бактерии = 35 cfu/cm² (Усогласено)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "conformity": "conforming",
+ "criterion_id": 6,
+ "parameter": "\u0412\u043a\u0443\u043f\u043d\u0438 \u0430\u0435\u0440\u043e\u0431\u043d\u0438 \u0431\u0430\u043a\u0442\u0435\u0440\u0438\u0438",
+ "result_id": 42,
+ "unit": "cfu/cm\u00b2",
+ "value": "35"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">275</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Лабораторија: нова анализа<div class="path">lab_analysis #17</div></td>
+        <td class="break">Брисеви и површински контроли, 23.09.2026, Интерна лабораторија
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "category": "swab",
+ "drive_file_id": null,
+ "laboratory": "\u0418\u043d\u0442\u0435\u0440\u043d\u0430 \u043b\u0430\u0431\u043e\u0440\u0430\u0442\u043e\u0440\u0438\u0458\u0430",
+ "report_sha256": null,
+ "sampled_on": "2026-09-23"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">274</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Лабораторија: потврдени резултати<div class="path">lab_analysis #16</div></td>
+        <td class="break">Потврдени резултати: усогласени 1, неусогласени 0, неоценети 1
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "bad": 0,
+ "ok": 1,
+ "unrated": 1
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">273</td>
+        <td class="nowrap">10.12.2026 03:31:12</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Лабораторија: внесен резултат<div class="path">lab_analysis #16</div></td>
+        <td class="break">Listeria monocytogenes = &lt;10 cfu/g (Неоценето)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "conformity": null,
+ "criterion_id": null,
+ "parameter": "Listeria monocytogenes",
+ "result_id": 41,
+ "unit": "cfu/g",
+ "value": "\u003c10"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">272</td>
+        <td class="nowrap">10.12.2026 03:31:11</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Лабораторија: внесен резултат<div class="path">lab_analysis #16</div></td>
+        <td class="break">Нитрати = 2900 mg/kg (Усогласено)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "conformity": "conforming",
+ "criterion_id": 4,
+ "parameter": "\u041d\u0438\u0442\u0440\u0430\u0442\u0438",
+ "result_id": 40,
+ "unit": "mg/kg",
+ "value": "2900"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">271</td>
+        <td class="nowrap">10.12.2026 03:31:11</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Лабораторија: нова анализа<div class="path">lab_analysis #16</div></td>
+        <td class="break">Финален производ, 16.09.2026, Акредитирана лабораторија Б
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "category": "final_product",
+ "drive_file_id": null,
+ "laboratory": "\u0410\u043a\u0440\u0435\u0434\u0438\u0442\u0438\u0440\u0430\u043d\u0430 \u043b\u0430\u0431\u043e\u0440\u0430\u0442\u043e\u0440\u0438\u0458\u0430 \u0411",
+ "report_sha256": null,
+ "sampled_on": "2026-09-16"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">270</td>
+        <td class="nowrap">10.12.2026 03:31:11</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Лабораторија: потврдени резултати<div class="path">lab_analysis #15</div></td>
+        <td class="break">Потврдени резултати: усогласени 1, неусогласени 0, неоценети 0
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "bad": 0,
+ "ok": 1,
+ "unrated": 0
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">269</td>
+        <td class="nowrap">10.12.2026 03:31:11</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Лабораторија: внесен резултат<div class="path">lab_analysis #15</div></td>
+        <td class="break">Вкупни аеробни бактерии = 12 cfu/cm² (Усогласено)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "conformity": "conforming",
+ "criterion_id": 6,
+ "parameter": "\u0412\u043a\u0443\u043f\u043d\u0438 \u0430\u0435\u0440\u043e\u0431\u043d\u0438 \u0431\u0430\u043a\u0442\u0435\u0440\u0438\u0438",
+ "result_id": 39,
+ "unit": "cfu/cm\u00b2",
+ "value": "12"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">268</td>
+        <td class="nowrap">10.12.2026 03:31:11</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Лабораторија: нова анализа<div class="path">lab_analysis #15</div></td>
+        <td class="break">Брисеви и површински контроли, 24.06.2026, Интерна лабораторија
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "category": "swab",
+ "drive_file_id": null,
+ "laboratory": "\u0418\u043d\u0442\u0435\u0440\u043d\u0430 \u043b\u0430\u0431\u043e\u0440\u0430\u0442\u043e\u0440\u0438\u0458\u0430",
+ "report_sha256": null,
+ "sampled_on": "2026-06-24"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">267</td>
+        <td class="nowrap">10.12.2026 03:31:11</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Лабораторија: потврдени резултати<div class="path">lab_analysis #14</div></td>
+        <td class="break">Потврдени резултати: усогласени 1, неусогласени 0, неоценети 1
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "bad": 0,
+ "ok": 1,
+ "unrated": 1
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">266</td>
+        <td class="nowrap">10.12.2026 03:31:11</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Лабораторија: внесен резултат<div class="path">lab_analysis #14</div></td>
+        <td class="break">Listeria monocytogenes = &lt;10 cfu/g (Неоценето)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "conformity": null,
+ "criterion_id": null,
+ "parameter": "Listeria monocytogenes",
+ "result_id": 38,
+ "unit": "cfu/g",
+ "value": "\u003c10"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">265</td>
+        <td class="nowrap">10.12.2026 03:31:11</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Лабораторија: внесен резултат<div class="path">lab_analysis #14</div></td>
+        <td class="break">Нитрати = 3400 mg/kg (Усогласено)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "conformity": "conforming",
+ "criterion_id": 4,
+ "parameter": "\u041d\u0438\u0442\u0440\u0430\u0442\u0438",
+ "result_id": 37,
+ "unit": "mg/kg",
+ "value": "3400"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">264</td>
+        <td class="nowrap">10.12.2026 03:31:11</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Лабораторија: нова анализа<div class="path">lab_analysis #14</div></td>
+        <td class="break">Финален производ, 17.06.2026, Акредитирана лабораторија Б
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "category": "final_product",
+ "drive_file_id": null,
+ "laboratory": "\u0410\u043a\u0440\u0435\u0434\u0438\u0442\u0438\u0440\u0430\u043d\u0430 \u043b\u0430\u0431\u043e\u0440\u0430\u0442\u043e\u0440\u0438\u0458\u0430 \u0411",
+ "report_sha256": null,
+ "sampled_on": "2026-06-17"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">263</td>
+        <td class="nowrap">10.12.2026 03:31:11</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Лабораторија: потврдени резултати<div class="path">lab_analysis #13</div></td>
+        <td class="break">Потврдени резултати: усогласени 1, неусогласени 0, неоценети 0
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "bad": 0,
+ "ok": 1,
+ "unrated": 0
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">262</td>
+        <td class="nowrap">10.12.2026 03:31:11</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Лабораторија: внесен резултат<div class="path">lab_analysis #13</div></td>
+        <td class="break">Вкупни аеробни бактерии = 12 cfu/cm² (Усогласено)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "conformity": "conforming",
+ "criterion_id": 6,
+ "parameter": "\u0412\u043a\u0443\u043f\u043d\u0438 \u0430\u0435\u0440\u043e\u0431\u043d\u0438 \u0431\u0430\u043a\u0442\u0435\u0440\u0438\u0438",
+ "result_id": 36,
+ "unit": "cfu/cm\u00b2",
+ "value": "12"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">261</td>
+        <td class="nowrap">10.12.2026 03:31:11</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Лабораторија: нова анализа<div class="path">lab_analysis #13</div></td>
+        <td class="break">Брисеви и површински контроли, 25.03.2026, Интерна лабораторија
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "category": "swab",
+ "drive_file_id": null,
+ "laboratory": "\u0418\u043d\u0442\u0435\u0440\u043d\u0430 \u043b\u0430\u0431\u043e\u0440\u0430\u0442\u043e\u0440\u0438\u0458\u0430",
+ "report_sha256": null,
+ "sampled_on": "2026-03-25"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">260</td>
+        <td class="nowrap">10.12.2026 03:31:11</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Лабораторија: потврдени резултати<div class="path">lab_analysis #12</div></td>
+        <td class="break">Потврдени резултати: усогласени 1, неусогласени 0, неоценети 1
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "bad": 0,
+ "ok": 1,
+ "unrated": 1
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+    </tbody>
+  </table>
+</div>
+
+<nav class="pager" aria-label="Страници">
+  
+  <span>Страница 1 од 7 (309 записи)</span>
+  <a class="btn btn-secondary btn-small" href="admin-audit--action-actor-from-page-2-q-to.html">Следна</a>
+</nav>
+
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="static/js/app.js"></script>
+<script src="static/demo/routes.js"></script>
+<script src="static/demo/demo.js"></script>
+</body>
+</html>

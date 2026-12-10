@@ -1,0 +1,33 @@
+/* Демо слој: ознака „Демо“ и кратки пораки наместо зачувување. */
+.demo-ribbon {
+  position: relative; display: table; margin: 12px auto 0; z-index: 5;
+  background: rgba(22, 35, 27, 0.86); color: #fff;
+  font: 500 13px/1.2 "Fira Sans", system-ui, sans-serif; letter-spacing: 0.01em;
+  padding: 8px 14px; border-radius: 999px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+.demo-toast {
+  position: fixed; left: 50%; bottom: 64px; z-index: 1001;
+  transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+  max-width: min(92vw, 520px); text-align: center;
+  background: var(--leaf-800, #24561a); color: #fff;
+  font: 500 15px/1.4 "Fira Sans", system-ui, sans-serif;
+  padding: 12px 18px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.demo-toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 640px) {
+  .demo-ribbon { font-size: 12px; padding: 6px 11px; }
+  .demo-toast { bottom: 56px; font-size: 14px; }
+}
+@media print { .demo-ribbon, .demo-toast { display: none !important; } }
+.demo-chip {
+  display: inline-flex; align-items: center; white-space: nowrap;
+  padding: 6px 12px; border-radius: 999px;
+  background: var(--surface-3, #edf1ea); color: var(--ink-2, #3a4a40);
+  border: 1px solid var(--line-strong, #c9d3c3); font-size: 13px;
+}
+.demo-chip b { font-weight: 600; color: var(--ink, #16231b); }
+@media (max-width: 1100px) { .demo-chip .demo-long { display: none; } }
+@media (max-width: 520px) { .demo-chip { padding: 4px 9px; font-size: 12px; } .demo-chip .demo-mid { display: none; } }
+@media print { .demo-chip { display: none !important; } }

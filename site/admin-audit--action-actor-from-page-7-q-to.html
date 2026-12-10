@@ -1,0 +1,1234 @@
+<!doctype html>
+<html lang="mk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audit Trail — ILIOS стандарди</title>
+  <link rel="icon" type="image/png" href="static/img/favicon.png">
+  <link rel="apple-touch-icon" href="static/img/apple-touch-icon.png">
+  <link rel="preload" href="static/fonts/FiraSans-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="static/css/app.css">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="csrf-token" content="b64deca1ebc40ae4f469f81e1f6567dc37682927f18459ee8816017a095156f4">
+<meta name="demo-path" content="/admin/audit">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="static/demo/demo.css">
+</head>
+<body>
+
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="kontrolna-tabla.html">
+      <img src="static/img/ilios-symbol.png" alt="" width="46" height="38">
+      <span class="brand-name">ILIOS стандарди<span class="brand-sub">IFS Food v8 и GlobalG.A.P.</span></span>
+    </a>
+    <nav class="nav" aria-label="Модули">
+      
+      <div class="nav-group">
+        <div class="nav-group-label">Преглед</div>
+        
+          
+          <a href="kontrolna-tabla.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="nav-text">Контролна табла</span></a>
+          
+        
+      </div>
+      
+      <div class="nav-group">
+        <div class="nav-group-label">Стандарди</div>
+        
+          
+          <a href="m-ifs.html" class="planned" title="Не е изграден; фаза 2–8"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span class="nav-text">IFS Food v8</span><span class="phase-tag">Ф2–8</span></a>
+          
+        
+          
+          <a href="globalgap.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13C12 8 8 5 3 5c0 5 4 8 9 8zM12 13c0-4 3-7 8-7 0 4-3 7-8 7z"/></svg><span class="nav-text">GlobalG.A.P.</span></a>
+          
+        
+      </div>
+      
+      <div class="nav-group">
+        <div class="nav-group-label">Документи и регистри</div>
+        
+          
+          <a href="documents.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span class="nav-text">Контрола на документи</span></a>
+          
+        
+          
+          <a href="documents-master-mapping.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M10 4v16"/></svg><span class="nav-text">Master Mapping</span></a>
+          
+        
+          
+          <a href="registers.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg><span class="nav-text">Регистри</span></a>
+          
+        
+      </div>
+      
+      <div class="nav-group">
+        <div class="nav-group-label">Оперативни процеси</div>
+        
+          
+          <a href="calendar.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="nav-text">Календар и активности</span></a>
+          
+        
+          
+          <a href="tasks.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/></svg><span class="nav-text">Центар за задачи</span></a>
+          
+        
+          
+          <a href="work.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM12 10v6M9 13h6"/></svg><span class="nav-text">Налози и задачи</span></a>
+          
+        
+          
+          <a href="purchasing.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span class="nav-text">Набавки и прием</span></a>
+          
+        
+          
+          <a href="purchasing-suppliers.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg><span class="nav-text">Добавувачи</span></a>
+          
+        
+          
+          <a href="laboratory.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg><span class="nav-text">Лабораторија</span></a>
+          
+        
+      </div>
+      
+      <div class="nav-group">
+        <div class="nav-group-label">Квалитет</div>
+        
+          
+          <a href="audits.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 12l2 2 4-4"/></svg><span class="nav-text">Интерни контроли и аудити</span></a>
+          
+        
+          
+          <a href="audits-capa.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></svg><span class="nav-text">Неусогласености и CAPA</span></a>
+          
+        
+      </div>
+      
+      <div class="nav-group">
+        <div class="nav-group-label">Анализа и аудит</div>
+        
+          
+          <a href="kpi.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/></svg><span class="nav-text">KPI и аналитика</span></a>
+          
+        
+          
+          <a href="registers-archive.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></svg><span class="nav-text">Годишна архива</span></a>
+          
+        
+          
+          <a href="kpi-pack.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg><span class="nav-text">Audit Pack</span></a>
+          
+        
+      </div>
+      
+      <div class="nav-group">
+        <div class="nav-group-label">Администрација</div>
+        
+          
+          <a href="integration.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg><span class="nav-text">Интеграција (Discovery)</span></a>
+          
+        
+          
+          <a href="admin-users.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a5.5 5.5 0 0 1 3.5 6"/></svg><span class="nav-text">Корисници и одговорности</span></a>
+          
+        
+          
+          <a href="admin-audit.html" class="active" aria-current="page"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span class="nav-text">Audit Trail</span></a>
+          
+        
+          
+          <a href="admin-settings.html"><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span class="nav-text">Поставки и администрација</span></a>
+          
+        
+      </div>
+      
+    </nav>
+  </aside>
+  <div class="main-col">
+    <header class="appbar">
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="sidebar"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Мени</span></button>
+      <a class="appbar-brand" href="kontrolna-tabla.html"><img src="static/img/ilios-symbol.png" alt="" width="36" height="30"><strong>ILIOS стандарди</strong></a>
+      <span class="demo-chip" role="note"><b>Демо<span class="demo-mid"> верзија</span></b><span class="demo-long"> · примерни податоци, промените не се зачувуваат</span></span>
+      <div class="appbar-user">
+        <a class="btn btn-small btn-new" href="work-new.html">+ Задача</a><a class="badge crit" href="work--tab-mine.html" title="Итни: 2, задоцнети: 0">2 итни / задоцнети</a><a class="badge warn" href="tasks.html" title="Задачи: задоцнети 0, во следните 7 дена 5">5 задачи</a>
+        <span class="avatar" aria-hidden="true">МН</span>
+        <span class="who"><strong>Марија Николовска</strong><span>marija.nikolovska@ilios.mk</span></span>
+        <a class="icon-btn" href="password.html" title="Промени лозинка"><svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M16 7l2 2M14 9l2 2"/></svg><span class="visually-hidden">Лозинка</span></a>
+        <form method="post" action="#" data-demo-action="/logout" class="inline">
+          <input type="hidden" name="csrf_token" value="b64deca1ebc40ae4f469f81e1f6567dc37682927f18459ee8816017a095156f4">
+          <button type="submit" class="icon-btn" title="Одјава"><svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4"/></svg><span class="visually-hidden">Одјава</span></button>
+        </form>
+      </div>
+      
+    </header>
+    <main class="main" id="main">
+      <div class="content">
+        
+        
+        
+        
+<div class="page-head">
+  <div>
+    <h1>Audit Trail</h1>
+    <p class="lead">Секоја важна активност: кој, што, кога и од каде, со состојбата пред и потоа. Записите не може да се менуваат ни бришат, а секој е врзан со хаш за претходниот.</p>
+  </div>
+  <div class="actions">
+    <form method="post" action="#" data-demo-action="/admin/audit/verify"><input type="hidden" name="csrf_token" value="b64deca1ebc40ae4f469f81e1f6567dc37682927f18459ee8816017a095156f4"><button class="btn btn-secondary" type="submit">Провери интегритет</button></form>
+  </div>
+</div>
+<form method="get" class="filters">
+  <div class="field grow"><label for="q">Барај</label><input type="search" id="q" name="q" value=""></div>
+  <div class="field"><label for="action">Активност</label>
+    <select id="action" name="action"><option value="">Сите</option><option value="auth.login" >Најава</option><option value="auth.logout" >Одјава</option><option value="auth.login_failed" >Неуспешна најава</option><option value="auth.locked" >Привремено заклучена сметка</option><option value="auth.password_changed" >Променета лозинка</option><option value="user.created" >Нов корисник</option><option value="user.updated" >Изменет корисник</option><option value="user.deactivated" >Деактивиран корисник</option><option value="user.reactivated" >Повторно активиран корисник</option><option value="user.password_reset" >Ресетирана лозинка</option><option value="user.roles_changed" >Променети улоги</option><option value="responsibility.added" >Додадена одговорност</option><option value="responsibility.ended" >Завршена одговорност</option><option value="role.permissions_changed" >Променети дозволи</option><option value="settings.changed" >Променети поставки</option><option value="google.connection_tested" >Тест на конекција со Google</option><option value="discovery.started" >Започнат Discovery</option><option value="discovery.completed" >Завршен Discovery</option><option value="discovery.failed" >Неуспешен Discovery</option><option value="discovery.interrupted" >Прекинат Discovery</option><option value="discovery.approved" >Потврдена интеграција</option><option value="document.imported" >Документ преземен од Master Mapping</option><option value="document.created" >Нов документ</option><option value="document.version_created" >Нова верзија (нацрт)</option><option value="document.version_submitted" >Верзија поднесена на одобрување</option><option value="document.version_returned" >Верзија вратена со коментар</option><option value="document.version_cancelled" >Нацрт откажан</option><option value="document.version_activated" >Верзија одобрена и во сила</option><option value="document.withdrawn" >Документ повлечен</option><option value="document.frozen" >Замрзната копија зачувана</option><option value="master_mapping.exported" >Извоз на Master Mapping</option><option value="reconcile.completed" >Проверка на документите во сила со Drive</option><option value="reconcile.notice_opened" >Известување: документ во сила е сменет во Drive</option><option value="reconcile.notice_closed" >Затворено известување за промена во Drive</option><option value="reconcile.interrupted" >Прекината проверка на документите во сила</option><option value="register.created" >Нов регистар</option><option value="register.updated" >Изменет регистар</option><option value="register.source_added" >Додаден извор на регистар</option><option value="register.exported" >Извоз на регистар</option><option value="register.notice_opened" >Известување: промена на ред од затворен период</option><option value="register.notice_closed" >Затворено известување за регистар</option><option value="register.moved" >Регистар префрлен во апликацијата</option><option value="register.column_added" >Нова колона во регистар</option><option value="register.record_added" >Нов запис во регистар</option><option value="register.record_edited" >Изменет запис во регистар</option><option value="register.record_voided" >Поништен запис во регистар</option><option value="register.record_exported" >Запис од регистар извезен во PDF</option><option value="registers.synced" >Синхронизација на регистрите</option><option value="supplier_alias.added" >Додаден алијас на добавувач</option><option value="supplier_alias.removed" >Отстранет алијас на добавувач</option><option value="form_card.saved" >Картичка на формулар</option><option value="period.closed" >Годишно затворање (Архива Б)</option><option value="discovery.exported" >Извезен интеграциски извештај</option><option value="audit.verified" >Проверка на интегритет на Audit Trail</option><option value="system.bootstrap_admin" >Создаден почетен администратор</option><option value="system.migrated" >Применети миграции</option><option value="activity.proposed" >Предлози за активности од Master Mapping</option><option value="activity.confirmed" >Потврдена активност</option><option value="activity.deactivated" >Деактивирана активност</option><option value="activity.planned" >Создадени задачи од активностите</option><option value="task.opened" >Отворена задача на настан</option><option value="task.done" >Затворена задача со доказ</option><option value="lab.criterion_created" >Лабораторија: нов критериум (нацрт)</option><option value="lab.criterion_approved" >Лабораторија: одобрен критериум</option><option value="lab.criterion_retired" >Лабораторија: повлечен критериум</option><option value="lab.analysis_created" >Лабораторија: нова анализа</option><option value="lab.result_added" >Лабораторија: внесен резултат</option><option value="lab.result_deleted" >Лабораторија: избришан резултат пред потврдата</option><option value="lab.analysis_confirmed" >Лабораторија: потврдени резултати</option><option value="lab.exported" >Лабораторија: извоз во Excel</option><option value="audit.checklist_created" >Внесена чек-листа за интерна проверка</option><option value="audit.checklist_approved" >Одобрена чек-листа за интерна проверка</option><option value="audit.planned" >Планирана интерна проверка</option><option value="audit.answers_saved" >Одговори во интерна проверка</option><option value="audit.finding_opened" >Отворен наод од интерна проверка</option><option value="audit.finding_updated" >Изменет наод од интерна проверка</option><option value="audit.finding_closed" >Затворен наод по проверка на ефективност</option><option value="audit.finding_close_submitted" >Поднесено затворање на наод со финален документ</option><option value="audit.finding_close_returned" >Вратено затворање на наод</option><option value="mail.sent" >Испратена е-пошта</option><option value="mail.failed" >Неуспешно праќање е-пошта</option><option value="audit.completed" >Завршена интерна проверка</option><option value="audit.report_exported" >Извештај од интерна проверка во PDF</option><option value="audit.capa_registers_changed" >Променети регистри во прегледот на CAPA</option><option value="gg.plot_added" >Додадена парцела (GlobalG.A.P.)</option><option value="gg.plot_toggled" >Активирана/деактивирана парцела (GlobalG.A.P.)</option><option value="kpi.target_set" >Поставена цел за KPI</option><option value="kpi.method_confirmed" >Потврдена методологија за KPI</option><option value="kpi.exported" >Извоз на KPI</option><option value="audit_pack.built" >Подготвен Audit Pack</option></select></div>
+  <div class="field"><label for="actor">Корисник</label>
+    <select id="actor" name="actor"><option value="">Сите</option><option value="2" >Горан Трајковски</option><option value="5" >Дејан Ристовски</option><option value="3" >Елена Стојановска</option><option value="4" >Ивана Петрова</option><option value="1" >Марија Николовска</option><option value="7" >Надворешен ревизор</option><option value="6" >Сашко Илиевски</option></select></div>
+  <div class="field"><label for="from">Од</label><input type="date" id="from" name="from" value=""></div>
+  <div class="field"><label for="to">До</label><input type="date" id="to" name="to" value=""></div>
+  <div class="field"><button class="btn btn-secondary" type="submit">Филтрирај</button></div>
+</form>
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>#</th><th>Време</th><th>Корисник</th><th>Активност</th><th>Опис и промени</th><th>IP</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td class="num">86</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">систем</td>
+        <td>Нов регистар<div class="path">register #14</div></td>
+        <td class="break">I15 Евиденција на средства за пакување (почетен каталог)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "date_column": "\u0414\u0430\u0442\u0443\u043c",
+ "mode": "sync",
+ "notes": [],
+ "sources": 1
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small"></td>
+      </tr>
+    
+      <tr>
+        <td class="num">85</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">систем</td>
+        <td>Нов регистар<div class="path">register #13</div></td>
+        <td class="break">I14 Регистар на контрола на чистење на опрема (почетен каталог)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "date_column": "\u0414\u0430\u0442\u0443\u043c",
+ "mode": "sync",
+ "notes": [],
+ "sources": 1
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small"></td>
+      </tr>
+    
+      <tr>
+        <td class="num">84</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">систем</td>
+        <td>Нов регистар<div class="path">register #12</div></td>
+        <td class="break">I13 Лична хигиена и заштитна опрема (почетен каталог)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "date_column": "\u0414\u0430\u0442\u0443\u043c",
+ "mode": "sync",
+ "notes": [],
+ "sources": 1
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small"></td>
+      </tr>
+    
+      <tr>
+        <td class="num">83</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">систем</td>
+        <td>Нов регистар<div class="path">register #11</div></td>
+        <td class="break">Ограничен регистар #11 (почетен каталог)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "date_column": "\u0414\u0430\u0442\u0443\u043c",
+ "mode": "sync",
+ "notes": [],
+ "sources": 1
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small"></td>
+      </tr>
+    
+      <tr>
+        <td class="num">82</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">систем</td>
+        <td>Нов регистар<div class="path">register #10</div></td>
+        <td class="break">I11 Одржување хигиена во заеднички простории (почетен каталог)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "date_column": "\u0414\u0430\u0442\u0443\u043c",
+ "mode": "sync",
+ "notes": [],
+ "sources": 1
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small"></td>
+      </tr>
+    
+      <tr>
+        <td class="num">81</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">систем</td>
+        <td>Нов регистар<div class="path">register #9</div></td>
+        <td class="break">I10 Дневна евиденција за чистење на машини и простории (почетен каталог)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "date_column": "\u0414\u0430\u0442\u0443\u043c",
+ "mode": "sync",
+ "notes": [],
+ "sources": 1
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small"></td>
+      </tr>
+    
+      <tr>
+        <td class="num">80</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">систем</td>
+        <td>Нов регистар<div class="path">register #8</div></td>
+        <td class="break">I30 Регистар на записници за девијации (почетен каталог)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "date_column": "\u0414\u0430\u0442\u0443\u043c",
+ "mode": "sync",
+ "notes": [],
+ "sources": 1
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small"></td>
+      </tr>
+    
+      <tr>
+        <td class="num">79</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">систем</td>
+        <td>Нов регистар<div class="path">register #7</div></td>
+        <td class="break">I29 Регистар на записи за неусогласеност, девијации, жалби и отповикување (почетен каталог)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "date_column": "\u0414\u0430\u0442\u0443\u043c",
+ "mode": "sync",
+ "notes": [],
+ "sources": 1
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small"></td>
+      </tr>
+    
+      <tr>
+        <td class="num">78</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">систем</td>
+        <td>Нов регистар<div class="path">register #6</div></td>
+        <td class="break">I6 Одлуки за ослободување на производ (почетен каталог)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "date_column": "\u0414\u0430\u0442\u0443\u043c",
+ "mode": "sync",
+ "notes": [],
+ "sources": 1
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small"></td>
+      </tr>
+    
+      <tr>
+        <td class="num">77</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">систем</td>
+        <td>Нов регистар<div class="path">register #5</div></td>
+        <td class="break">I5 Регистар на неусогласеност, жалби и отповикувања (почетен каталог)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "date_column": "\u0414\u0430\u0442\u0443\u043c",
+ "mode": "sync",
+ "notes": [],
+ "sources": 1
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small"></td>
+      </tr>
+    
+      <tr>
+        <td class="num">76</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">систем</td>
+        <td>Нов регистар<div class="path">register #4</div></td>
+        <td class="break">I4 Регистар на анализи (почетен каталог)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "date_column": "\u0414\u0430\u0442\u0443\u043c \u043d\u0430 \u0437\u0435\u043c\u0430\u045a\u0435",
+ "mode": "sync",
+ "notes": [],
+ "sources": 6
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small"></td>
+      </tr>
+    
+      <tr>
+        <td class="num">75</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">систем</td>
+        <td>Нов регистар<div class="path">register #3</div></td>
+        <td class="break">I3 Интегриран регистар на добавувачи (почетен каталог)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "date_column": "\u0414\u0430\u0442\u0443\u043c",
+ "mode": "sync",
+ "notes": [],
+ "sources": 2
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small"></td>
+      </tr>
+    
+      <tr>
+        <td class="num">74</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">систем</td>
+        <td>Нов регистар<div class="path">register #2</div></td>
+        <td class="break">I2 Регистар - записник за прием на роба (почетен каталог)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "date_column": "\u0414\u0430\u0442\u0443\u043c \u043d\u0430 \u043f\u0440\u0438\u0435\u043c",
+ "mode": "sync",
+ "notes": [],
+ "sources": 1
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small"></td>
+      </tr>
+    
+      <tr>
+        <td class="num">73</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">систем</td>
+        <td>Нов регистар<div class="path">register #1</div></td>
+        <td class="break">I1 Регистар за набавки (почетен каталог)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "date_column": null,
+ "mode": "external",
+ "notes": [
+  "\u043a\u043e\u043b\u043e\u043d\u0430\u0442\u0430 \u0437\u0430 \u0434\u0430\u0442\u0443\u043c \u043d\u0435 \u0435 \u0435\u0434\u043d\u043e\u0437\u043d\u0430\u0447\u043d\u0430: \u0438\u0437\u0431\u0435\u0440\u0435\u0442\u0435 \u0458\u0430 \u0440\u0430\u0447\u043d\u043e"
+ ],
+ "sources": 3
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small"></td>
+      </tr>
+    
+      <tr>
+        <td class="num">72</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">систем</td>
+        <td>Променети поставки<div class="path">settings</div></td>
+        <td class="break">GlobalG.A.P.: прв месец на сезоната, GlobalG.A.P.: последен месец на сезоната
+          
+          <details><summary class="small">Пред и потоа</summary>
+            <pre class="diff">Пред: {
+ "periods.gg_season_end_month": null,
+ "periods.gg_start_month": null
+}</pre>
+            <pre class="diff">Потоа: {
+ "periods.gg_season_end_month": 6,
+ "periods.gg_start_month": 8
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small"></td>
+      </tr>
+    
+      <tr>
+        <td class="num">71</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Документ повлечен<div class="path">document #11</div></td>
+        <td class="break">ILS-D-000011 повлечен: Заменета со PR-10 HACCP план
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "reason": "\u0417\u0430\u043c\u0435\u043d\u0435\u0442\u0430 \u0441\u043e PR-10 HACCP \u043f\u043b\u0430\u043d"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">70</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Верзија поднесена на одобрување<div class="path">document_version #22</div></td>
+        <td class="break">Верзија 03 поднесена на одобрување
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">69</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Нова верзија (нацрт)<div class="path">document_version #22</div></td>
+        <td class="break">ILS-D-000009 верзија 03 (замена со нова датотека)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "document_id": 9,
+ "drive_file_id": "1ba8cabe717da6cc9850d1feef6e96e99"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">68</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Замрзната копија зачувана<div class="path">document_version #21</div></td>
+        <td class="break">Копија од верзија 04: PR-04 Хигиена и санитација v04.pdf
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "1f37a433ed6e078d87c8ea1ab9e4f0b80",
+ "pdf_sha256": "50a9329ded0834087701fe65bad669c3c792a3eaf3ed4b45c49af7b0aebcb577",
+ "source_sha256": null
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">67</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Верзија одобрена и во сила<div class="path">document_version #21</div></td>
+        <td class="break">Верзија 04 одобрена и во сила од 10.12.2026; верзија 03 е заменета и оди во Архива А
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "superseded_version_id": 4
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">66</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Верзија поднесена на одобрување<div class="path">document_version #21</div></td>
+        <td class="break">Верзија 04 поднесена на одобрување
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">65</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Нова верзија (нацрт)<div class="path">document_version #21</div></td>
+        <td class="break">ILS-D-000004 верзија 04 (замена со нова датотека)
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "document_id": 4,
+ "drive_file_id": "1f37a433ed6e078d87c8ea1ab9e4f0b80"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">64</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Замрзната копија зачувана<div class="path">document_version #20</div></td>
+        <td class="break">Копија од верзија 01: GG-ПЛ-01 План за ѓубрење.pdf
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "1a63b5f309d0eb5958b3ca9746a29a802",
+ "pdf_sha256": "11e754842caab1566aedb35be0ea2973f6599267a64c9b394280caa2730c13ef",
+ "source_sha256": null
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">63</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Замрзната копија зачувана<div class="path">document_version #19</div></td>
+        <td class="break">Копија од верзија 01: GG-PR-03 Хигиена при берба.pdf
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "167c376f135ba00acb4850f2769988a7d",
+ "pdf_sha256": "c5597bdf690b4cfcc5382f998ff8006943a652968229efffee2b80b6f0329fe5",
+ "source_sha256": null
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">62</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Замрзната копија зачувана<div class="path">document_version #18</div></td>
+        <td class="break">Копија од верзија 02: GG-PR-02 Наводнување и квалитет на вода.pdf
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "1266856b59e9e4cc0ca99e808921f1fa3",
+ "pdf_sha256": "2ab9006fae2163afdae8ffbc69848209610b5531060a9eaa81b941c17d7d2186",
+ "source_sha256": null
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">61</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Замрзната копија зачувана<div class="path">document_version #17</div></td>
+        <td class="break">Копија од верзија 01: GG-PR-01 Заштита на растенија.pdf
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "1d43f8886072ce48d2ae6870ed4f8e9de",
+ "pdf_sha256": "577f51d71b26991824732a571c215600b4b9b537a7f6433fbb23f079e9600c5b",
+ "source_sha256": null
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">60</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Замрзната копија зачувана<div class="path">document_version #16</div></td>
+        <td class="break">Копија од верзија 01: ПЛ-02 План за обуки.pdf
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "13bd5fc4277818b2af1f8b30563abee53",
+ "pdf_sha256": "74755db668fc4926318d919ba35ee9db45c5acdcafe88df365a5f69238b46840",
+ "source_sha256": null
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">59</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Замрзната копија зачувана<div class="path">document_version #15</div></td>
+        <td class="break">Копија од верзија 01: ПЛ-01 План за интерни проверки.pdf
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "1e83c8893ae30a9d59267f8b71ea77cf0",
+ "pdf_sha256": "0eb13806a996f50a231f087f6491ed852965713fe21d11fe237503f3500a575d",
+ "source_sha256": null
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">58</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Замрзната копија зачувана<div class="path">document_version #14</div></td>
+        <td class="break">Копија од верзија 01: F-12 Листа на присутни на обука.pdf
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "1a8271d012023fbebbf186eeb2b2bc832",
+ "pdf_sha256": "7ff65567d05b7624606bfbba857785ed70df3a8f5ebcc3374b45954d699e6f50",
+ "source_sha256": null
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">57</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Замрзната копија зачувана<div class="path">document_version #13</div></td>
+        <td class="break">Копија од верзија 02: F-07 Записник за прием на роба.pdf
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "1f9785440b6dcd28196a613d50c96169f",
+ "pdf_sha256": "83cc3f906b48be3e1827f08382cdaba6a0a4c2d84928c7c12d3ee8d018c284b8",
+ "source_sha256": null
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">56</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Замрзната копија зачувана<div class="path">document_version #12</div></td>
+        <td class="break">Копија од верзија 01: F-05 Чек-листа за хигиена.pdf
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "1d173a2d357a4429a5f9e8a20714e3a49",
+ "pdf_sha256": "7819e027737fce7bcd7f1cf4b301b5461ec51de1a1a5887ad261fca77db92527",
+ "source_sha256": null
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">55</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Замрзната копија зачувана<div class="path">document_version #11</div></td>
+        <td class="break">Копија од верзија 01: PR-11 Калибрација и одржување.pdf
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "195a7067434d5743483dca2434482c5c5",
+ "pdf_sha256": "fb940feee71da54b4cb3170da2c3cc477bd1a607f1430b408f12a5d8d5e9f431",
+ "source_sha256": null
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">54</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Замрзната копија зачувана<div class="path">document_version #10</div></td>
+        <td class="break">Копија од верзија 04: PR-10 HACCP план.pdf
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "1224fbef6c34f0f2af26d661c21826ea3",
+ "pdf_sha256": "a8074b0021cc095922a4df52977e27b0a68a3dbf2e715f313e96d0e33b652f68",
+ "source_sha256": null
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">53</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Замрзната копија зачувана<div class="path">document_version #9</div></td>
+        <td class="break">Копија од верзија 02: PR-09 Евалуација на добавувачи.pdf
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "1af632448f67b2fd24edbeeec4be6b86f",
+ "pdf_sha256": "fe201e8504f17121546d36d919483ce8b923368e0ef0283940ac6fd70601bdc9",
+ "source_sha256": null
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">52</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Замрзната копија зачувана<div class="path">document_version #8</div></td>
+        <td class="break">Копија од верзија 01: PR-08 Интерни проверки.pdf
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "1c6b39a457e2bb2ace89fe35139a63435",
+ "pdf_sha256": "d93b5254e5b82f0d973dde8ba10cde3a48773bf3aafc450f31b668bdbba408b5",
+ "source_sha256": null
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">51</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Замрзната копија зачувана<div class="path">document_version #7</div></td>
+        <td class="break">Копија од верзија 01: PR-07 Неусогласености и корективни мерки.pdf
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "11264677d7c9f5545a82a3e1c7ff57571",
+ "pdf_sha256": "26d4528586ba2c18ea227c9796bd59a4cae252abd6c8d59acc01b3f0568ccd1c",
+ "source_sha256": null
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">50</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Замрзната копија зачувана<div class="path">document_version #6</div></td>
+        <td class="break">Копија од верзија 02: PR-06 Контрола на штетници.pdf
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "1be5cd3f1577cc2c9f2857e462384b20a",
+ "pdf_sha256": "8081387b870eb17011653ea0d666b4eb55d4159be12d1dcc72ee519f6397e336",
+ "source_sha256": null
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">49</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Замрзната копија зачувана<div class="path">document_version #5</div></td>
+        <td class="break">Копија од верзија 01: PR-05 Управување со алергени.pdf
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "160af55f568684716d8c84fcb77cf47c8",
+ "pdf_sha256": "eb200c6c345301e7ca985762643ad8258bdcb86124fac06579c8f4b5f90e2dfd",
+ "source_sha256": null
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">48</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Замрзната копија зачувана<div class="path">document_version #4</div></td>
+        <td class="break">Копија од верзија 03: PR-04 Хигиена и санитација.pdf
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "1bb6e688a8469660e7b3c607ded6bc80e",
+ "pdf_sha256": "ec63b8c8efd2c4e1c19e289be581491b8b7df7196a5e44c271225f2dbb220685",
+ "source_sha256": null
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">47</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Замрзната копија зачувана<div class="path">document_version #3</div></td>
+        <td class="break">Копија од верзија 01: PR-03 Следливост и отповикување.pdf
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "17017fccc321fa4cc5d5f178d88532046",
+ "pdf_sha256": "125f7c16c18da88c2058bc39fc29d972c51a0851435931924ab536f05b3eab14",
+ "source_sha256": null
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">46</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Замрзната копија зачувана<div class="path">document_version #2</div></td>
+        <td class="break">Копија од верзија 01: PR-02 Прием на суровини.pdf
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "14ce1788946bb51c61005edf3337cf05f",
+ "pdf_sha256": "62ae4c11be9f694f029226d3f7a33018d3e6677fd87e4ee468be2f6f4749906c",
+ "source_sha256": null
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">45</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Замрзната копија зачувана<div class="path">document_version #1</div></td>
+        <td class="break">Копија од верзија 02: PR-01 Контрола на документи и записи.pdf
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "1275c1d1df20bd0c3b743edfde05c5db3",
+ "pdf_sha256": "9a4c87188605f3c3440e921e86822a763d3d78203c30486486db1e6c7f4df6fd",
+ "source_sha256": null
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">44</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Документ преземен од Master Mapping<div class="path">document #20</div></td>
+        <td class="break">ILS-D-000020 GG-ПЛ-01 План за ѓубрење
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "1a63b5f309d0eb5958b3ca9746a29a802",
+ "row": 22,
+ "run": 1,
+ "sheet": "\u041c\u0430\u043f\u0430",
+ "source": "ifs",
+ "version": "01"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">43</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Документ преземен од Master Mapping<div class="path">document #19</div></td>
+        <td class="break">ILS-D-000019 GG-PR-03 Хигиена при берба
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "167c376f135ba00acb4850f2769988a7d",
+ "row": 21,
+ "run": 1,
+ "sheet": "\u041c\u0430\u043f\u0430",
+ "source": "ifs",
+ "version": "01"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">42</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Документ преземен од Master Mapping<div class="path">document #18</div></td>
+        <td class="break">ILS-D-000018 GG-PR-02 Наводнување и квалитет на вода
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "1266856b59e9e4cc0ca99e808921f1fa3",
+ "row": 20,
+ "run": 1,
+ "sheet": "\u041c\u0430\u043f\u0430",
+ "source": "ifs",
+ "version": "02"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">41</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Документ преземен од Master Mapping<div class="path">document #17</div></td>
+        <td class="break">ILS-D-000017 GG-PR-01 Заштита на растенија
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "1d43f8886072ce48d2ae6870ed4f8e9de",
+ "row": 19,
+ "run": 1,
+ "sheet": "\u041c\u0430\u043f\u0430",
+ "source": "ifs",
+ "version": "01"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">40</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Документ преземен од Master Mapping<div class="path">document #16</div></td>
+        <td class="break">ILS-D-000016 ПЛ-02 План за обуки
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "13bd5fc4277818b2af1f8b30563abee53",
+ "row": 18,
+ "run": 1,
+ "sheet": "\u041c\u0430\u043f\u0430",
+ "source": "ifs",
+ "version": "01"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">39</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Документ преземен од Master Mapping<div class="path">document #15</div></td>
+        <td class="break">ILS-D-000015 ПЛ-01 План за интерни проверки
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "1e83c8893ae30a9d59267f8b71ea77cf0",
+ "row": 17,
+ "run": 1,
+ "sheet": "\u041c\u0430\u043f\u0430",
+ "source": "ifs",
+ "version": "01"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">38</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Документ преземен од Master Mapping<div class="path">document #14</div></td>
+        <td class="break">ILS-D-000014 F-12 Листа на присутни на обука
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "1a8271d012023fbebbf186eeb2b2bc832",
+ "row": 16,
+ "run": 1,
+ "sheet": "\u041c\u0430\u043f\u0430",
+ "source": "ifs",
+ "version": "01"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+      <tr>
+        <td class="num">37</td>
+        <td class="nowrap">10.12.2026 03:31:08</td>
+        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td>Документ преземен од Master Mapping<div class="path">document #13</div></td>
+        <td class="break">ILS-D-000013 F-07 Записник за прием на роба
+          
+          <details><summary class="small">Пред и потоа</summary>
+            
+            <pre class="diff">Потоа: {
+ "drive_file_id": "1f9785440b6dcd28196a613d50c96169f",
+ "row": 15,
+ "run": 1,
+ "sheet": "\u041c\u0430\u043f\u0430",
+ "source": "ifs",
+ "version": "02"
+}</pre>
+          </details>
+          
+        </td>
+        <td class="nowrap small">127.0.0.1</td>
+      </tr>
+    
+    </tbody>
+  </table>
+</div>
+
+<nav class="pager" aria-label="Страници">
+  <a class="btn btn-secondary btn-small" href="admin-audit--action-actor-from-page-6-q-to.html">Претходна</a>
+  <span>Страница 7 од 8 (386 записи)</span>
+  <a class="btn btn-secondary btn-small" href="#" data-demo-missing="1">Следна</a>
+</nav>
+
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="static/js/app.js"></script>
+<script src="static/demo/routes.js"></script>
+<script src="static/demo/demo.js"></script>
+</body>
+</html>

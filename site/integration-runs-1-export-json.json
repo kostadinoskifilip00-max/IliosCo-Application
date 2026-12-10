@@ -1,0 +1,6581 @@
+{
+ "run": {
+  "id": 1,
+  "status": "completed",
+  "started_by": 1,
+  "created_at": "2026-12-10T02:31:07.549182+00:00",
+  "started_at": "2026-12-10T02:31:07.553643+00:00",
+  "finished_at": "2026-12-10T02:31:08.134680+00:00",
+  "heartbeat_at": "2026-12-10T02:31:08.134682+00:00",
+  "progress": {
+   "phase": "Завршено"
+  },
+  "root_folder_id": "1RootFolderIliosDokumentacija00001",
+  "root_folder_name": "ILIOS Документација",
+  "master_mapping_file_id": "1067240c3145798330cc1c321407ee31f",
+  "params": {
+   "mapping.columns": {},
+   "mapping.header_row": null,
+   "discovery.max_depth": 30,
+   "discovery.max_items": 20000,
+   "mapping.sheet_title": "",
+   "discovery.code_regex": "",
+   "drive.root_folder_id": "1RootFolderIliosDokumentacija00001",
+   "discovery.max_excel_mb": 15,
+   "drive.gg_mapping_file_id": "",
+   "drive.master_mapping_file_id": "1067240c3145798330cc1c321407ee31f",
+   "discovery.register_profile_limit": 200
+  },
+  "stats": {
+   "files": 68,
+   "by_kind": {
+    "pdf": 23,
+    "excel": 39,
+    "folder": 40,
+    "gsheet": 6
+   },
+   "folders": 40,
+   "mapping": {
+    "name": "ILIOS Master Mapping",
+    "path": "/ILIOS Документација/00 Master Mapping/ILIOS Master Mapping",
+    "rows": 28,
+    "tabs": [
+     {
+      "note": "Не е препознаен ред со заглавија.",
+      "rows": 2,
+      "title": "Упатство",
+      "status": "no_header"
+     },
+     {
+      "roles": {
+       "code": "Код",
+       "link": "Линк",
+       "title": "Назив на документ",
+       "status": "Статус",
+       "version": "Верзија",
+       "doc_type": "Вид на документ",
+       "standard": "Стандард"
+      },
+      "title": "Мапа",
+      "hidden": false,
+      "status": "parsed",
+      "headers": [
+       "Р.бр.",
+       "Код",
+       "Назив на документ",
+       "Вид на документ",
+       "Стандард",
+       "Верзија",
+       "Линк",
+       "Статус"
+      ],
+      "data_rows": 21,
+      "header_row": 2,
+      "roles_source": "suggested",
+      "roles_confidence": {
+       "code": "висока",
+       "link": "висока",
+       "title": "висока",
+       "status": "висока",
+       "version": "висока",
+       "doc_type": "висока",
+       "standard": "висока"
+      }
+     },
+     {
+      "roles": {
+       "code": "ID",
+       "link": "Линк",
+       "title": "Назив",
+       "standard": "Одговорен - според IFS"
+      },
+      "title": "дневно",
+      "hidden": false,
+      "status": "parsed",
+      "headers": [
+       "ID",
+       "Назив",
+       "Одговорен - според IFS",
+       "Линк",
+       "одговорни лица",
+       "контрола"
+      ],
+      "data_rows": 1,
+      "header_row": 1,
+      "roles_source": "suggested",
+      "roles_confidence": {
+       "code": "висока",
+       "link": "висока",
+       "title": "висока",
+       "standard": "висока"
+      }
+     },
+     {
+      "roles": {
+       "code": "ID",
+       "link": "линк",
+       "title": "назив",
+       "responsible": "одговорен"
+      },
+      "title": "по потреба",
+      "hidden": false,
+      "status": "parsed",
+      "headers": [
+       "ID",
+       "назив",
+       "одговорен",
+       "линк",
+       "одговорност за подготвка",
+       "контрола"
+      ],
+      "data_rows": 2,
+      "header_row": 1,
+      "roles_source": "suggested",
+      "roles_confidence": {
+       "code": "висока",
+       "link": "висока",
+       "title": "висока",
+       "responsible": "висока"
+      }
+     },
+     {
+      "roles": {
+       "code": "Шифра на документ",
+       "title": "име на документ",
+       "version": "Верзија"
+      },
+      "title": "распоред на обврски ",
+      "hidden": false,
+      "status": "parsed",
+      "headers": [
+       "Колона A",
+       "Шифра на документ",
+       "име на документ",
+       "Верзија",
+       "КОЈ ПОПОЛНУВА",
+       "КОГА ?",
+       "КОЈ КОНТРОЛИРА",
+       "КОГА?",
+       "КОЈ ВЕРИФИЦИРА?",
+       "КОГА ? (2)",
+       "доказ за верификација"
+      ],
+      "data_rows": 4,
+      "header_row": 2,
+      "roles_source": "suggested",
+      "roles_confidence": {
+       "code": "висока",
+       "title": "висока",
+       "version": "висока"
+      }
+     }
+    ],
+    "match": {
+     "code": 4,
+     "link": 23,
+     "not_found": 1
+    },
+    "format": "Google Sheet",
+    "status": "parsed",
+    "file_id": "1067240c3145798330cc1c321407ee31f",
+    "source_note": "избрана во Поставки",
+    "web_view_link": "https://drive.google.com/file/d/1067240c3145798330cc1c321407ee31f/view"
+   },
+   "mappings": {
+    "ifs": {
+     "name": "ILIOS Master Mapping",
+     "path": "/ILIOS Документација/00 Master Mapping/ILIOS Master Mapping",
+     "rows": 28,
+     "tabs": [
+      {
+       "note": "Не е препознаен ред со заглавија.",
+       "rows": 2,
+       "title": "Упатство",
+       "status": "no_header"
+      },
+      {
+       "roles": {
+        "code": "Код",
+        "link": "Линк",
+        "title": "Назив на документ",
+        "status": "Статус",
+        "version": "Верзија",
+        "doc_type": "Вид на документ",
+        "standard": "Стандард"
+       },
+       "title": "Мапа",
+       "hidden": false,
+       "status": "parsed",
+       "headers": [
+        "Р.бр.",
+        "Код",
+        "Назив на документ",
+        "Вид на документ",
+        "Стандард",
+        "Верзија",
+        "Линк",
+        "Статус"
+       ],
+       "data_rows": 21,
+       "header_row": 2,
+       "roles_source": "suggested",
+       "roles_confidence": {
+        "code": "висока",
+        "link": "висока",
+        "title": "висока",
+        "status": "висока",
+        "version": "висока",
+        "doc_type": "висока",
+        "standard": "висока"
+       }
+      },
+      {
+       "roles": {
+        "code": "ID",
+        "link": "Линк",
+        "title": "Назив",
+        "standard": "Одговорен - според IFS"
+       },
+       "title": "дневно",
+       "hidden": false,
+       "status": "parsed",
+       "headers": [
+        "ID",
+        "Назив",
+        "Одговорен - според IFS",
+        "Линк",
+        "одговорни лица",
+        "контрола"
+       ],
+       "data_rows": 1,
+       "header_row": 1,
+       "roles_source": "suggested",
+       "roles_confidence": {
+        "code": "висока",
+        "link": "висока",
+        "title": "висока",
+        "standard": "висока"
+       }
+      },
+      {
+       "roles": {
+        "code": "ID",
+        "link": "линк",
+        "title": "назив",
+        "responsible": "одговорен"
+       },
+       "title": "по потреба",
+       "hidden": false,
+       "status": "parsed",
+       "headers": [
+        "ID",
+        "назив",
+        "одговорен",
+        "линк",
+        "одговорност за подготвка",
+        "контрола"
+       ],
+       "data_rows": 2,
+       "header_row": 1,
+       "roles_source": "suggested",
+       "roles_confidence": {
+        "code": "висока",
+        "link": "висока",
+        "title": "висока",
+        "responsible": "висока"
+       }
+      },
+      {
+       "roles": {
+        "code": "Шифра на документ",
+        "title": "име на документ",
+        "version": "Верзија"
+       },
+       "title": "распоред на обврски ",
+       "hidden": false,
+       "status": "parsed",
+       "headers": [
+        "Колона A",
+        "Шифра на документ",
+        "име на документ",
+        "Верзија",
+        "КОЈ ПОПОЛНУВА",
+        "КОГА ?",
+        "КОЈ КОНТРОЛИРА",
+        "КОГА?",
+        "КОЈ ВЕРИФИЦИРА?",
+        "КОГА ? (2)",
+        "доказ за верификација"
+       ],
+       "data_rows": 4,
+       "header_row": 2,
+       "roles_source": "suggested",
+       "roles_confidence": {
+        "code": "висока",
+        "title": "висока",
+        "version": "висока"
+       }
+      }
+     ],
+     "match": {
+      "code": 4,
+      "link": 23,
+      "not_found": 1
+     },
+     "format": "Google Sheet",
+     "status": "parsed",
+     "file_id": "1067240c3145798330cc1c321407ee31f",
+     "source_note": "избрана во Поставки",
+     "web_view_link": "https://drive.google.com/file/d/1067240c3145798330cc1c321407ee31f/view"
+    }
+   },
+   "max_depth": 7,
+   "root_name": "ILIOS Документација",
+   "shortcuts": 0,
+   "duration_s": 0.6,
+   "by_category": {
+    "form": 1,
+    "plan": 5,
+    "other": 16,
+    "table": 25,
+    "record": 1,
+    "register": 20
+   },
+   "read_errors": 0,
+   "total_bytes": 2044853,
+   "api_requests": 93,
+   "profiled_tables": 44,
+   "service_account": "ilios-discovery@ilios-standardi.iam.gserviceaccount.com",
+   "item_cap_reached": false,
+   "findings_by_category": {
+    "mapping": 6,
+    "duplicate": 21,
+    "automation": 3,
+    "limitation": 2,
+    "inconsistency": 2,
+    "register_form": 2,
+    "unmapped_document": 5,
+    "mapping_without_document": 1
+   },
+   "findings_by_severity": {
+    "info": 16,
+    "warning": 26
+   }
+  },
+  "error": null,
+  "approved_by": 1,
+  "approved_at": "2026-12-10T02:31:08.184326+00:00",
+  "approval_note": "Прегледано со Quality Manager",
+  "started_by_name": "Марија Николовска",
+  "approved_by_name": "Марија Николовска"
+ },
+ "findings": [
+  {
+   "id": 2,
+   "run_id": 1,
+   "category": "mapping",
+   "severity": "warning",
+   "title": "Колоните во „Мапа“ се препознаени автоматски",
+   "detail": "Значењето на колоните е предлог. Потврдете го или поправете го во Поставки.",
+   "drive_file_ids": [
+    "1067240c3145798330cc1c321407ee31f"
+   ],
+   "mapping_row_ids": [],
+   "data": {
+    "tab": "Мапа",
+    "roles": {
+     "code": "Код",
+     "link": "Линк",
+     "title": "Назив на документ",
+     "status": "Статус",
+     "version": "Верзија",
+     "doc_type": "Вид на документ",
+     "standard": "Стандард"
+    },
+    "source": "ifs"
+   }
+  },
+  {
+   "id": 3,
+   "run_id": 1,
+   "category": "mapping",
+   "severity": "warning",
+   "title": "Колоните во „дневно“ се препознаени автоматски",
+   "detail": "Значењето на колоните е предлог. Потврдете го или поправете го во Поставки.",
+   "drive_file_ids": [
+    "1067240c3145798330cc1c321407ee31f"
+   ],
+   "mapping_row_ids": [],
+   "data": {
+    "tab": "дневно",
+    "roles": {
+     "code": "ID",
+     "link": "Линк",
+     "title": "Назив",
+     "standard": "Одговорен - според IFS"
+    },
+    "source": "ifs"
+   }
+  },
+  {
+   "id": 4,
+   "run_id": 1,
+   "category": "mapping",
+   "severity": "warning",
+   "title": "Колоните во „по потреба“ се препознаени автоматски",
+   "detail": "Значењето на колоните е предлог. Потврдете го или поправете го во Поставки.",
+   "drive_file_ids": [
+    "1067240c3145798330cc1c321407ee31f"
+   ],
+   "mapping_row_ids": [],
+   "data": {
+    "tab": "по потреба",
+    "roles": {
+     "code": "ID",
+     "link": "линк",
+     "title": "назив",
+     "responsible": "одговорен"
+    },
+    "source": "ifs"
+   }
+  },
+  {
+   "id": 5,
+   "run_id": 1,
+   "category": "mapping",
+   "severity": "warning",
+   "title": "Колоните во „распоред на обврски “ се препознаени автоматски",
+   "detail": "Значењето на колоните е предлог. Потврдете го или поправете го во Поставки.",
+   "drive_file_ids": [
+    "1067240c3145798330cc1c321407ee31f"
+   ],
+   "mapping_row_ids": [],
+   "data": {
+    "tab": "распоред на обврски ",
+    "roles": {
+     "code": "Шифра на документ",
+     "title": "име на документ",
+     "version": "Верзија"
+    },
+    "source": "ifs"
+   }
+  },
+  {
+   "id": 10,
+   "run_id": 1,
+   "category": "unmapped_document",
+   "severity": "warning",
+   "title": "План / програма: 1 без мапирање",
+   "detail": "Веројатно контролирани документи што недостасуваат во Master Mapping — потребна е проверка.",
+   "drive_file_ids": [
+    "1244624a56c62c8a068bbd682b61614a3"
+   ],
+   "mapping_row_ids": [],
+   "data": {
+    "group": "plan"
+   }
+  },
+  {
+   "id": 11,
+   "run_id": 1,
+   "category": "mapping_without_document",
+   "severity": "warning",
+   "title": "Нема соодветен документ: 1 ред",
+   "detail": null,
+   "drive_file_ids": [],
+   "mapping_row_ids": [
+    21
+   ],
+   "data": {
+    "status": "not_found"
+   }
+  },
+  {
+   "id": 12,
+   "run_id": 1,
+   "category": "mapping",
+   "severity": "warning",
+   "title": "Master Mapping содржи 1 неактивен ред",
+   "detail": "Според точка 4, Master Mapping треба да содржи само активни документи.",
+   "drive_file_ids": [],
+   "mapping_row_ids": [
+    21
+   ],
+   "data": {}
+  },
+  {
+   "id": 13,
+   "run_id": 1,
+   "category": "duplicate",
+   "severity": "warning",
+   "title": "Ист код во повеќе редови на Master Mapping: PR-02",
+   "detail": null,
+   "drive_file_ids": [],
+   "mapping_row_ids": [
+    2,
+    23
+   ],
+   "data": {
+    "code": "PR02",
+    "kind": "mapping_code"
+   }
+  },
+  {
+   "id": 14,
+   "run_id": 1,
+   "category": "duplicate",
+   "severity": "warning",
+   "title": "Ист код во повеќе редови на Master Mapping: PR-03",
+   "detail": null,
+   "drive_file_ids": [],
+   "mapping_row_ids": [
+    3,
+    25
+   ],
+   "data": {
+    "code": "PR03",
+    "kind": "mapping_code"
+   }
+  },
+  {
+   "id": 15,
+   "run_id": 1,
+   "category": "duplicate",
+   "severity": "warning",
+   "title": "Ист код во повеќе редови на Master Mapping: PR-06",
+   "detail": null,
+   "drive_file_ids": [],
+   "mapping_row_ids": [
+    6,
+    26
+   ],
+   "data": {
+    "code": "PR06",
+    "kind": "mapping_code"
+   }
+  },
+  {
+   "id": 16,
+   "run_id": 1,
+   "category": "duplicate",
+   "severity": "warning",
+   "title": "Ист код во повеќе редови на Master Mapping: PR-10",
+   "detail": null,
+   "drive_file_ids": [],
+   "mapping_row_ids": [
+    10,
+    28
+   ],
+   "data": {
+    "code": "PR10",
+    "kind": "mapping_code"
+   }
+  },
+  {
+   "id": 17,
+   "run_id": 1,
+   "category": "duplicate",
+   "severity": "warning",
+   "title": "Ист код во повеќе редови на Master Mapping: PR-11",
+   "detail": null,
+   "drive_file_ids": [],
+   "mapping_row_ids": [
+    11,
+    27
+   ],
+   "data": {
+    "code": "PR11",
+    "kind": "mapping_code"
+   }
+  },
+  {
+   "id": 18,
+   "run_id": 1,
+   "category": "duplicate",
+   "severity": "warning",
+   "title": "Ист код во повеќе редови на Master Mapping: F-05",
+   "detail": null,
+   "drive_file_ids": [],
+   "mapping_row_ids": [
+    12,
+    22
+   ],
+   "data": {
+    "code": "F05",
+    "kind": "mapping_code"
+   }
+  },
+  {
+   "id": 19,
+   "run_id": 1,
+   "category": "duplicate",
+   "severity": "warning",
+   "title": "Ист код во повеќе редови на Master Mapping: F-07",
+   "detail": null,
+   "drive_file_ids": [],
+   "mapping_row_ids": [
+    13,
+    24
+   ],
+   "data": {
+    "code": "F07",
+    "kind": "mapping_code"
+   }
+  },
+  {
+   "id": 20,
+   "run_id": 1,
+   "category": "duplicate",
+   "severity": "warning",
+   "title": "2 редови во Master Mapping водат кон иста датотека",
+   "detail": null,
+   "drive_file_ids": [
+    "14ce1788946bb51c61005edf3337cf05f"
+   ],
+   "mapping_row_ids": [
+    2,
+    23
+   ],
+   "data": {
+    "kind": "mapping_same_file"
+   }
+  },
+  {
+   "id": 21,
+   "run_id": 1,
+   "category": "duplicate",
+   "severity": "warning",
+   "title": "2 редови во Master Mapping водат кон иста датотека",
+   "detail": null,
+   "drive_file_ids": [
+    "17017fccc321fa4cc5d5f178d88532046"
+   ],
+   "mapping_row_ids": [
+    3,
+    25
+   ],
+   "data": {
+    "kind": "mapping_same_file"
+   }
+  },
+  {
+   "id": 22,
+   "run_id": 1,
+   "category": "duplicate",
+   "severity": "warning",
+   "title": "2 редови во Master Mapping водат кон иста датотека",
+   "detail": null,
+   "drive_file_ids": [
+    "1be5cd3f1577cc2c9f2857e462384b20a"
+   ],
+   "mapping_row_ids": [
+    6,
+    26
+   ],
+   "data": {
+    "kind": "mapping_same_file"
+   }
+  },
+  {
+   "id": 23,
+   "run_id": 1,
+   "category": "duplicate",
+   "severity": "warning",
+   "title": "2 редови во Master Mapping водат кон иста датотека",
+   "detail": null,
+   "drive_file_ids": [
+    "1224fbef6c34f0f2af26d661c21826ea3"
+   ],
+   "mapping_row_ids": [
+    10,
+    28
+   ],
+   "data": {
+    "kind": "mapping_same_file"
+   }
+  },
+  {
+   "id": 24,
+   "run_id": 1,
+   "category": "duplicate",
+   "severity": "warning",
+   "title": "2 редови во Master Mapping водат кон иста датотека",
+   "detail": null,
+   "drive_file_ids": [
+    "195a7067434d5743483dca2434482c5c5"
+   ],
+   "mapping_row_ids": [
+    11,
+    27
+   ],
+   "data": {
+    "kind": "mapping_same_file"
+   }
+  },
+  {
+   "id": 25,
+   "run_id": 1,
+   "category": "duplicate",
+   "severity": "warning",
+   "title": "2 редови во Master Mapping водат кон иста датотека",
+   "detail": null,
+   "drive_file_ids": [
+    "1d173a2d357a4429a5f9e8a20714e3a49"
+   ],
+   "mapping_row_ids": [
+    12,
+    22
+   ],
+   "data": {
+    "kind": "mapping_same_file"
+   }
+  },
+  {
+   "id": 26,
+   "run_id": 1,
+   "category": "duplicate",
+   "severity": "warning",
+   "title": "2 редови во Master Mapping водат кон иста датотека",
+   "detail": null,
+   "drive_file_ids": [
+    "1f9785440b6dcd28196a613d50c96169f"
+   ],
+   "mapping_row_ids": [
+    13,
+    24
+   ],
+   "data": {
+    "kind": "mapping_same_file"
+   }
+  },
+  {
+   "id": 31,
+   "run_id": 1,
+   "category": "duplicate",
+   "severity": "warning",
+   "title": "Кодот PR-04 се појавува во 3 датотеки",
+   "detail": "Можна стара верзија во активна структура или различни документи со ист код.",
+   "drive_file_ids": [
+    "1bb6e688a8469660e7b3c607ded6bc80e",
+    "1f37a433ed6e078d87c8ea1ab9e4f0b80",
+    "1eb0bea01ccbca8bae0859bc83a4faabf"
+   ],
+   "mapping_row_ids": [],
+   "data": {
+    "kind": "code"
+   }
+  },
+  {
+   "id": 32,
+   "run_id": 1,
+   "category": "duplicate",
+   "severity": "warning",
+   "title": "Кодот PR-09 се појавува во 2 датотеки",
+   "detail": "Можна стара верзија во активна структура или различни документи со ист код.",
+   "drive_file_ids": [
+    "1af632448f67b2fd24edbeeec4be6b86f",
+    "1ba8cabe717da6cc9850d1feef6e96e99"
+   ],
+   "mapping_row_ids": [],
+   "data": {
+    "kind": "code"
+   }
+  },
+  {
+   "id": 33,
+   "run_id": 1,
+   "category": "duplicate",
+   "severity": "warning",
+   "title": "Кодот GG-ODE-OPR-002 се појавува во 3 датотеки",
+   "detail": "Можна стара верзија во активна структура или различни документи со ист код.",
+   "drive_file_ids": [
+    "1b3b323d3c3e9fc2c666aaa200ceb73f1",
+    "1fa7dad401cec72c90233d91c6faaf0df",
+    "19e117ef579dabe9d5f60ece9f5850500"
+   ],
+   "mapping_row_ids": [],
+   "data": {
+    "kind": "code"
+   }
+  },
+  {
+   "id": 34,
+   "run_id": 1,
+   "category": "inconsistency",
+   "severity": "warning",
+   "title": "Кодот „GG-ПЛ-01“ содржи и кирилични и латинични букви",
+   "detail": "Буквите изгледаат исто, но компјутерот ги гледа како различни.",
+   "drive_file_ids": [
+    "1a63b5f309d0eb5958b3ca9746a29a802"
+   ],
+   "mapping_row_ids": [
+    20
+   ],
+   "data": {
+    "kind": "mixed_script"
+   }
+  },
+  {
+   "id": 35,
+   "run_id": 1,
+   "category": "inconsistency",
+   "severity": "warning",
+   "title": "Кодот „ЕL-PAK-SRE-008“ содржи и кирилични и латинични букви",
+   "detail": "Буквите изгледаат исто, но компјутерот ги гледа како различни.",
+   "drive_file_ids": [
+    "15671f650a670a0fe1240970024a1ae2a"
+   ],
+   "mapping_row_ids": [],
+   "data": {
+    "kind": "mixed_script"
+   }
+  },
+  {
+   "id": 1,
+   "run_id": 1,
+   "category": "mapping",
+   "severity": "info",
+   "title": "Табот „Упатство“ не е прочитан како мапа",
+   "detail": "Не е препознаен ред со заглавија.",
+   "drive_file_ids": [
+    "1067240c3145798330cc1c321407ee31f"
+   ],
+   "mapping_row_ids": [],
+   "data": {
+    "tab": "Упатство",
+    "source": "ifs"
+   }
+  },
+  {
+   "id": 6,
+   "run_id": 1,
+   "category": "unmapped_document",
+   "severity": "info",
+   "title": "Табела (некласифицирана): 24 без мапирање",
+   "detail": "Најверојатно записи или работни табели; проверете дали треба да се мапираат.",
+   "drive_file_ids": [
+    "15de056852c259bac745dc8455706a0cb",
+    "1cf7dd3fd44a4d31d7cf55a6a7a7ada99",
+    "18029f29d0213280430fa14b02f168e64",
+    "15333e970c2450fd8b562541e2dbb422c",
+    "1de619d7de08319112796fd9c0d905afa",
+    "1c23999642dc09ec47b2fcddc54c3e5f5",
+    "1352cb6cbd553fb48525922fde7cfb4ae",
+    "1b362cb7904fbda6e92855884fe85a5a1",
+    "14afe7ced276e92a40a3b278f35360cbc",
+    "1427faa6c4ab30f051c36d52f9e011e24",
+    "1b149975ffd77888e18f63df39bc00780",
+    "177a9738675574f00ba5db86514f8cde0",
+    "15023e41338e61bd760b24b8bb8357bf2",
+    "162fbb7f06dbaee0e239c0d7f35e81001",
+    "1d3f41ca396a7d6719afc8ecc25f2a2dd",
+    "15671f650a670a0fe1240970024a1ae2a",
+    "18f91579c632055a6d4d8bb3f40f0b146",
+    "1e16548bdca2bd0e471bb6e1eacf7d810",
+    "1d77a1e355c4c29e3d609a371e57483cf",
+    "1162542d95fc703220962ff79faea1151",
+    "1920c0dd6a7fb8ffed9ce812fb2fcc15a",
+    "1bf84ef550d871e5cede1c70f10a9320e",
+    "1974da60b45dd5bfd65900e6b011f1159",
+    "1c07197980bd0cc9a924933391718783c"
+   ],
+   "mapping_row_ids": [],
+   "data": {
+    "group": "table"
+   }
+  },
+  {
+   "id": 7,
+   "run_id": 1,
+   "category": "unmapped_document",
+   "severity": "info",
+   "title": "Регистар / евиденција: 19 без мапирање",
+   "detail": "Најверојатно записи или работни табели; проверете дали треба да се мапираат.",
+   "drive_file_ids": [
+    "172e9db809acc5d15a75aa4f910b8a8d0",
+    "1b3b323d3c3e9fc2c666aaa200ceb73f1",
+    "1185bdc60680c5649f6795bef22150db3",
+    "145d274caa5831e68a2b2e62d753642f5",
+    "16ff27f49b3a6a90fd340d051c13b19f3",
+    "17695b4d3f15e626ceba156bed1d135fb",
+    "1fa7dad401cec72c90233d91c6faaf0df",
+    "118fa57b9b0ebdeaeb83fe802c9a7a51b",
+    "19e117ef579dabe9d5f60ece9f5850500",
+    "157a280fd51f5aafa4faa22e5f580fe92",
+    "1b02a6120e2345d76e385d07ade8e3354",
+    "1b2e2c9bd969a527e16f97f6f0dcf1222",
+    "1163eb94f95c1ece14fa1303e35adad5a",
+    "19726eb6ccb6338efdfabec43fc2b9ec4",
+    "1f7e7b7327bac441ba1f10aa92ecfc371",
+    "13d69e63253f140f957a78a5d2aa7a3eb",
+    "1efb4a4c1032f9756abec68251f084858",
+    "172e851cc4327c125e06871a84226c72e",
+    "1982b7fdf53ccb7ccc313fdbde8a34846"
+   ],
+   "mapping_row_ids": [],
+   "data": {
+    "group": "register"
+   }
+  },
+  {
+   "id": 8,
+   "run_id": 1,
+   "category": "unmapped_document",
+   "severity": "info",
+   "title": "Некласифицирано: 2 без мапирање",
+   "detail": "Најверојатно записи или работни табели; проверете дали треба да се мапираат.",
+   "drive_file_ids": [
+    "1f37a433ed6e078d87c8ea1ab9e4f0b80",
+    "1ba8cabe717da6cc9850d1feef6e96e99"
+   ],
+   "mapping_row_ids": [],
+   "data": {
+    "group": "other"
+   }
+  },
+  {
+   "id": 9,
+   "run_id": 1,
+   "category": "unmapped_document",
+   "severity": "info",
+   "title": "1 датотека во архивски фолдери",
+   "detail": "Се очекува да не се во Master Mapping; проверете дали се навистина историски.",
+   "drive_file_ids": [
+    "1eb0bea01ccbca8bae0859bc83a4faabf"
+   ],
+   "mapping_row_ids": [],
+   "data": {
+    "group": "archive"
+   }
+  },
+  {
+   "id": 27,
+   "run_id": 1,
+   "category": "duplicate",
+   "severity": "info",
+   "title": "Исто име на 3 места: EL -GG-ODE-OPR-002 -ЕВИДЕНЦИЈА ЗА ЧИСТЕЊЕ И ДЕЗИНФЕКЦИЈА НА ОПРЕМА.xlsx",
+   "detail": null,
+   "drive_file_ids": [
+    "1b3b323d3c3e9fc2c666aaa200ceb73f1",
+    "1fa7dad401cec72c90233d91c6faaf0df",
+    "19e117ef579dabe9d5f60ece9f5850500"
+   ],
+   "mapping_row_ids": [],
+   "data": {
+    "kind": "name"
+   }
+  },
+  {
+   "id": 28,
+   "run_id": 1,
+   "category": "duplicate",
+   "severity": "info",
+   "title": "Исто име на 3 места: ПРЕСМЕТКИ ЗА ЗАШТИТА -PPP.xlsx",
+   "detail": null,
+   "drive_file_ids": [
+    "1cf7dd3fd44a4d31d7cf55a6a7a7ada99",
+    "1de619d7de08319112796fd9c0d905afa",
+    "14afe7ced276e92a40a3b278f35360cbc"
+   ],
+   "mapping_row_ids": [],
+   "data": {
+    "kind": "name"
+   }
+  },
+  {
+   "id": 29,
+   "run_id": 1,
+   "category": "duplicate",
+   "severity": "info",
+   "title": "Исто име на 2 места: ДНЕВНА ПРОВЕРКА НА ОРАНЖЕРИИ.xlsx",
+   "detail": null,
+   "drive_file_ids": [
+    "18029f29d0213280430fa14b02f168e64",
+    "1c23999642dc09ec47b2fcddc54c3e5f5"
+   ],
+   "mapping_row_ids": [],
+   "data": {
+    "kind": "name"
+   }
+  },
+  {
+   "id": 30,
+   "run_id": 1,
+   "category": "duplicate",
+   "severity": "info",
+   "title": "Исто име на 2 места: МЕСЕЧНО ОДРЖУВАЊЕ НА ОПРЕМА.xlsx",
+   "detail": null,
+   "drive_file_ids": [
+    "15333e970c2450fd8b562541e2dbb422c",
+    "1352cb6cbd553fb48525922fde7cfb4ae"
+   ],
+   "mapping_row_ids": [],
+   "data": {
+    "kind": "name"
+   }
+  },
+  {
+   "id": 36,
+   "run_id": 1,
+   "category": "register_form",
+   "severity": "info",
+   "title": "20 кандидати за регистри",
+   "detail": "Режимот (EXTERNAL / MIRROR / MIGRATED) се одлучува за секој регистар во ФАЗА 3.",
+   "drive_file_ids": [
+    "1a8271d012023fbebbf186eeb2b2bc832",
+    "172e9db809acc5d15a75aa4f910b8a8d0",
+    "1b3b323d3c3e9fc2c666aaa200ceb73f1",
+    "1185bdc60680c5649f6795bef22150db3",
+    "145d274caa5831e68a2b2e62d753642f5",
+    "16ff27f49b3a6a90fd340d051c13b19f3",
+    "17695b4d3f15e626ceba156bed1d135fb",
+    "1fa7dad401cec72c90233d91c6faaf0df",
+    "118fa57b9b0ebdeaeb83fe802c9a7a51b",
+    "19e117ef579dabe9d5f60ece9f5850500",
+    "157a280fd51f5aafa4faa22e5f580fe92",
+    "1b02a6120e2345d76e385d07ade8e3354",
+    "1b2e2c9bd969a527e16f97f6f0dcf1222",
+    "1163eb94f95c1ece14fa1303e35adad5a",
+    "19726eb6ccb6338efdfabec43fc2b9ec4",
+    "1f7e7b7327bac441ba1f10aa92ecfc371",
+    "13d69e63253f140f957a78a5d2aa7a3eb",
+    "1efb4a4c1032f9756abec68251f084858",
+    "172e851cc4327c125e06871a84226c72e",
+    "1982b7fdf53ccb7ccc313fdbde8a34846"
+   ],
+   "mapping_row_ids": [],
+   "data": {}
+  },
+  {
+   "id": 37,
+   "run_id": 1,
+   "category": "register_form",
+   "severity": "info",
+   "title": "Формулари, обрасци и чек-листи: 1",
+   "detail": "Постојните формулари се користат; нови се прават само ако нема соодветен образец.",
+   "drive_file_ids": [
+    "1d173a2d357a4429a5f9e8a20714e3a49"
+   ],
+   "mapping_row_ids": [],
+   "data": {}
+  },
+  {
+   "id": 38,
+   "run_id": 1,
+   "category": "automation",
+   "severity": "info",
+   "title": "Годишни филтри за 41 табела со колона за датум",
+   "detail": "Предлог за ФАЗА 3: читање во режим MIRROR и филтер по години. Колоните мора да се потврдат.",
+   "drive_file_ids": [
+    "15de056852c259bac745dc8455706a0cb",
+    "172e9db809acc5d15a75aa4f910b8a8d0",
+    "1b3b323d3c3e9fc2c666aaa200ceb73f1",
+    "1cf7dd3fd44a4d31d7cf55a6a7a7ada99",
+    "18029f29d0213280430fa14b02f168e64",
+    "15333e970c2450fd8b562541e2dbb422c",
+    "1185bdc60680c5649f6795bef22150db3",
+    "145d274caa5831e68a2b2e62d753642f5",
+    "16ff27f49b3a6a90fd340d051c13b19f3",
+    "17695b4d3f15e626ceba156bed1d135fb",
+    "1fa7dad401cec72c90233d91c6faaf0df",
+    "1de619d7de08319112796fd9c0d905afa",
+    "1c23999642dc09ec47b2fcddc54c3e5f5",
+    "1352cb6cbd553fb48525922fde7cfb4ae",
+    "1b362cb7904fbda6e92855884fe85a5a1",
+    "19e117ef579dabe9d5f60ece9f5850500",
+    "14afe7ced276e92a40a3b278f35360cbc",
+    "1427faa6c4ab30f051c36d52f9e011e24",
+    "1b149975ffd77888e18f63df39bc00780",
+    "157a280fd51f5aafa4faa22e5f580fe92",
+    "177a9738675574f00ba5db86514f8cde0",
+    "1b02a6120e2345d76e385d07ade8e3354",
+    "1b2e2c9bd969a527e16f97f6f0dcf1222",
+    "1d3f41ca396a7d6719afc8ecc25f2a2dd",
+    "1163eb94f95c1ece14fa1303e35adad5a",
+    "19726eb6ccb6338efdfabec43fc2b9ec4",
+    "1f7e7b7327bac441ba1f10aa92ecfc371",
+    "13d69e63253f140f957a78a5d2aa7a3eb",
+    "1efb4a4c1032f9756abec68251f084858",
+    "15671f650a670a0fe1240970024a1ae2a",
+    "18f91579c632055a6d4d8bb3f40f0b146",
+    "1e16548bdca2bd0e471bb6e1eacf7d810",
+    "1d77a1e355c4c29e3d609a371e57483cf",
+    "1162542d95fc703220962ff79faea1151",
+    "1920c0dd6a7fb8ffed9ce812fb2fcc15a",
+    "1244624a56c62c8a068bbd682b61614a3",
+    "1bf84ef550d871e5cede1c70f10a9320e",
+    "1974da60b45dd5bfd65900e6b011f1159",
+    "1c07197980bd0cc9a924933391718783c",
+    "172e851cc4327c125e06871a84226c72e",
+    "1982b7fdf53ccb7ccc313fdbde8a34846"
+   ],
+   "mapping_row_ids": [],
+   "data": {}
+  },
+  {
+   "id": 39,
+   "run_id": 1,
+   "category": "automation",
+   "severity": "info",
+   "title": "Планови и програми како кандидати за календарот: 5",
+   "detail": "Предлог за ФАЗА 4. Периодичноста и роковите се внесуваат само од самиот документ, по проверка.",
+   "drive_file_ids": [
+    "1224fbef6c34f0f2af26d661c21826ea3",
+    "1e83c8893ae30a9d59267f8b71ea77cf0",
+    "13bd5fc4277818b2af1f8b30563abee53",
+    "1a63b5f309d0eb5958b3ca9746a29a802",
+    "1244624a56c62c8a068bbd682b61614a3"
+   ],
+   "mapping_row_ids": [],
+   "data": {}
+  },
+  {
+   "id": 40,
+   "run_id": 1,
+   "category": "automation",
+   "severity": "info",
+   "title": "23 редови од Master Mapping имаат линк до документот",
+   "detail": "Овие редови може сигурно да се поврзат со стабилен Document ID во ФАЗА 2.",
+   "drive_file_ids": [],
+   "mapping_row_ids": [],
+   "data": {}
+  },
+  {
+   "id": 41,
+   "run_id": 1,
+   "category": "limitation",
+   "severity": "info",
+   "title": "Discovery само чита",
+   "detail": "Опсезите се drive.readonly и spreadsheets.readonly. Ништо во Drive не е изменето.",
+   "drive_file_ids": [],
+   "mapping_row_ids": [],
+   "data": {}
+  },
+  {
+   "id": 42,
+   "run_id": 1,
+   "category": "limitation",
+   "severity": "info",
+   "title": "Содржината на Word, PDF и Google Docs не се чита во ФАЗА 1",
+   "detail": "Анализата се прави по метаподатоци и називи. Читање на содржина е предвидено подоцна.",
+   "drive_file_ids": [],
+   "mapping_row_ids": [],
+   "data": {}
+  }
+ ],
+ "mapping_rows": [
+  {
+   "id": 1,
+   "run_id": 1,
+   "sheet_title": "Мапа",
+   "row_number": 3,
+   "cells": {
+    "Код": "PR-01",
+    "Линк": "отвори",
+    "Р.бр.": "1",
+    "Статус": "Активен",
+    "Верзија": "02",
+    "Стандард": "IFS",
+    "Вид на документ": "Процедура",
+    "Назив на документ": "Контрола на документи и записи"
+   },
+   "links": [
+    "https://drive.google.com/file/d/1275c1d1df20bd0c3b743edfde05c5db3/view?usp=sharing"
+   ],
+   "code": "PR-01",
+   "title": "Контрола на документи и записи",
+   "doc_type": "Процедура",
+   "standard": "IFS",
+   "version": "02",
+   "responsible": null,
+   "status": "Активен",
+   "match_status": "link",
+   "matched_drive_file_id": "1275c1d1df20bd0c3b743edfde05c5db3",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 2,
+   "run_id": 1,
+   "sheet_title": "Мапа",
+   "row_number": 4,
+   "cells": {
+    "Код": "PR-02",
+    "Линк": "отвори",
+    "Р.бр.": "2",
+    "Статус": "Активен",
+    "Верзија": "01",
+    "Стандард": "IFS",
+    "Вид на документ": "Процедура",
+    "Назив на документ": "Прием на суровини"
+   },
+   "links": [
+    "https://drive.google.com/file/d/14ce1788946bb51c61005edf3337cf05f/view?usp=sharing"
+   ],
+   "code": "PR-02",
+   "title": "Прием на суровини",
+   "doc_type": "Процедура",
+   "standard": "IFS",
+   "version": "01",
+   "responsible": null,
+   "status": "Активен",
+   "match_status": "link",
+   "matched_drive_file_id": "14ce1788946bb51c61005edf3337cf05f",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 3,
+   "run_id": 1,
+   "sheet_title": "Мапа",
+   "row_number": 5,
+   "cells": {
+    "Код": "PR-03",
+    "Линк": "отвори",
+    "Р.бр.": "3",
+    "Статус": "Активен",
+    "Верзија": "01",
+    "Стандард": "IFS",
+    "Вид на документ": "Процедура",
+    "Назив на документ": "Следливост и отповикување"
+   },
+   "links": [
+    "https://drive.google.com/file/d/17017fccc321fa4cc5d5f178d88532046/view?usp=sharing"
+   ],
+   "code": "PR-03",
+   "title": "Следливост и отповикување",
+   "doc_type": "Процедура",
+   "standard": "IFS",
+   "version": "01",
+   "responsible": null,
+   "status": "Активен",
+   "match_status": "link",
+   "matched_drive_file_id": "17017fccc321fa4cc5d5f178d88532046",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 4,
+   "run_id": 1,
+   "sheet_title": "Мапа",
+   "row_number": 6,
+   "cells": {
+    "Код": "PR-04",
+    "Линк": "отвори",
+    "Р.бр.": "4",
+    "Статус": "Активен",
+    "Верзија": "03",
+    "Стандард": "IFS",
+    "Вид на документ": "Процедура",
+    "Назив на документ": "Хигиена и санитација"
+   },
+   "links": [
+    "https://drive.google.com/file/d/1bb6e688a8469660e7b3c607ded6bc80e/view?usp=sharing"
+   ],
+   "code": "PR-04",
+   "title": "Хигиена и санитација",
+   "doc_type": "Процедура",
+   "standard": "IFS",
+   "version": "03",
+   "responsible": null,
+   "status": "Активен",
+   "match_status": "link",
+   "matched_drive_file_id": "1bb6e688a8469660e7b3c607ded6bc80e",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 5,
+   "run_id": 1,
+   "sheet_title": "Мапа",
+   "row_number": 7,
+   "cells": {
+    "Код": "PR-05",
+    "Линк": "отвори",
+    "Р.бр.": "5",
+    "Статус": "Активен",
+    "Верзија": "01",
+    "Стандард": "IFS",
+    "Вид на документ": "Процедура",
+    "Назив на документ": "Управување со алергени"
+   },
+   "links": [
+    "https://drive.google.com/file/d/160af55f568684716d8c84fcb77cf47c8/view?usp=sharing"
+   ],
+   "code": "PR-05",
+   "title": "Управување со алергени",
+   "doc_type": "Процедура",
+   "standard": "IFS",
+   "version": "01",
+   "responsible": null,
+   "status": "Активен",
+   "match_status": "link",
+   "matched_drive_file_id": "160af55f568684716d8c84fcb77cf47c8",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 6,
+   "run_id": 1,
+   "sheet_title": "Мапа",
+   "row_number": 8,
+   "cells": {
+    "Код": "PR-06",
+    "Линк": "отвори",
+    "Р.бр.": "6",
+    "Статус": "Активен",
+    "Верзија": "02",
+    "Стандард": "IFS",
+    "Вид на документ": "Процедура",
+    "Назив на документ": "Контрола на штетници"
+   },
+   "links": [
+    "https://drive.google.com/file/d/1be5cd3f1577cc2c9f2857e462384b20a/view?usp=sharing"
+   ],
+   "code": "PR-06",
+   "title": "Контрола на штетници",
+   "doc_type": "Процедура",
+   "standard": "IFS",
+   "version": "02",
+   "responsible": null,
+   "status": "Активен",
+   "match_status": "link",
+   "matched_drive_file_id": "1be5cd3f1577cc2c9f2857e462384b20a",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 7,
+   "run_id": 1,
+   "sheet_title": "Мапа",
+   "row_number": 9,
+   "cells": {
+    "Код": "PR-07",
+    "Линк": "отвори",
+    "Р.бр.": "7",
+    "Статус": "Активен",
+    "Верзија": "01",
+    "Стандард": "IFS",
+    "Вид на документ": "Процедура",
+    "Назив на документ": "Неусогласености и корективни мерки"
+   },
+   "links": [
+    "https://drive.google.com/file/d/11264677d7c9f5545a82a3e1c7ff57571/view?usp=sharing"
+   ],
+   "code": "PR-07",
+   "title": "Неусогласености и корективни мерки",
+   "doc_type": "Процедура",
+   "standard": "IFS",
+   "version": "01",
+   "responsible": null,
+   "status": "Активен",
+   "match_status": "link",
+   "matched_drive_file_id": "11264677d7c9f5545a82a3e1c7ff57571",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 8,
+   "run_id": 1,
+   "sheet_title": "Мапа",
+   "row_number": 10,
+   "cells": {
+    "Код": "PR-08",
+    "Линк": "отвори",
+    "Р.бр.": "8",
+    "Статус": "Активен",
+    "Верзија": "01",
+    "Стандард": "IFS",
+    "Вид на документ": "Процедура",
+    "Назив на документ": "Интерни проверки"
+   },
+   "links": [
+    "https://drive.google.com/file/d/1c6b39a457e2bb2ace89fe35139a63435/view?usp=sharing"
+   ],
+   "code": "PR-08",
+   "title": "Интерни проверки",
+   "doc_type": "Процедура",
+   "standard": "IFS",
+   "version": "01",
+   "responsible": null,
+   "status": "Активен",
+   "match_status": "link",
+   "matched_drive_file_id": "1c6b39a457e2bb2ace89fe35139a63435",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 9,
+   "run_id": 1,
+   "sheet_title": "Мапа",
+   "row_number": 11,
+   "cells": {
+    "Код": "PR-09",
+    "Линк": "отвори",
+    "Р.бр.": "9",
+    "Статус": "Активен",
+    "Верзија": "02",
+    "Стандард": "IFS",
+    "Вид на документ": "Процедура",
+    "Назив на документ": "Евалуација на добавувачи"
+   },
+   "links": [
+    "https://drive.google.com/file/d/1af632448f67b2fd24edbeeec4be6b86f/view?usp=sharing"
+   ],
+   "code": "PR-09",
+   "title": "Евалуација на добавувачи",
+   "doc_type": "Процедура",
+   "standard": "IFS",
+   "version": "02",
+   "responsible": null,
+   "status": "Активен",
+   "match_status": "link",
+   "matched_drive_file_id": "1af632448f67b2fd24edbeeec4be6b86f",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 10,
+   "run_id": 1,
+   "sheet_title": "Мапа",
+   "row_number": 12,
+   "cells": {
+    "Код": "PR-10",
+    "Линк": "отвори",
+    "Р.бр.": "10",
+    "Статус": "Активен",
+    "Верзија": "04",
+    "Стандард": "IFS",
+    "Вид на документ": "План",
+    "Назив на документ": "HACCP план"
+   },
+   "links": [
+    "https://drive.google.com/file/d/1224fbef6c34f0f2af26d661c21826ea3/view?usp=sharing"
+   ],
+   "code": "PR-10",
+   "title": "HACCP план",
+   "doc_type": "План",
+   "standard": "IFS",
+   "version": "04",
+   "responsible": null,
+   "status": "Активен",
+   "match_status": "link",
+   "matched_drive_file_id": "1224fbef6c34f0f2af26d661c21826ea3",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 11,
+   "run_id": 1,
+   "sheet_title": "Мапа",
+   "row_number": 13,
+   "cells": {
+    "Код": "PR-11",
+    "Линк": "отвори",
+    "Р.бр.": "11",
+    "Статус": "Активен",
+    "Верзија": "01",
+    "Стандард": "IFS",
+    "Вид на документ": "Процедура",
+    "Назив на документ": "Калибрација и одржување"
+   },
+   "links": [
+    "https://drive.google.com/file/d/195a7067434d5743483dca2434482c5c5/view?usp=sharing"
+   ],
+   "code": "PR-11",
+   "title": "Калибрација и одржување",
+   "doc_type": "Процедура",
+   "standard": "IFS",
+   "version": "01",
+   "responsible": null,
+   "status": "Активен",
+   "match_status": "link",
+   "matched_drive_file_id": "195a7067434d5743483dca2434482c5c5",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 12,
+   "run_id": 1,
+   "sheet_title": "Мапа",
+   "row_number": 14,
+   "cells": {
+    "Код": "F-05",
+    "Линк": "отвори",
+    "Р.бр.": "12",
+    "Статус": "Активен",
+    "Верзија": "01",
+    "Стандард": "IFS",
+    "Вид на документ": "Формулар",
+    "Назив на документ": "Чек-листа за хигиена"
+   },
+   "links": [
+    "https://drive.google.com/file/d/1d173a2d357a4429a5f9e8a20714e3a49/view?usp=sharing"
+   ],
+   "code": "F-05",
+   "title": "Чек-листа за хигиена",
+   "doc_type": "Формулар",
+   "standard": "IFS",
+   "version": "01",
+   "responsible": null,
+   "status": "Активен",
+   "match_status": "link",
+   "matched_drive_file_id": "1d173a2d357a4429a5f9e8a20714e3a49",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 13,
+   "run_id": 1,
+   "sheet_title": "Мапа",
+   "row_number": 15,
+   "cells": {
+    "Код": "F-07",
+    "Линк": "отвори",
+    "Р.бр.": "13",
+    "Статус": "Активен",
+    "Верзија": "02",
+    "Стандард": "IFS",
+    "Вид на документ": "Формулар",
+    "Назив на документ": "Записник за прием на роба"
+   },
+   "links": [
+    "https://drive.google.com/file/d/1f9785440b6dcd28196a613d50c96169f/view?usp=sharing"
+   ],
+   "code": "F-07",
+   "title": "Записник за прием на роба",
+   "doc_type": "Формулар",
+   "standard": "IFS",
+   "version": "02",
+   "responsible": null,
+   "status": "Активен",
+   "match_status": "link",
+   "matched_drive_file_id": "1f9785440b6dcd28196a613d50c96169f",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 14,
+   "run_id": 1,
+   "sheet_title": "Мапа",
+   "row_number": 16,
+   "cells": {
+    "Код": "F-12",
+    "Линк": "отвори",
+    "Р.бр.": "14",
+    "Статус": "Активен",
+    "Верзија": "01",
+    "Стандард": "IFS",
+    "Вид на документ": "Формулар",
+    "Назив на документ": "Листа на присутни на обука"
+   },
+   "links": [
+    "https://drive.google.com/file/d/1a8271d012023fbebbf186eeb2b2bc832/view?usp=sharing"
+   ],
+   "code": "F-12",
+   "title": "Листа на присутни на обука",
+   "doc_type": "Формулар",
+   "standard": "IFS",
+   "version": "01",
+   "responsible": null,
+   "status": "Активен",
+   "match_status": "link",
+   "matched_drive_file_id": "1a8271d012023fbebbf186eeb2b2bc832",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 15,
+   "run_id": 1,
+   "sheet_title": "Мапа",
+   "row_number": 17,
+   "cells": {
+    "Код": "ПЛ-01",
+    "Линк": "отвори",
+    "Р.бр.": "15",
+    "Статус": "Активен",
+    "Верзија": "01",
+    "Стандард": "IFS",
+    "Вид на документ": "План",
+    "Назив на документ": "План за интерни проверки"
+   },
+   "links": [
+    "https://drive.google.com/file/d/1e83c8893ae30a9d59267f8b71ea77cf0/view?usp=sharing"
+   ],
+   "code": "ПЛ-01",
+   "title": "План за интерни проверки",
+   "doc_type": "План",
+   "standard": "IFS",
+   "version": "01",
+   "responsible": null,
+   "status": "Активен",
+   "match_status": "link",
+   "matched_drive_file_id": "1e83c8893ae30a9d59267f8b71ea77cf0",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 16,
+   "run_id": 1,
+   "sheet_title": "Мапа",
+   "row_number": 18,
+   "cells": {
+    "Код": "ПЛ-02",
+    "Линк": "отвори",
+    "Р.бр.": "16",
+    "Статус": "Активен",
+    "Верзија": "01",
+    "Стандард": "IFS",
+    "Вид на документ": "План",
+    "Назив на документ": "План за обуки"
+   },
+   "links": [
+    "https://drive.google.com/file/d/13bd5fc4277818b2af1f8b30563abee53/view?usp=sharing"
+   ],
+   "code": "ПЛ-02",
+   "title": "План за обуки",
+   "doc_type": "План",
+   "standard": "IFS",
+   "version": "01",
+   "responsible": null,
+   "status": "Активен",
+   "match_status": "link",
+   "matched_drive_file_id": "13bd5fc4277818b2af1f8b30563abee53",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 17,
+   "run_id": 1,
+   "sheet_title": "Мапа",
+   "row_number": 19,
+   "cells": {
+    "Код": "GG-PR-01",
+    "Линк": "отвори",
+    "Р.бр.": "17",
+    "Статус": "Активен",
+    "Верзија": "01",
+    "Стандард": "GLOBALG.A.P.",
+    "Вид на документ": "Процедура",
+    "Назив на документ": "Заштита на растенија"
+   },
+   "links": [
+    "https://drive.google.com/file/d/1d43f8886072ce48d2ae6870ed4f8e9de/view?usp=sharing"
+   ],
+   "code": "GG-PR-01",
+   "title": "Заштита на растенија",
+   "doc_type": "Процедура",
+   "standard": "GLOBALG.A.P.",
+   "version": "01",
+   "responsible": null,
+   "status": "Активен",
+   "match_status": "link",
+   "matched_drive_file_id": "1d43f8886072ce48d2ae6870ed4f8e9de",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 18,
+   "run_id": 1,
+   "sheet_title": "Мапа",
+   "row_number": 20,
+   "cells": {
+    "Код": "GG-PR-02",
+    "Линк": "отвори",
+    "Р.бр.": "18",
+    "Статус": "Активен",
+    "Верзија": "02",
+    "Стандард": "GLOBALG.A.P.",
+    "Вид на документ": "Процедура",
+    "Назив на документ": "Наводнување и квалитет на вода"
+   },
+   "links": [
+    "https://drive.google.com/file/d/1266856b59e9e4cc0ca99e808921f1fa3/view?usp=sharing"
+   ],
+   "code": "GG-PR-02",
+   "title": "Наводнување и квалитет на вода",
+   "doc_type": "Процедура",
+   "standard": "GLOBALG.A.P.",
+   "version": "02",
+   "responsible": null,
+   "status": "Активен",
+   "match_status": "link",
+   "matched_drive_file_id": "1266856b59e9e4cc0ca99e808921f1fa3",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 19,
+   "run_id": 1,
+   "sheet_title": "Мапа",
+   "row_number": 21,
+   "cells": {
+    "Код": "GG-PR-03",
+    "Линк": "отвори",
+    "Р.бр.": "19",
+    "Статус": "Активен",
+    "Верзија": "01",
+    "Стандард": "GLOBALG.A.P.",
+    "Вид на документ": "Процедура",
+    "Назив на документ": "Хигиена при берба"
+   },
+   "links": [
+    "https://drive.google.com/file/d/167c376f135ba00acb4850f2769988a7d/view?usp=sharing"
+   ],
+   "code": "GG-PR-03",
+   "title": "Хигиена при берба",
+   "doc_type": "Процедура",
+   "standard": "GLOBALG.A.P.",
+   "version": "01",
+   "responsible": null,
+   "status": "Активен",
+   "match_status": "link",
+   "matched_drive_file_id": "167c376f135ba00acb4850f2769988a7d",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 20,
+   "run_id": 1,
+   "sheet_title": "Мапа",
+   "row_number": 22,
+   "cells": {
+    "Код": "GG-ПЛ-01",
+    "Линк": "отвори",
+    "Р.бр.": "20",
+    "Статус": "Активен",
+    "Верзија": "01",
+    "Стандард": "GLOBALG.A.P.",
+    "Вид на документ": "План",
+    "Назив на документ": "План за ѓубрење"
+   },
+   "links": [
+    "https://drive.google.com/file/d/1a63b5f309d0eb5958b3ca9746a29a802/view?usp=sharing"
+   ],
+   "code": "GG-ПЛ-01",
+   "title": "План за ѓубрење",
+   "doc_type": "План",
+   "standard": "GLOBALG.A.P.",
+   "version": "01",
+   "responsible": null,
+   "status": "Активен",
+   "match_status": "link",
+   "matched_drive_file_id": "1a63b5f309d0eb5958b3ca9746a29a802",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 21,
+   "run_id": 1,
+   "sheet_title": "Мапа",
+   "row_number": 23,
+   "cells": {
+    "Код": "PR-12",
+    "Линк": "",
+    "Р.бр.": "21",
+    "Статус": "Повлечен",
+    "Верзија": "01",
+    "Стандард": "IFS",
+    "Вид на документ": "Процедура",
+    "Назив на документ": "Стара процедура за отпад"
+   },
+   "links": [],
+   "code": "PR-12",
+   "title": "Стара процедура за отпад",
+   "doc_type": "Процедура",
+   "standard": "IFS",
+   "version": "01",
+   "responsible": null,
+   "status": "Повлечен",
+   "match_status": "not_found",
+   "matched_drive_file_id": null,
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 22,
+   "run_id": 1,
+   "sheet_title": "дневно",
+   "row_number": 2,
+   "cells": {
+    "ID": "F-05",
+    "Линк": "линк",
+    "Назив": "Чек-листа за хигиена",
+    "контрола": "QM",
+    "одговорни лица": "Оператор",
+    "Одговорен - според IFS": "оператор"
+   },
+   "links": [
+    "https://drive.google.com/file/d/1d173a2d357a4429a5f9e8a20714e3a49/view"
+   ],
+   "code": "F-05",
+   "title": "Чек-листа за хигиена",
+   "doc_type": null,
+   "standard": "оператор",
+   "version": null,
+   "responsible": null,
+   "status": null,
+   "match_status": "link",
+   "matched_drive_file_id": "1d173a2d357a4429a5f9e8a20714e3a49",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 23,
+   "run_id": 1,
+   "sheet_title": "по потреба",
+   "row_number": 2,
+   "cells": {
+    "ID": "PR-02",
+    "линк": "линк",
+    "назив": "Прием на суровини",
+    "контрола": "QM",
+    "одговорен": "HACCP",
+    "одговорност за подготвка": "Магационер"
+   },
+   "links": [
+    "https://drive.google.com/file/d/14ce1788946bb51c61005edf3337cf05f/view"
+   ],
+   "code": "PR-02",
+   "title": "Прием на суровини",
+   "doc_type": null,
+   "standard": null,
+   "version": null,
+   "responsible": "HACCP",
+   "status": null,
+   "match_status": "link",
+   "matched_drive_file_id": "14ce1788946bb51c61005edf3337cf05f",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 24,
+   "run_id": 1,
+   "sheet_title": "по потреба",
+   "row_number": 3,
+   "cells": {
+    "ID": "F-07",
+    "линк": "линк",
+    "назив": "Записник за прием на роба",
+    "контрола": "QM",
+    "одговорен": "магацин",
+    "одговорност за подготвка": "Магационер"
+   },
+   "links": [
+    "https://drive.google.com/file/d/1f9785440b6dcd28196a613d50c96169f/view"
+   ],
+   "code": "F-07",
+   "title": "Записник за прием на роба",
+   "doc_type": null,
+   "standard": null,
+   "version": null,
+   "responsible": "магацин",
+   "status": null,
+   "match_status": "link",
+   "matched_drive_file_id": "1f9785440b6dcd28196a613d50c96169f",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 25,
+   "run_id": 1,
+   "sheet_title": "распоред на обврски ",
+   "row_number": 3,
+   "cells": {
+    "КОГА?": "квартално",
+    "КОГА ?": "2хмесечно",
+    "Верзија": "01",
+    "КОГА ? (2)": "",
+    "Колона A": "1",
+    "КОЈ ПОПОЛНУВА": "QM",
+    "КОЈ КОНТРОЛИРА": "Раководител",
+    "КОЈ ВЕРИФИЦИРА?": "",
+    "име на документ": "Следливост и отповикување",
+    "Шифра на документ": "PR-03",
+    "доказ за верификација": "записник"
+   },
+   "links": [],
+   "code": "PR-03",
+   "title": "Следливост и отповикување",
+   "doc_type": null,
+   "standard": null,
+   "version": "01",
+   "responsible": null,
+   "status": null,
+   "match_status": "code",
+   "matched_drive_file_id": "17017fccc321fa4cc5d5f178d88532046",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 26,
+   "run_id": 1,
+   "sheet_title": "распоред на обврски ",
+   "row_number": 4,
+   "cells": {
+    "КОГА?": "квартално",
+    "КОГА ?": "месечно",
+    "Верзија": "02",
+    "КОГА ? (2)": "",
+    "Колона A": "2",
+    "КОЈ ПОПОЛНУВА": "Хигиена Про",
+    "КОЈ КОНТРОЛИРА": "QM",
+    "КОЈ ВЕРИФИЦИРА?": "",
+    "име на документ": "Контрола на штетници",
+    "Шифра на документ": "PR-06",
+    "доказ за верификација": "извештај"
+   },
+   "links": [],
+   "code": "PR-06",
+   "title": "Контрола на штетници",
+   "doc_type": null,
+   "standard": null,
+   "version": "02",
+   "responsible": null,
+   "status": null,
+   "match_status": "code",
+   "matched_drive_file_id": "1be5cd3f1577cc2c9f2857e462384b20a",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 27,
+   "run_id": 1,
+   "sheet_title": "распоред на обврски ",
+   "row_number": 5,
+   "cells": {
+    "КОГА?": "годишно",
+    "КОГА ?": "квартално",
+    "Верзија": "01",
+    "КОГА ? (2)": "",
+    "Колона A": "3",
+    "КОЈ ПОПОЛНУВА": "Одржување",
+    "КОЈ КОНТРОЛИРА": "QM",
+    "КОЈ ВЕРИФИЦИРА?": "",
+    "име на документ": "Калибрација и одржување",
+    "Шифра на документ": "PR-11",
+    "доказ за верификација": "записник"
+   },
+   "links": [],
+   "code": "PR-11",
+   "title": "Калибрација и одржување",
+   "doc_type": null,
+   "standard": null,
+   "version": "01",
+   "responsible": null,
+   "status": null,
+   "match_status": "code",
+   "matched_drive_file_id": "195a7067434d5743483dca2434482c5c5",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  },
+  {
+   "id": 28,
+   "run_id": 1,
+   "sheet_title": "распоред на обврски ",
+   "row_number": 6,
+   "cells": {
+    "КОГА?": "месечно",
+    "КОГА ?": "неделно",
+    "Верзија": "04",
+    "КОГА ? (2)": "",
+    "Колона A": "4",
+    "КОЈ ПОПОЛНУВА": "HACCP тим",
+    "КОЈ КОНТРОЛИРА": "QM",
+    "КОЈ ВЕРИФИЦИРА?": "",
+    "име на документ": "HACCP план",
+    "Шифра на документ": "PR-10",
+    "доказ за верификација": "потпис"
+   },
+   "links": [],
+   "code": "PR-10",
+   "title": "HACCP план",
+   "doc_type": null,
+   "standard": null,
+   "version": "04",
+   "responsible": null,
+   "status": null,
+   "match_status": "code",
+   "matched_drive_file_id": "1224fbef6c34f0f2af26d661c21826ea3",
+   "candidates": [],
+   "note": null,
+   "source": "ifs"
+  }
+ ],
+ "items": [
+  {
+   "id": 1,
+   "run_id": 1,
+   "drive_file_id": "1RootFolderIliosDokumentacija00001",
+   "parent_drive_id": null,
+   "name": "ILIOS Документација",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација",
+   "depth": 0,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/1RootFolderIliosDokumentacija00001",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 4,
+   "run_id": 1,
+   "drive_file_id": "115de9b0ce605ff1247174b2688eb4fe4",
+   "parent_drive_id": "1RootFolderIliosDokumentacija00001",
+   "name": "00 Master Mapping",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/00 Master Mapping",
+   "depth": 1,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/115de9b0ce605ff1247174b2688eb4fe4",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 9,
+   "run_id": 1,
+   "drive_file_id": "1067240c3145798330cc1c321407ee31f",
+   "parent_drive_id": "115de9b0ce605ff1247174b2688eb4fe4",
+   "name": "ILIOS Master Mapping",
+   "mime_type": "application/vnd.google-apps.spreadsheet",
+   "kind": "gsheet",
+   "path": "/ILIOS Документација/00 Master Mapping/ILIOS Master Mapping",
+   "depth": 2,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1067240c3145798330cc1c321407ee31f/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": "table",
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 3,
+   "run_id": 1,
+   "drive_file_id": "14892c6edba86a99dd5f0ae2fea609f03",
+   "parent_drive_id": "1RootFolderIliosDokumentacija00001",
+   "name": "GLOBALG.A.P",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/GLOBALG.A.P",
+   "depth": 1,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/14892c6edba86a99dd5f0ae2fea609f03",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 7,
+   "run_id": 1,
+   "drive_file_id": "1896a2c636ed144273d61dab920780d98",
+   "parent_drive_id": "14892c6edba86a99dd5f0ae2fea609f03",
+   "name": "01_ОСНОВНИ ДОКУМЕНТИ_GG",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/GLOBALG.A.P/01_ОСНОВНИ ДОКУМЕНТИ_GG",
+   "depth": 2,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/1896a2c636ed144273d61dab920780d98",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 18,
+   "run_id": 1,
+   "drive_file_id": "1fd469ce94c1c352707e1bb6dfbc44b93",
+   "parent_drive_id": "1896a2c636ed144273d61dab920780d98",
+   "name": "ГЛОБАЛ ГАП",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/GLOBALG.A.P/01_ОСНОВНИ ДОКУМЕНТИ_GG/ГЛОБАЛ ГАП",
+   "depth": 3,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/1fd469ce94c1c352707e1bb6dfbc44b93",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 52,
+   "run_id": 1,
+   "drive_file_id": "1d284e33c69110354a47913e757b4908d",
+   "parent_drive_id": "1fd469ce94c1c352707e1bb6dfbc44b93",
+   "name": "Евиденција",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/GLOBALG.A.P/01_ОСНОВНИ ДОКУМЕНТИ_GG/ГЛОБАЛ ГАП/Евиденција",
+   "depth": 4,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/1d284e33c69110354a47913e757b4908d",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 70,
+   "run_id": 1,
+   "drive_file_id": "1fa7dad401cec72c90233d91c6faaf0df",
+   "parent_drive_id": "1d284e33c69110354a47913e757b4908d",
+   "name": "EL -GG-ODE-OPR-002 -ЕВИДЕНЦИЈА ЗА ЧИСТЕЊЕ И ДЕЗИНФЕКЦИЈА НА ОПРЕМА.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/GLOBALG.A.P/01_ОСНОВНИ ДОКУМЕНТИ_GG/ГЛОБАЛ ГАП/Евиденција/EL -GG-ODE-OPR-002 -ЕВИДЕНЦИЈА ЗА ЧИСТЕЊЕ И ДЕЗИНФЕКЦИЈА НА ОПРЕМА.xlsx",
+   "depth": 5,
+   "size_bytes": 24000,
+   "md5": "001d08533b0d",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1fa7dad401cec72c90233d91c6faaf0df/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "GG-ODE-OPR-002",
+   "category": "register",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "ЕВИДЕНЦИЈА НА ОДРЖУВАЕЕР И ДЕЗИ",
+      "headers": [
+       "Датум",
+       "Опрема",
+       "Средство",
+       "Извршил"
+      ],
+      "data_rows": 10,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     },
+     {
+      "roles": {
+       "date": "Датум",
+       "status": "Статус",
+       "responsible": "Одговорен"
+      },
+      "title": "CAPA _Log",
+      "headers": [
+       "Датум",
+       "Неусогласеност",
+       "Корективна мерка",
+       "Одговорен",
+       "Статус"
+      ],
+      "data_rows": 4,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 72,
+   "run_id": 1,
+   "drive_file_id": "1c23999642dc09ec47b2fcddc54c3e5f5",
+   "parent_drive_id": "1d284e33c69110354a47913e757b4908d",
+   "name": "ДНЕВНА ПРОВЕРКА НА ОРАНЖЕРИИ.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/GLOBALG.A.P/01_ОСНОВНИ ДОКУМЕНТИ_GG/ГЛОБАЛ ГАП/Евиденција/ДНЕВНА ПРОВЕРКА НА ОРАНЖЕРИИ.xlsx",
+   "depth": 5,
+   "size_bytes": 24000,
+   "md5": "00a37a813a63",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1c23999642dc09ec47b2fcddc54c3e5f5/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": "table",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум",
+       "status": "Состојба",
+       "department": "Сектор"
+      },
+      "title": "Дневна проверка",
+      "headers": [
+       "Датум",
+       "Сектор",
+       "Состојба",
+       "Проверил"
+      ],
+      "data_rows": 40,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 74,
+   "run_id": 1,
+   "drive_file_id": "1b362cb7904fbda6e92855884fe85a5a1",
+   "parent_drive_id": "1d284e33c69110354a47913e757b4908d",
+   "name": "ЕВИДЕНЦИСКИ ЛИСТИ - ГЛОБАЛ ГАП.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/GLOBALG.A.P/01_ОСНОВНИ ДОКУМЕНТИ_GG/ГЛОБАЛ ГАП/Евиденција/ЕВИДЕНЦИСКИ ЛИСТИ - ГЛОБАЛ ГАП.xlsx",
+   "depth": 5,
+   "size_bytes": 24000,
+   "md5": "00c0d228cb60",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1b362cb7904fbda6e92855884fe85a5a1/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": "table",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум на берба",
+       "department": "Сектор"
+      },
+      "title": "ЗАПИС ЗА ОТКОС",
+      "headers": [
+       "Датум на берба",
+       "Лот",
+       "Модул",
+       "Сектор",
+       "Температура ≤4°C (ДА/НЕ)"
+      ],
+      "data_rows": 12,
+      "header_row": 1,
+      "date_columns": [
+       "Датум на берба"
+      ],
+      "years_in_sample": [
+       2026,
+       2026
+      ]
+     },
+     {
+      "roles": {
+       "date": "Датум",
+       "department": "Сектор"
+      },
+      "title": "Подготвка на почва",
+      "headers": [
+       "Датум",
+       "Модул",
+       "Сектор",
+       "Култура",
+       "Активност"
+      ],
+      "data_rows": 3,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2026,
+       2026
+      ]
+     },
+     {
+      "roles": {
+       "date": "Датум",
+       "department": "Сектор"
+      },
+      "title": "Садење",
+      "headers": [
+       "Датум",
+       "Модул",
+       "Сектор",
+       "Култура (рукола/спанаќ/радичио)"
+      ],
+      "data_rows": 3,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2026,
+       2026
+      ]
+     },
+     {
+      "roles": {
+       "date": "Датум",
+       "department": "Сектор"
+      },
+      "title": "Прихрана",
+      "headers": [
+       "Датум",
+       "Модул",
+       "Сектор",
+       "Култура",
+       "Ѓубриво",
+       "Количина"
+      ],
+      "data_rows": 3,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2026,
+       2026
+      ]
+     },
+     {
+      "roles": {
+       "date": "Датум",
+       "department": "Сектор"
+      },
+      "title": "заштита",
+      "headers": [
+       "Датум",
+       "Модул",
+       "Сектор",
+       "Култура",
+       "Препарат",
+       "Активна материја",
+       "Каренца (денови)"
+      ],
+      "data_rows": 3,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2026,
+       2026
+      ]
+     },
+     {
+      "roles": {
+       "date": "Датум",
+       "department": "Сектор"
+      },
+      "title": "Наводнување",
+      "headers": [
+       "Датум",
+       "Модул",
+       "Сектор",
+       "Количина вода (m3)"
+      ],
+      "data_rows": 18,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2026,
+       2026
+      ]
+     },
+     {
+      "roles": {
+       "date": "Датум на испорака"
+      },
+      "title": "ЗАПИС - Продажба",
+      "headers": [
+       "Датум на испорака",
+       "Лот",
+       "Купувач"
+      ],
+      "data_rows": 12,
+      "header_row": 1,
+      "date_columns": [
+       "Датум на испорака"
+      ],
+      "years_in_sample": [
+       2026,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 75,
+   "run_id": 1,
+   "drive_file_id": "118fa57b9b0ebdeaeb83fe802c9a7a51b",
+   "parent_drive_id": "1d284e33c69110354a47913e757b4908d",
+   "name": "Листа на препарати.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/GLOBALG.A.P/01_ОСНОВНИ ДОКУМЕНТИ_GG/ГЛОБАЛ ГАП/Евиденција/Листа на препарати.xlsx",
+   "depth": 5,
+   "size_bytes": 24000,
+   "md5": "00c8d8d3907f",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/118fa57b9b0ebdeaeb83fe802c9a7a51b/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": "register",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {},
+      "title": "Sheet1",
+      "headers": [
+       "Products",
+       "АКТИВНА СУПСТАНВА",
+       "РЕГИСТРИРАНО ВО МКД /ЕУ"
+      ],
+      "data_rows": 4,
+      "header_row": 1,
+      "date_columns": [],
+      "years_in_sample": []
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 73,
+   "run_id": 1,
+   "drive_file_id": "1352cb6cbd553fb48525922fde7cfb4ae",
+   "parent_drive_id": "1d284e33c69110354a47913e757b4908d",
+   "name": "МЕСЕЧНО ОДРЖУВАЊЕ НА ОПРЕМА.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/GLOBALG.A.P/01_ОСНОВНИ ДОКУМЕНТИ_GG/ГЛОБАЛ ГАП/Евиденција/МЕСЕЧНО ОДРЖУВАЊЕ НА ОПРЕМА.xlsx",
+   "depth": 5,
+   "size_bytes": 24000,
+   "md5": "00db6fcfd745",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1352cb6cbd553fb48525922fde7cfb4ae/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": "table",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "Одржување опрема - детално",
+      "headers": [
+       "Датум",
+       "Опрема",
+       "Активност",
+       "Извршил"
+      ],
+      "data_rows": 12,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 71,
+   "run_id": 1,
+   "drive_file_id": "1de619d7de08319112796fd9c0d905afa",
+   "parent_drive_id": "1d284e33c69110354a47913e757b4908d",
+   "name": "ПРЕСМЕТКИ ЗА ЗАШТИТА -PPP.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/GLOBALG.A.P/01_ОСНОВНИ ДОКУМЕНТИ_GG/ГЛОБАЛ ГАП/Евиденција/ПРЕСМЕТКИ ЗА ЗАШТИТА -PPP.xlsx",
+   "depth": 5,
+   "size_bytes": 24000,
+   "md5": "00654a0fe018",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1de619d7de08319112796fd9c0d905afa/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": "table",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум",
+       "department": "сектор"
+      },
+      "title": "Набљудување",
+      "headers": [
+       "Датум",
+       "Култура",
+       "сектор",
+       "Достигнат праг (Да/Не)"
+      ],
+      "data_rows": 3,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2026,
+       2026
+      ]
+     },
+     {
+      "roles": {
+       "date": "Датум",
+       "department": "сектор"
+      },
+      "title": "PPP Одлука",
+      "headers": [
+       "Датум",
+       "Култура",
+       "сектор",
+       "Применет PPP (производ)",
+       "Каренца (денови)",
+       "Датум на апликација"
+      ],
+      "data_rows": 3,
+      "header_row": 1,
+      "date_columns": [
+       "Датум",
+       "Датум на апликација"
+      ],
+      "years_in_sample": [
+       2026,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 53,
+   "run_id": 1,
+   "drive_file_id": "1362f6cdbe73ab8dbc69d17ff8a6fe24a",
+   "parent_drive_id": "1fd469ce94c1c352707e1bb6dfbc44b93",
+   "name": "Регистри",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/GLOBALG.A.P/01_ОСНОВНИ ДОКУМЕНТИ_GG/ГЛОБАЛ ГАП/Регистри",
+   "depth": 4,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/1362f6cdbe73ab8dbc69d17ff8a6fe24a",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 76,
+   "run_id": 1,
+   "drive_file_id": "19e117ef579dabe9d5f60ece9f5850500",
+   "parent_drive_id": "1362f6cdbe73ab8dbc69d17ff8a6fe24a",
+   "name": "EL -GG-ODE-OPR-002 -ЕВИДЕНЦИЈА ЗА ЧИСТЕЊЕ И ДЕЗИНФЕКЦИЈА НА ОПРЕМА.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/GLOBALG.A.P/01_ОСНОВНИ ДОКУМЕНТИ_GG/ГЛОБАЛ ГАП/Регистри/EL -GG-ODE-OPR-002 -ЕВИДЕНЦИЈА ЗА ЧИСТЕЊЕ И ДЕЗИНФЕКЦИЈА НА ОПРЕМА.xlsx",
+   "depth": 5,
+   "size_bytes": 24000,
+   "md5": "000e273bad4d",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/19e117ef579dabe9d5f60ece9f5850500/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "GG-ODE-OPR-002",
+   "category": "register",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "ЕВИДЕНЦИЈА НА ОДРЖУВАЕЕР И ДЕЗИ",
+      "headers": [
+       "Датум",
+       "Опрема",
+       "Средство",
+       "Извршил"
+      ],
+      "data_rows": 10,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     },
+     {
+      "roles": {
+       "date": "Датум",
+       "status": "Статус",
+       "responsible": "Одговорен"
+      },
+      "title": "CAPA _Log",
+      "headers": [
+       "Датум",
+       "Неусогласеност",
+       "Корективна мерка",
+       "Одговорен",
+       "Статус"
+      ],
+      "data_rows": 4,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2026,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 78,
+   "run_id": 1,
+   "drive_file_id": "1427faa6c4ab30f051c36d52f9e011e24",
+   "parent_drive_id": "1362f6cdbe73ab8dbc69d17ff8a6fe24a",
+   "name": "EL-GG-DNE-PRO -001 - ДНЕВНА ПРОВЕРКА НА ОРАНЖЕРИИ.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/GLOBALG.A.P/01_ОСНОВНИ ДОКУМЕНТИ_GG/ГЛОБАЛ ГАП/Регистри/EL-GG-DNE-PRO -001 - ДНЕВНА ПРОВЕРКА НА ОРАНЖЕРИИ.xlsx",
+   "depth": 5,
+   "size_bytes": 24000,
+   "md5": "009d5568b686",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1427faa6c4ab30f051c36d52f9e011e24/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": "table",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум",
+       "status": "Состојба",
+       "department": "Сектор"
+      },
+      "title": "Дневна проверка",
+      "headers": [
+       "Датум",
+       "Сектор",
+       "Состојба",
+       "Проверил"
+      ],
+      "data_rows": 40,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 80,
+   "run_id": 1,
+   "drive_file_id": "157a280fd51f5aafa4faa22e5f580fe92",
+   "parent_drive_id": "1362f6cdbe73ab8dbc69d17ff8a6fe24a",
+   "name": "EL-GG-VRE-MKL-003 -ЕВИДЕНЦИЈА НА ВРЕМЕНСКИ УСЛОВИ .xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/GLOBALG.A.P/01_ОСНОВНИ ДОКУМЕНТИ_GG/ГЛОБАЛ ГАП/Регистри/EL-GG-VRE-MKL-003 -ЕВИДЕНЦИЈА НА ВРЕМЕНСКИ УСЛОВИ .xlsx",
+   "depth": 5,
+   "size_bytes": 24000,
+   "md5": "006141b6f793",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/157a280fd51f5aafa4faa22e5f580fe92/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "GG-VRE-MKL-003",
+   "category": "register",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "Октомври",
+      "headers": [
+       "Датум",
+       "Температура",
+       "Врнежи (mm)",
+       "Ветер"
+      ],
+      "data_rows": 8,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     },
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "Ноември",
+      "headers": [
+       "Датум",
+       "Температура",
+       "Врнежи (mm)",
+       "Ветер"
+      ],
+      "data_rows": 8,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 81,
+   "run_id": 1,
+   "drive_file_id": "177a9738675574f00ba5db86514f8cde0",
+   "parent_drive_id": "1362f6cdbe73ab8dbc69d17ff8a6fe24a",
+   "name": "Odrzuvanje_Dezinfekcija_Sealki.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/GLOBALG.A.P/01_ОСНОВНИ ДОКУМЕНТИ_GG/ГЛОБАЛ ГАП/Регистри/Odrzuvanje_Dezinfekcija_Sealki.xlsx",
+   "depth": 5,
+   "size_bytes": 24000,
+   "md5": "002245063373",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/177a9738675574f00ba5db86514f8cde0/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": "table",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "Одржување и дезинфекција",
+      "headers": [
+       "Датум",
+       "Сеалка",
+       "Средство",
+       "Извршил"
+      ],
+      "data_rows": 6,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 79,
+   "run_id": 1,
+   "drive_file_id": "1b149975ffd77888e18f63df39bc00780",
+   "parent_drive_id": "1362f6cdbe73ab8dbc69d17ff8a6fe24a",
+   "name": "ЕL - GG- ODR-OPR -MES-001 -МЕСЕЧНО ОДРЖУВАЊЕ НА ОПРЕМА И МЕХАНУЗАЦИЈА xlsx.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/GLOBALG.A.P/01_ОСНОВНИ ДОКУМЕНТИ_GG/ГЛОБАЛ ГАП/Регистри/ЕL - GG- ODR-OPR -MES-001 -МЕСЕЧНО ОДРЖУВАЊЕ НА ОПРЕМА И МЕХАНУЗАЦИЈА xlsx.xlsx",
+   "depth": 5,
+   "size_bytes": 24000,
+   "md5": "00173e016fc8",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1b149975ffd77888e18f63df39bc00780/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "MES-001",
+   "category": "table",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "Одржување опрема - детално",
+      "headers": [
+       "Датум",
+       "Опрема",
+       "Активност",
+       "Извршил"
+      ],
+      "data_rows": 12,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 77,
+   "run_id": 1,
+   "drive_file_id": "14afe7ced276e92a40a3b278f35360cbc",
+   "parent_drive_id": "1362f6cdbe73ab8dbc69d17ff8a6fe24a",
+   "name": "ПРЕСМЕТКИ ЗА ЗАШТИТА -PPP.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/GLOBALG.A.P/01_ОСНОВНИ ДОКУМЕНТИ_GG/ГЛОБАЛ ГАП/Регистри/ПРЕСМЕТКИ ЗА ЗАШТИТА -PPP.xlsx",
+   "depth": 5,
+   "size_bytes": 24000,
+   "md5": "003ed4237874",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/14afe7ced276e92a40a3b278f35360cbc/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": "table",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум",
+       "department": "сектор"
+      },
+      "title": "Набљудување",
+      "headers": [
+       "Датум",
+       "Култура",
+       "сектор",
+       "Достигнат праг (Да/Не)"
+      ],
+      "data_rows": 3,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2026,
+       2026
+      ]
+     },
+     {
+      "roles": {
+       "date": "Датум",
+       "department": "сектор"
+      },
+      "title": "PPP Одлука",
+      "headers": [
+       "Датум",
+       "Култура",
+       "сектор",
+       "Применет PPP (производ)",
+       "Каренца (денови)",
+       "Датум на апликација"
+      ],
+      "data_rows": 3,
+      "header_row": 1,
+      "date_columns": [
+       "Датум",
+       "Датум на апликација"
+      ],
+      "years_in_sample": [
+       2026,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 17,
+   "run_id": 1,
+   "drive_file_id": "1c4ba1683db5e6b402fb0fdcd128e6a31",
+   "parent_drive_id": "1896a2c636ed144273d61dab920780d98",
+   "name": "Процедури",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/GLOBALG.A.P/01_ОСНОВНИ ДОКУМЕНТИ_GG/Процедури",
+   "depth": 3,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/1c4ba1683db5e6b402fb0fdcd128e6a31",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 48,
+   "run_id": 1,
+   "drive_file_id": "1d43f8886072ce48d2ae6870ed4f8e9de",
+   "parent_drive_id": "1c4ba1683db5e6b402fb0fdcd128e6a31",
+   "name": "GG-PR-01 Заштита на растенија.pdf",
+   "mime_type": "application/pdf",
+   "kind": "pdf",
+   "path": "/ILIOS Документација/GLOBALG.A.P/01_ОСНОВНИ ДОКУМЕНТИ_GG/Процедури/GG-PR-01 Заштита на растенија.pdf",
+   "depth": 4,
+   "size_bytes": 48211,
+   "md5": "008f4115b3af",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1d43f8886072ce48d2ae6870ed4f8e9de/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "GG-PR-01",
+   "category": "other",
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 49,
+   "run_id": 1,
+   "drive_file_id": "1266856b59e9e4cc0ca99e808921f1fa3",
+   "parent_drive_id": "1c4ba1683db5e6b402fb0fdcd128e6a31",
+   "name": "GG-PR-02 Наводнување и квалитет на вода.pdf",
+   "mime_type": "application/pdf",
+   "kind": "pdf",
+   "path": "/ILIOS Документација/GLOBALG.A.P/01_ОСНОВНИ ДОКУМЕНТИ_GG/Процедури/GG-PR-02 Наводнување и квалитет на вода.pdf",
+   "depth": 4,
+   "size_bytes": 48211,
+   "md5": "00159f12bbb9",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1266856b59e9e4cc0ca99e808921f1fa3/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "GG-PR-02",
+   "category": "other",
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 50,
+   "run_id": 1,
+   "drive_file_id": "167c376f135ba00acb4850f2769988a7d",
+   "parent_drive_id": "1c4ba1683db5e6b402fb0fdcd128e6a31",
+   "name": "GG-PR-03 Хигиена при берба.pdf",
+   "mime_type": "application/pdf",
+   "kind": "pdf",
+   "path": "/ILIOS Документација/GLOBALG.A.P/01_ОСНОВНИ ДОКУМЕНТИ_GG/Процедури/GG-PR-03 Хигиена при берба.pdf",
+   "depth": 4,
+   "size_bytes": 48211,
+   "md5": "00392159da66",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/167c376f135ba00acb4850f2769988a7d/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "GG-PR-03",
+   "category": "other",
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 51,
+   "run_id": 1,
+   "drive_file_id": "1a63b5f309d0eb5958b3ca9746a29a802",
+   "parent_drive_id": "1c4ba1683db5e6b402fb0fdcd128e6a31",
+   "name": "GG-ПЛ-01 План за ѓубрење.pdf",
+   "mime_type": "application/pdf",
+   "kind": "pdf",
+   "path": "/ILIOS Документација/GLOBALG.A.P/01_ОСНОВНИ ДОКУМЕНТИ_GG/Процедури/GG-ПЛ-01 План за ѓубрење.pdf",
+   "depth": 4,
+   "size_bytes": 48211,
+   "md5": "001d4f8823ce",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1a63b5f309d0eb5958b3ca9746a29a802/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "GG-ПЛ-01",
+   "category": "plan",
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 8,
+   "run_id": 1,
+   "drive_file_id": "1a43ebf3204bbe0002ce32f16e5cc0edd",
+   "parent_drive_id": "14892c6edba86a99dd5f0ae2fea609f03",
+   "name": "02_ИМПЛЕМЕНТАЦИЈА",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/GLOBALG.A.P/02_ИМПЛЕМЕНТАЦИЈА",
+   "depth": 2,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/1a43ebf3204bbe0002ce32f16e5cc0edd",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 19,
+   "run_id": 1,
+   "drive_file_id": "1fee6571efa42acb29d9f24de6065f5cd",
+   "parent_drive_id": "1a43ebf3204bbe0002ce32f16e5cc0edd",
+   "name": "ЕВИДЕНЦИСКИ ЛИСТИ",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/GLOBALG.A.P/02_ИМПЛЕМЕНТАЦИЈА/ЕВИДЕНЦИСКИ ЛИСТИ",
+   "depth": 3,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/1fee6571efa42acb29d9f24de6065f5cd",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 54,
+   "run_id": 1,
+   "drive_file_id": "1b3b323d3c3e9fc2c666aaa200ceb73f1",
+   "parent_drive_id": "1fee6571efa42acb29d9f24de6065f5cd",
+   "name": "EL -GG-ODE-OPR-002 -ЕВИДЕНЦИЈА ЗА ЧИСТЕЊЕ И ДЕЗИНФЕКЦИЈА НА ОПРЕМА.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/GLOBALG.A.P/02_ИМПЛЕМЕНТАЦИЈА/ЕВИДЕНЦИСКИ ЛИСТИ/EL -GG-ODE-OPR-002 -ЕВИДЕНЦИЈА ЗА ЧИСТЕЊЕ И ДЕЗИНФЕКЦИЈА НА ОПРЕМА.xlsx",
+   "depth": 4,
+   "size_bytes": 24000,
+   "md5": "0026e69c1cd6",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1b3b323d3c3e9fc2c666aaa200ceb73f1/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "GG-ODE-OPR-002",
+   "category": "register",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "ЕВИДЕНЦИЈА НА ОДРЖУВАЕЕР И ДЕЗИ",
+      "headers": [
+       "Датум",
+       "Опрема",
+       "Средство",
+       "Извршил"
+      ],
+      "data_rows": 10,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     },
+     {
+      "roles": {
+       "date": "Датум",
+       "status": "Статус",
+       "responsible": "Одговорен"
+      },
+      "title": "CAPA _Log",
+      "headers": [
+       "Датум",
+       "Неусогласеност",
+       "Корективна мерка",
+       "Одговорен",
+       "Статус"
+      ],
+      "data_rows": 4,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2026,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 56,
+   "run_id": 1,
+   "drive_file_id": "18029f29d0213280430fa14b02f168e64",
+   "parent_drive_id": "1fee6571efa42acb29d9f24de6065f5cd",
+   "name": "ДНЕВНА ПРОВЕРКА НА ОРАНЖЕРИИ.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/GLOBALG.A.P/02_ИМПЛЕМЕНТАЦИЈА/ЕВИДЕНЦИСКИ ЛИСТИ/ДНЕВНА ПРОВЕРКА НА ОРАНЖЕРИИ.xlsx",
+   "depth": 4,
+   "size_bytes": 24000,
+   "md5": "0002463c7a3a",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/18029f29d0213280430fa14b02f168e64/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": "table",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум",
+       "status": "Состојба",
+       "department": "Сектор"
+      },
+      "title": "Дневна проверка",
+      "headers": [
+       "Датум",
+       "Сектор",
+       "Состојба",
+       "Проверил"
+      ],
+      "data_rows": 40,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 57,
+   "run_id": 1,
+   "drive_file_id": "15333e970c2450fd8b562541e2dbb422c",
+   "parent_drive_id": "1fee6571efa42acb29d9f24de6065f5cd",
+   "name": "МЕСЕЧНО ОДРЖУВАЊЕ НА ОПРЕМА.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/GLOBALG.A.P/02_ИМПЛЕМЕНТАЦИЈА/ЕВИДЕНЦИСКИ ЛИСТИ/МЕСЕЧНО ОДРЖУВАЊЕ НА ОПРЕМА.xlsx",
+   "depth": 4,
+   "size_bytes": 24000,
+   "md5": "00c528b683cc",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/15333e970c2450fd8b562541e2dbb422c/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": "table",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "Одржување опрема - детално",
+      "headers": [
+       "Датум",
+       "Опрема",
+       "Активност",
+       "Извршил"
+      ],
+      "data_rows": 12,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 55,
+   "run_id": 1,
+   "drive_file_id": "1cf7dd3fd44a4d31d7cf55a6a7a7ada99",
+   "parent_drive_id": "1fee6571efa42acb29d9f24de6065f5cd",
+   "name": "ПРЕСМЕТКИ ЗА ЗАШТИТА -PPP.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/GLOBALG.A.P/02_ИМПЛЕМЕНТАЦИЈА/ЕВИДЕНЦИСКИ ЛИСТИ/ПРЕСМЕТКИ ЗА ЗАШТИТА -PPP.xlsx",
+   "depth": 4,
+   "size_bytes": 24000,
+   "md5": "0063f2106729",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1cf7dd3fd44a4d31d7cf55a6a7a7ada99/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": "table",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум",
+       "department": "сектор"
+      },
+      "title": "Набљудување",
+      "headers": [
+       "Датум",
+       "Култура",
+       "сектор",
+       "Достигнат праг (Да/Не)"
+      ],
+      "data_rows": 3,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2026,
+       2026
+      ]
+     },
+     {
+      "roles": {
+       "date": "Датум",
+       "department": "сектор"
+      },
+      "title": "PPP Одлука",
+      "headers": [
+       "Датум",
+       "Култура",
+       "сектор",
+       "Применет PPP (производ)",
+       "Каренца (денови)",
+       "Датум на апликација"
+      ],
+      "data_rows": 3,
+      "header_row": 1,
+      "date_columns": [
+       "Датум",
+       "Датум на апликација"
+      ],
+      "years_in_sample": [
+       2026,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 20,
+   "run_id": 1,
+   "drive_file_id": "14948a94d0bcbc6e1e441bcccea06fbd1",
+   "parent_drive_id": "1a43ebf3204bbe0002ce32f16e5cc0edd",
+   "name": "ЗАПИСНИЦИ",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/GLOBALG.A.P/02_ИМПЛЕМЕНТАЦИЈА/ЗАПИСНИЦИ",
+   "depth": 3,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/14948a94d0bcbc6e1e441bcccea06fbd1",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 58,
+   "run_id": 1,
+   "drive_file_id": "16705e4158adf8bdbead91ffc3932ea48",
+   "parent_drive_id": "14948a94d0bcbc6e1e441bcccea06fbd1",
+   "name": "Интерна_Проверка",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/GLOBALG.A.P/02_ИМПЛЕМЕНТАЦИЈА/ЗАПИСНИЦИ/Интерна_Проверка",
+   "depth": 4,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/16705e4158adf8bdbead91ffc3932ea48",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 83,
+   "run_id": 1,
+   "drive_file_id": "162fbb7f06dbaee0e239c0d7f35e81001",
+   "parent_drive_id": "16705e4158adf8bdbead91ffc3932ea48",
+   "name": "Интерна проверка ГРАСП 2026.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/GLOBALG.A.P/02_ИМПЛЕМЕНТАЦИЈА/ЗАПИСНИЦИ/Интерна_Проверка/Интерна проверка ГРАСП 2026.xlsx",
+   "depth": 5,
+   "size_bytes": 24000,
+   "md5": "0062dd32ec1c",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/162fbb7f06dbaee0e239c0d7f35e81001/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": "table",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {},
+      "title": "P&amp;Cs",
+      "headers": [
+       "x",
+       "SGUID",
+       "SSGUID",
+       "Column2",
+       "PIGUID",
+       "ifna",
+       "RelatedPQ",
+       "PIGUID&NO",
+       "NA Exempt",
+       "Odeljak",
+       "Opis/Princip",
+       "Kriterijum",
+       "Nivo",
+       "DA",
+       "NE"
+      ],
+      "data_rows": 5,
+      "header_row": 1,
+      "date_columns": [],
+      "years_in_sample": []
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 82,
+   "run_id": 1,
+   "drive_file_id": "15023e41338e61bd760b24b8bb8357bf2",
+   "parent_drive_id": "16705e4158adf8bdbead91ffc3932ea48",
+   "name": "Интерна проверка Глобал ГАП 2026.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/GLOBALG.A.P/02_ИМПЛЕМЕНТАЦИЈА/ЗАПИСНИЦИ/Интерна_Проверка/Интерна проверка Глобал ГАП 2026.xlsx",
+   "depth": 5,
+   "size_bytes": 24000,
+   "md5": "0031bb1ed53d",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/15023e41338e61bd760b24b8bb8357bf2/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": "table",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {},
+      "title": "P&Cs",
+      "headers": [
+       "x",
+       "SGUID",
+       "SSGUID",
+       "Column2",
+       "PIGUID",
+       "ifna",
+       "RelatedPQ",
+       "PIGUID&NO",
+       "NA Exempt",
+       "Odeljak",
+       "Opis/Princip",
+       "Kriterijum",
+       "Nivo",
+       "DA",
+       "NE"
+      ],
+      "data_rows": 14,
+      "header_row": 1,
+      "date_columns": [],
+      "years_in_sample": []
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 2,
+   "run_id": 1,
+   "drive_file_id": "14b6f526ab4f70de83baf9c4c8cdc1412",
+   "parent_drive_id": "1RootFolderIliosDokumentacija00001",
+   "name": "IFS Food v.8",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8",
+   "depth": 1,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/14b6f526ab4f70de83baf9c4c8cdc1412",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 5,
+   "run_id": 1,
+   "drive_file_id": "1c7e3b2e8f0420cd38c3a73e258433232",
+   "parent_drive_id": "14b6f526ab4f70de83baf9c4c8cdc1412",
+   "name": "01_Основни документи",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи",
+   "depth": 2,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/1c7e3b2e8f0420cd38c3a73e258433232",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 14,
+   "run_id": 1,
+   "drive_file_id": "165b89f867545e7546a9a371b39787830",
+   "parent_drive_id": "1c7e3b2e8f0420cd38c3a73e258433232",
+   "name": "IFS_SYSTEM_NEW",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW",
+   "depth": 3,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/165b89f867545e7546a9a371b39787830",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 41,
+   "run_id": 1,
+   "drive_file_id": "1c00da16c7562ad3b6f91ebe3bcc11f3b",
+   "parent_drive_id": "165b89f867545e7546a9a371b39787830",
+   "name": "02_PRP_GMP",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/02_PRP_GMP",
+   "depth": 4,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/1c00da16c7562ad3b6f91ebe3bcc11f3b",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 60,
+   "run_id": 1,
+   "drive_file_id": "1ee5ed7a620166f6978d7e800479bf128",
+   "parent_drive_id": "1c00da16c7562ad3b6f91ebe3bcc11f3b",
+   "name": "Hygiene",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/02_PRP_GMP/Hygiene",
+   "depth": 5,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/1ee5ed7a620166f6978d7e800479bf128",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 87,
+   "run_id": 1,
+   "drive_file_id": "1657c5957796e79c8c4f06bcc306f08af",
+   "parent_drive_id": "1ee5ed7a620166f6978d7e800479bf128",
+   "name": "04_Records",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/02_PRP_GMP/Hygiene/04_Records",
+   "depth": 6,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/1657c5957796e79c8c4f06bcc306f08af",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 93,
+   "run_id": 1,
+   "drive_file_id": "1163eb94f95c1ece14fa1303e35adad5a",
+   "parent_drive_id": "1657c5957796e79c8c4f06bcc306f08af",
+   "name": "EL- HIG-PAK-003 -Дневна евиденција за чистење на машини и работни простории.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/02_PRP_GMP/Hygiene/04_Records/EL- HIG-PAK-003 -Дневна евиденција за чистење на машини и работни простории.xlsx",
+   "depth": 7,
+   "size_bytes": 24000,
+   "md5": "00aee2a12ecc",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1163eb94f95c1ece14fa1303e35adad5a/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "HIG-PAK-003",
+   "category": "register",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "Sheet1",
+      "headers": [
+       "Датум",
+       "Машина",
+       "Простор",
+       "Извршил",
+       "Контролирал"
+      ],
+      "data_rows": 28,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 94,
+   "run_id": 1,
+   "drive_file_id": "19726eb6ccb6338efdfabec43fc2b9ec4",
+   "parent_drive_id": "1657c5957796e79c8c4f06bcc306f08af",
+   "name": "EL-HIG-GAR-004 -Евиденција за одржување хигиена во заеднички простории.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/02_PRP_GMP/Hygiene/04_Records/EL-HIG-GAR-004 -Евиденција за одржување хигиена во заеднички простории.xlsx",
+   "depth": 7,
+   "size_bytes": 24000,
+   "md5": "00c1b6851c41",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/19726eb6ccb6338efdfabec43fc2b9ec4/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "EL-HIG-GAR-004",
+   "category": "register",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум",
+       "status": "Состојба"
+      },
+      "title": "Sheet1",
+      "headers": [
+       "Датум",
+       "Простор",
+       "Состојба",
+       "Извршил"
+      ],
+      "data_rows": 30,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 95,
+   "run_id": 1,
+   "drive_file_id": "1f7e7b7327bac441ba1f10aa92ecfc371",
+   "parent_drive_id": "1657c5957796e79c8c4f06bcc306f08af",
+   "name": "EL-HIG-ZKN-002 - Евиденција на здравствени книшки и отстранување од работа заради здравствени причини.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/02_PRP_GMP/Hygiene/04_Records/EL-HIG-ZKN-002 - Евиденција на здравствени книшки и отстранување од работа заради здравствени причини.xlsx",
+   "depth": 7,
+   "size_bytes": 24000,
+   "md5": "00935aa20883",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1f7e7b7327bac441ba1f10aa92ecfc371/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "EL-HIG-ZKN-002",
+   "category": "register",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "Sheet1",
+      "headers": [
+       "Датум",
+       "Вработен",
+       "Важи до",
+       "Проверил"
+      ],
+      "data_rows": 30,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 96,
+   "run_id": 1,
+   "drive_file_id": "13d69e63253f140f957a78a5d2aa7a3eb",
+   "parent_drive_id": "1657c5957796e79c8c4f06bcc306f08af",
+   "name": "EL-HIG-ZOP-001 - Евиденција за лична хигиена и користење на заштитна опрема.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/02_PRP_GMP/Hygiene/04_Records/EL-HIG-ZOP-001 - Евиденција за лична хигиена и користење на заштитна опрема.xlsx",
+   "depth": 7,
+   "size_bytes": 24000,
+   "md5": "007032e210a2",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/13d69e63253f140f957a78a5d2aa7a3eb/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "EL-HIG-ZOP-001",
+   "category": "register",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум",
+       "status": "Состојба"
+      },
+      "title": "Sheet1",
+      "headers": [
+       "Датум",
+       "Смена",
+       "Состојба",
+       "Проверил"
+      ],
+      "data_rows": 13,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 61,
+   "run_id": 1,
+   "drive_file_id": "10581ed502332cfd4ed639c06920f599f",
+   "parent_drive_id": "1c00da16c7562ad3b6f91ebe3bcc11f3b",
+   "name": "Maintenance_Calibration",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/02_PRP_GMP/Maintenance_Calibration",
+   "depth": 5,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/10581ed502332cfd4ed639c06920f599f",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 88,
+   "run_id": 1,
+   "drive_file_id": "1153ca7e990e646ca47f355c02697bbdb",
+   "parent_drive_id": "10581ed502332cfd4ed639c06920f599f",
+   "name": "05_Registers",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/02_PRP_GMP/Maintenance_Calibration/05_Registers",
+   "depth": 6,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/1153ca7e990e646ca47f355c02697bbdb",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 97,
+   "run_id": 1,
+   "drive_file_id": "1efb4a4c1032f9756abec68251f084858",
+   "parent_drive_id": "1153ca7e990e646ca47f355c02697bbdb",
+   "name": "REG-I-COP-013 -РЕГИСТАР НА КОНТРОЛА НА ЧИСТЕЊЕ НА ОПРЕМА.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/02_PRP_GMP/Maintenance_Calibration/05_Registers/REG-I-COP-013 -РЕГИСТАР НА КОНТРОЛА НА ЧИСТЕЊЕ НА ОПРЕМА.xlsx",
+   "depth": 7,
+   "size_bytes": 24000,
+   "md5": "009de77264ca",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1efb4a4c1032f9756abec68251f084858/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "REG-I-COP-013",
+   "category": "register",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "Sheet1",
+      "headers": [
+       "Датум",
+       "Опрема",
+       "Резултат",
+       "Контролирал"
+      ],
+      "data_rows": 20,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 62,
+   "run_id": 1,
+   "drive_file_id": "11b369e3730a695cea73d7fe00c556d53",
+   "parent_drive_id": "1c00da16c7562ad3b6f91ebe3bcc11f3b",
+   "name": "Packaging",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/02_PRP_GMP/Packaging",
+   "depth": 5,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/11b369e3730a695cea73d7fe00c556d53",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 89,
+   "run_id": 1,
+   "drive_file_id": "162fdd71e3e037bdeacc49c338a94641d",
+   "parent_drive_id": "11b369e3730a695cea73d7fe00c556d53",
+   "name": "04_Records",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/02_PRP_GMP/Packaging/04_Records",
+   "depth": 6,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/162fdd71e3e037bdeacc49c338a94641d",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 98,
+   "run_id": 1,
+   "drive_file_id": "15671f650a670a0fe1240970024a1ae2a",
+   "parent_drive_id": "162fdd71e3e037bdeacc49c338a94641d",
+   "name": "ЕL-PAK-SRE-008 - виденција на средства за пакување.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/02_PRP_GMP/Packaging/04_Records/ЕL-PAK-SRE-008 - виденција на средства за пакување.xlsx",
+   "depth": 7,
+   "size_bytes": 24000,
+   "md5": "008220f888b8",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/15671f650a670a0fe1240970024a1ae2a/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "ЕL-PAK-SRE-008",
+   "category": "table",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "Sheet1",
+      "headers": [
+       "Датум",
+       "Производ",
+       "Количина",
+       "Добавувач",
+       "Извршил"
+      ],
+      "data_rows": 19,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 63,
+   "run_id": 1,
+   "drive_file_id": "19c0e7743b5f7f9dd1f50902e4bf2d23f",
+   "parent_drive_id": "1c00da16c7562ad3b6f91ebe3bcc11f3b",
+   "name": "Storage_Transport",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/02_PRP_GMP/Storage_Transport",
+   "depth": 5,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/19c0e7743b5f7f9dd1f50902e4bf2d23f",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 90,
+   "run_id": 1,
+   "drive_file_id": "109e181a41b3a9a5460c35d513ebb5de7",
+   "parent_drive_id": "19c0e7743b5f7f9dd1f50902e4bf2d23f",
+   "name": "04_Records",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/02_PRP_GMP/Storage_Transport/04_Records",
+   "depth": 6,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/109e181a41b3a9a5460c35d513ebb5de7",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 99,
+   "run_id": 1,
+   "drive_file_id": "18f91579c632055a6d4d8bb3f40f0b146",
+   "parent_drive_id": "109e181a41b3a9a5460c35d513ebb5de7",
+   "name": "EL-CON-TRD-002-ЕЛ - ТРАНСПОРТ И ДИСТРИБУЦИЈА.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/02_PRP_GMP/Storage_Transport/04_Records/EL-CON-TRD-002-ЕЛ - ТРАНСПОРТ И ДИСТРИБУЦИЈА.xlsx",
+   "depth": 7,
+   "size_bytes": 24000,
+   "md5": "0007f7e330a4",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/18f91579c632055a6d4d8bb3f40f0b146/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "EL-CON-TRD-002",
+   "category": "table",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум",
+       "status": "Состојба"
+      },
+      "title": "Sheet1",
+      "headers": [
+       "Датум",
+       "Возило",
+       "Температура",
+       "Состојба",
+       "Проверил"
+      ],
+      "data_rows": 23,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 100,
+   "run_id": 1,
+   "drive_file_id": "1e16548bdca2bd0e471bb6e1eacf7d810",
+   "parent_drive_id": "109e181a41b3a9a5460c35d513ebb5de7",
+   "name": "EL-PAK-CCT-004 - ЕЛ - ККТ СКЛАДИРАЊЕ.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/02_PRP_GMP/Storage_Transport/04_Records/EL-PAK-CCT-004 - ЕЛ - ККТ СКЛАДИРАЊЕ.xlsx",
+   "depth": 7,
+   "size_bytes": 24000,
+   "md5": "00d89aa3c4c1",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1e16548bdca2bd0e471bb6e1eacf7d810/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "EL-PAK-CCT-004",
+   "category": "table",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "Sheet1",
+      "headers": [
+       "Датум",
+       "Простор",
+       "Температура",
+       "Проверил"
+      ],
+      "data_rows": 14,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 101,
+   "run_id": 1,
+   "drive_file_id": "1d77a1e355c4c29e3d609a371e57483cf",
+   "parent_drive_id": "109e181a41b3a9a5460c35d513ebb5de7",
+   "name": "EL-PAK-DIS-010 - Евиденциска листа за дистрибуција.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/02_PRP_GMP/Storage_Transport/04_Records/EL-PAK-DIS-010 - Евиденциска листа за дистрибуција.xlsx",
+   "depth": 7,
+   "size_bytes": 24000,
+   "md5": "000a24d205f2",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1d77a1e355c4c29e3d609a371e57483cf/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "EL-PAK-DIS-010",
+   "category": "table",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "Sheet1",
+      "headers": [
+       "Датум",
+       "Купувач",
+       "Производ",
+       "Лот",
+       "Количина"
+      ],
+      "data_rows": 23,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 102,
+   "run_id": 1,
+   "drive_file_id": "1162542d95fc703220962ff79faea1151",
+   "parent_drive_id": "109e181a41b3a9a5460c35d513ebb5de7",
+   "name": "EL-PAK-SKL-009 -ЕВИДЕНЦИСКА ЛИСТА ПРИ СКЛАДИРАЊЕ (ТЕМПЕРАТУРА).xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/02_PRP_GMP/Storage_Transport/04_Records/EL-PAK-SKL-009 -ЕВИДЕНЦИСКА ЛИСТА ПРИ СКЛАДИРАЊЕ (ТЕМПЕРАТУРА).xlsx",
+   "depth": 7,
+   "size_bytes": 24000,
+   "md5": "00c5cecb5631",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1162542d95fc703220962ff79faea1151/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "EL-PAK-SKL-009",
+   "category": "table",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "Sheet1",
+      "headers": [
+       "Датум",
+       "Простор",
+       "Температура",
+       "Проверил"
+      ],
+      "data_rows": 13,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 42,
+   "run_id": 1,
+   "drive_file_id": "1e8c31bac9f3aaa1266be08db1611afe4",
+   "parent_drive_id": "165b89f867545e7546a9a371b39787830",
+   "name": "04_PRODUCTION_CONTROL",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/04_PRODUCTION_CONTROL",
+   "depth": 4,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/1e8c31bac9f3aaa1266be08db1611afe4",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 64,
+   "run_id": 1,
+   "drive_file_id": "194a88f17b38c83427229f3b55ed65569",
+   "parent_drive_id": "1e8c31bac9f3aaa1266be08db1611afe4",
+   "name": "Production_Control",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/04_PRODUCTION_CONTROL/Production_Control",
+   "depth": 5,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/194a88f17b38c83427229f3b55ed65569",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 91,
+   "run_id": 1,
+   "drive_file_id": "182b0ead83b7ceb6cd389e98104212d07",
+   "parent_drive_id": "194a88f17b38c83427229f3b55ed65569",
+   "name": "04_Records",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/04_PRODUCTION_CONTROL/Production_Control/04_Records",
+   "depth": 6,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/182b0ead83b7ceb6cd389e98104212d07",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 108,
+   "run_id": 1,
+   "drive_file_id": "172e851cc4327c125e06871a84226c72e",
+   "parent_drive_id": "182b0ead83b7ceb6cd389e98104212d07",
+   "name": "EL-I-ZAL-020 -ЕВИДЕНЦИЈА ЗА СЛЕДЕЊЕ НА ЗАЛИХИ- САЛАТИ (1).xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/04_PRODUCTION_CONTROL/Production_Control/04_Records/EL-I-ZAL-020 -ЕВИДЕНЦИЈА ЗА СЛЕДЕЊЕ НА ЗАЛИХИ- САЛАТИ (1).xlsx",
+   "depth": 7,
+   "size_bytes": 24000,
+   "md5": "00a69be4684d",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/172e851cc4327c125e06871a84226c72e/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "EL-I-ZAL-020",
+   "category": "register",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "евиденција з повлечени производ",
+      "headers": [
+       "Датум",
+       "Производ",
+       "Лот",
+       "Количина",
+       "Причина"
+      ],
+      "data_rows": 4,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2026,
+       2026
+      ]
+     },
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "евиденција за следење залигхи",
+      "headers": [
+       "Датум",
+       "Производ",
+       "Количина",
+       "Проверил"
+      ],
+      "data_rows": 20,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 103,
+   "run_id": 1,
+   "drive_file_id": "1920c0dd6a7fb8ffed9ce812fb2fcc15a",
+   "parent_drive_id": "182b0ead83b7ceb6cd389e98104212d07",
+   "name": "EL-KOL-002 - ЕВИДЕНЦИСКА ЛИСТА ЗА ПРОВЕРКА НА КОЛИЧИНИ.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/04_PRODUCTION_CONTROL/Production_Control/04_Records/EL-KOL-002 - ЕВИДЕНЦИСКА ЛИСТА ЗА ПРОВЕРКА НА КОЛИЧИНИ.xlsx",
+   "depth": 7,
+   "size_bytes": 24000,
+   "md5": "008e26a420f8",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1920c0dd6a7fb8ffed9ce812fb2fcc15a/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "EL-KOL-002",
+   "category": "table",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "Sheet1",
+      "headers": [
+       "Датум",
+       "Производ",
+       "Лот",
+       "Количина",
+       "Проверил"
+      ],
+      "data_rows": 13,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 104,
+   "run_id": 1,
+   "drive_file_id": "1244624a56c62c8a068bbd682b61614a3",
+   "parent_drive_id": "182b0ead83b7ceb6cd389e98104212d07",
+   "name": "EL-PAK-DRR-012 - ДНЕВЕН РАСПОРЕД ЗА РАБОТА.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/04_PRODUCTION_CONTROL/Production_Control/04_Records/EL-PAK-DRR-012 - ДНЕВЕН РАСПОРЕД ЗА РАБОТА.xlsx",
+   "depth": 7,
+   "size_bytes": 24000,
+   "md5": "007482db9035",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1244624a56c62c8a068bbd682b61614a3/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "EL-PAK-DRR-012",
+   "category": "plan",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум",
+       "responsible": "Одговорен"
+      },
+      "title": "Sheet1",
+      "headers": [
+       "Датум",
+       "Смена",
+       "Производ",
+       "Одговорен"
+      ],
+      "data_rows": 28,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 105,
+   "run_id": 1,
+   "drive_file_id": "1bf84ef550d871e5cede1c70f10a9320e",
+   "parent_drive_id": "182b0ead83b7ceb6cd389e98104212d07",
+   "name": "EL-PAK-GOP-007 -Интерна испратница за готови производи.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/04_PRODUCTION_CONTROL/Production_Control/04_Records/EL-PAK-GOP-007 -Интерна испратница за готови производи.xlsx",
+   "depth": 7,
+   "size_bytes": 24000,
+   "md5": "0021fc21aa3a",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1bf84ef550d871e5cede1c70f10a9320e/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "EL-PAK-GOP-007",
+   "category": "table",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "Sheet1",
+      "headers": [
+       "Датум",
+       "Производ",
+       "Лот",
+       "Количина",
+       "Издал"
+      ],
+      "data_rows": 29,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 106,
+   "run_id": 1,
+   "drive_file_id": "1974da60b45dd5bfd65900e6b011f1159",
+   "parent_drive_id": "182b0ead83b7ceb6cd389e98104212d07",
+   "name": "EL-PAK-PRP-001 -ЕВИДЕНЦИСКА ЛИСТА ЗА КОНТРОЛНИ ТОЧКИ PRPOPRP.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/04_PRODUCTION_CONTROL/Production_Control/04_Records/EL-PAK-PRP-001 -ЕВИДЕНЦИСКА ЛИСТА ЗА КОНТРОЛНИ ТОЧКИ PRPOPRP.xlsx",
+   "depth": 7,
+   "size_bytes": 24000,
+   "md5": "00112eb1bfe7",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1974da60b45dd5bfd65900e6b011f1159/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "EL-PAK-PRP-001",
+   "category": "table",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "Sheet1",
+      "headers": [
+       "Датум",
+       "Контролна точка",
+       "Резултат",
+       "Контролирал"
+      ],
+      "data_rows": 21,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 107,
+   "run_id": 1,
+   "drive_file_id": "1c07197980bd0cc9a924933391718783c",
+   "parent_drive_id": "182b0ead83b7ceb6cd389e98104212d07",
+   "name": "EL-PAK-SUR-001 -Интерна испратница на суровини - зеленчук.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/04_PRODUCTION_CONTROL/Production_Control/04_Records/EL-PAK-SUR-001 -Интерна испратница на суровини - зеленчук.xlsx",
+   "depth": 7,
+   "size_bytes": 24000,
+   "md5": "00870a4f5543",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1c07197980bd0cc9a924933391718783c/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "EL-PAK-SUR-001",
+   "category": "table",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "Sheet1",
+      "headers": [
+       "Датум",
+       "Суровина",
+       "Лот",
+       "Количина",
+       "Издал"
+      ],
+      "data_rows": 30,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 40,
+   "run_id": 1,
+   "drive_file_id": "1faec706a867ec869b2544977c9cd88d4",
+   "parent_drive_id": "165b89f867545e7546a9a371b39787830",
+   "name": "06_NON_CONFORMITY_CAPA",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/06_NON_CONFORMITY_CAPA",
+   "depth": 4,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/1faec706a867ec869b2544977c9cd88d4",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 59,
+   "run_id": 1,
+   "drive_file_id": "1c981f8af42c4ee44b0b6b0269a0dad0d",
+   "parent_drive_id": "1faec706a867ec869b2544977c9cd88d4",
+   "name": "04_Records",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/06_NON_CONFORMITY_CAPA/04_Records",
+   "depth": 5,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/1c981f8af42c4ee44b0b6b0269a0dad0d",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 86,
+   "run_id": 1,
+   "drive_file_id": "1d3f41ca396a7d6719afc8ecc25f2a2dd",
+   "parent_drive_id": "1c981f8af42c4ee44b0b6b0269a0dad0d",
+   "name": "EL-PAK-DEV-006 - Евиденциска листа за отстапки, девијации и корективни мерки.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/06_NON_CONFORMITY_CAPA/04_Records/EL-PAK-DEV-006 - Евиденциска листа за отстапки, девијации и корективни мерки.xlsx",
+   "depth": 6,
+   "size_bytes": 24000,
+   "md5": "002fcdcee7ea",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1d3f41ca396a7d6719afc8ecc25f2a2dd/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "EL-PAK-DEV-006",
+   "category": "table",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум",
+       "status": "Статус",
+       "responsible": "Одговорен"
+      },
+      "title": "Sheet1",
+      "headers": [
+       "Датум",
+       "Отстапка",
+       "Корективна мерка",
+       "Одговорен",
+       "Статус"
+      ],
+      "data_rows": 27,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 84,
+   "run_id": 1,
+   "drive_file_id": "1b02a6120e2345d76e385d07ade8e3354",
+   "parent_drive_id": "1c981f8af42c4ee44b0b6b0269a0dad0d",
+   "name": "РЕГИСТАР НА ЗАПИСНИ ЗА НЕУСОГЛАСЕНОСТ; ДЕВИЈАЦИИ; ЖАЛБИ И ООТПОВИКУВАЊЕ.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/06_NON_CONFORMITY_CAPA/04_Records/РЕГИСТАР НА ЗАПИСНИ ЗА НЕУСОГЛАСЕНОСТ; ДЕВИЈАЦИИ; ЖАЛБИ И ООТПОВИКУВАЊЕ.xlsx",
+   "depth": 6,
+   "size_bytes": 24000,
+   "md5": "0065a536d2cf",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1b02a6120e2345d76e385d07ade8e3354/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": "register",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум",
+       "status": "Статус",
+       "doc_type": "Вид",
+       "responsible": "Одговорен"
+      },
+      "title": "Universal_Log",
+      "headers": [
+       "Датум",
+       "Вид",
+       "Опис",
+       "Одговорен",
+       "Статус"
+      ],
+      "data_rows": 9,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 85,
+   "run_id": 1,
+   "drive_file_id": "1b2e2c9bd969a527e16f97f6f0dcf1222",
+   "parent_drive_id": "1c981f8af42c4ee44b0b6b0269a0dad0d",
+   "name": "РЕГИСТАР НА ЗАПИСНИЦИ ЗА ДЕВИЈАЦИИ.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/06_NON_CONFORMITY_CAPA/04_Records/РЕГИСТАР НА ЗАПИСНИЦИ ЗА ДЕВИЈАЦИИ.xlsx",
+   "depth": 6,
+   "size_bytes": 24000,
+   "md5": "005c1625afd0",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1b2e2c9bd969a527e16f97f6f0dcf1222/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": "register",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум",
+       "responsible": "Одговорен"
+      },
+      "title": "Deviation Record",
+      "headers": [
+       "Датум",
+       "Девијација",
+       "Производ",
+       "Мерка",
+       "Одговорен"
+      ],
+      "data_rows": 7,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 43,
+   "run_id": 1,
+   "drive_file_id": "19464df1cf24af25582cbc636fb43c0a5",
+   "parent_drive_id": "165b89f867545e7546a9a371b39787830",
+   "name": "08_AUDITS_MANAGEMENT",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/08_AUDITS_MANAGEMENT",
+   "depth": 4,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/19464df1cf24af25582cbc636fb43c0a5",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 65,
+   "run_id": 1,
+   "drive_file_id": "1d8fd2c5c118f75c56ff48a4aa9d4f742",
+   "parent_drive_id": "19464df1cf24af25582cbc636fb43c0a5",
+   "name": "02_Internal Audit",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/08_AUDITS_MANAGEMENT/02_Internal Audit",
+   "depth": 5,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/1d8fd2c5c118f75c56ff48a4aa9d4f742",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 92,
+   "run_id": 1,
+   "drive_file_id": "13fb36fefb4deaebb7eae1ee3966365f4",
+   "parent_drive_id": "1d8fd2c5c118f75c56ff48a4aa9d4f742",
+   "name": "04_Records",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/08_AUDITS_MANAGEMENT/02_Internal Audit/04_Records",
+   "depth": 6,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/13fb36fefb4deaebb7eae1ee3966365f4",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 109,
+   "run_id": 1,
+   "drive_file_id": "1982b7fdf53ccb7ccc313fdbde8a34846",
+   "parent_drive_id": "13fb36fefb4deaebb7eae1ee3966365f4",
+   "name": "ФИНАЛНО - РЕГИСТАР ЗА СОСТАНОЦИ.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/IFS_SYSTEM_NEW/08_AUDITS_MANAGEMENT/02_Internal Audit/04_Records/ФИНАЛНО - РЕГИСТАР ЗА СОСТАНОЦИ.xlsx",
+   "depth": 7,
+   "size_bytes": 24000,
+   "md5": "006347c30cd2",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1982b7fdf53ccb7ccc313fdbde8a34846/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": "register",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "HACCP_INPUT",
+      "headers": [
+       "Датум",
+       "Тема",
+       "Присутни",
+       "Заклучоци"
+      ],
+      "data_rows": 5,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2026,
+       2026
+      ]
+     },
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "IA_INPUT",
+      "headers": [
+       "Датум",
+       "Тема",
+       "Присутни",
+       "Заклучоци"
+      ],
+      "data_rows": 5,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     },
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "MR_INPUT",
+      "headers": [
+       "Датум",
+       "Тема",
+       "Присутни",
+       "Заклучоци"
+      ],
+      "data_rows": 5,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 13,
+   "run_id": 1,
+   "drive_file_id": "1519cda5cee1496a8d0d24e03625e75de",
+   "parent_drive_id": "1c7e3b2e8f0420cd38c3a73e258433232",
+   "name": "Архива",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/Архива",
+   "depth": 3,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/1519cda5cee1496a8d0d24e03625e75de",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 39,
+   "run_id": 1,
+   "drive_file_id": "1eb0bea01ccbca8bae0859bc83a4faabf",
+   "parent_drive_id": "1519cda5cee1496a8d0d24e03625e75de",
+   "name": "PR-04 Хигиена и санитација v02.pdf",
+   "mime_type": "application/pdf",
+   "kind": "pdf",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/Архива/PR-04 Хигиена и санитација v02.pdf",
+   "depth": 4,
+   "size_bytes": 48211,
+   "md5": "00a5469497e0",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1eb0bea01ccbca8bae0859bc83a4faabf/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "PR-04",
+   "category": "other",
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 11,
+   "run_id": 1,
+   "drive_file_id": "1c8ead8d24de68af54d2637dff576b300",
+   "parent_drive_id": "1c7e3b2e8f0420cd38c3a73e258433232",
+   "name": "Планови",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/Планови",
+   "depth": 3,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/1c8ead8d24de68af54d2637dff576b300",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 33,
+   "run_id": 1,
+   "drive_file_id": "1224fbef6c34f0f2af26d661c21826ea3",
+   "parent_drive_id": "1c8ead8d24de68af54d2637dff576b300",
+   "name": "PR-10 HACCP план.pdf",
+   "mime_type": "application/pdf",
+   "kind": "pdf",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/Планови/PR-10 HACCP план.pdf",
+   "depth": 4,
+   "size_bytes": 48211,
+   "md5": "00c1332a4c5c",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1224fbef6c34f0f2af26d661c21826ea3/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "PR-10",
+   "category": "plan",
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 34,
+   "run_id": 1,
+   "drive_file_id": "1e83c8893ae30a9d59267f8b71ea77cf0",
+   "parent_drive_id": "1c8ead8d24de68af54d2637dff576b300",
+   "name": "ПЛ-01 План за интерни проверки.pdf",
+   "mime_type": "application/pdf",
+   "kind": "pdf",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/Планови/ПЛ-01 План за интерни проверки.pdf",
+   "depth": 4,
+   "size_bytes": 48211,
+   "md5": "006328e16c5f",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1e83c8893ae30a9d59267f8b71ea77cf0/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "ПЛ-01",
+   "category": "plan",
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 35,
+   "run_id": 1,
+   "drive_file_id": "13bd5fc4277818b2af1f8b30563abee53",
+   "parent_drive_id": "1c8ead8d24de68af54d2637dff576b300",
+   "name": "ПЛ-02 План за обуки.pdf",
+   "mime_type": "application/pdf",
+   "kind": "pdf",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/Планови/ПЛ-02 План за обуки.pdf",
+   "depth": 4,
+   "size_bytes": 48211,
+   "md5": "0084805f9373",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/13bd5fc4277818b2af1f8b30563abee53/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "ПЛ-02",
+   "category": "plan",
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 10,
+   "run_id": 1,
+   "drive_file_id": "10121811cd84739ac6a3d496ab1e39625",
+   "parent_drive_id": "1c7e3b2e8f0420cd38c3a73e258433232",
+   "name": "Процедури",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/Процедури",
+   "depth": 3,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/10121811cd84739ac6a3d496ab1e39625",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 21,
+   "run_id": 1,
+   "drive_file_id": "1275c1d1df20bd0c3b743edfde05c5db3",
+   "parent_drive_id": "10121811cd84739ac6a3d496ab1e39625",
+   "name": "PR-01 Контрола на документи и записи.pdf",
+   "mime_type": "application/pdf",
+   "kind": "pdf",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/Процедури/PR-01 Контрола на документи и записи.pdf",
+   "depth": 4,
+   "size_bytes": 48211,
+   "md5": "00bd4f507d64",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1275c1d1df20bd0c3b743edfde05c5db3/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "PR-01",
+   "category": "other",
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 22,
+   "run_id": 1,
+   "drive_file_id": "14ce1788946bb51c61005edf3337cf05f",
+   "parent_drive_id": "10121811cd84739ac6a3d496ab1e39625",
+   "name": "PR-02 Прием на суровини.pdf",
+   "mime_type": "application/pdf",
+   "kind": "pdf",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/Процедури/PR-02 Прием на суровини.pdf",
+   "depth": 4,
+   "size_bytes": 48211,
+   "md5": "00bcbdda2ed4",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/14ce1788946bb51c61005edf3337cf05f/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "PR-02",
+   "category": "other",
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 23,
+   "run_id": 1,
+   "drive_file_id": "17017fccc321fa4cc5d5f178d88532046",
+   "parent_drive_id": "10121811cd84739ac6a3d496ab1e39625",
+   "name": "PR-03 Следливост и отповикување.pdf",
+   "mime_type": "application/pdf",
+   "kind": "pdf",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/Процедури/PR-03 Следливост и отповикување.pdf",
+   "depth": 4,
+   "size_bytes": 48211,
+   "md5": "00e6805e3189",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/17017fccc321fa4cc5d5f178d88532046/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "PR-03",
+   "category": "other",
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 31,
+   "run_id": 1,
+   "drive_file_id": "1f37a433ed6e078d87c8ea1ab9e4f0b80",
+   "parent_drive_id": "10121811cd84739ac6a3d496ab1e39625",
+   "name": "PR-04 Хигиена и санитација v04.pdf",
+   "mime_type": "application/pdf",
+   "kind": "pdf",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/Процедури/PR-04 Хигиена и санитација v04.pdf",
+   "depth": 4,
+   "size_bytes": 48211,
+   "md5": "008246b363cf",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1f37a433ed6e078d87c8ea1ab9e4f0b80/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "PR-04",
+   "category": "other",
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 24,
+   "run_id": 1,
+   "drive_file_id": "1bb6e688a8469660e7b3c607ded6bc80e",
+   "parent_drive_id": "10121811cd84739ac6a3d496ab1e39625",
+   "name": "PR-04 Хигиена и санитација.pdf",
+   "mime_type": "application/pdf",
+   "kind": "pdf",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/Процедури/PR-04 Хигиена и санитација.pdf",
+   "depth": 4,
+   "size_bytes": 48211,
+   "md5": "002526859847",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1bb6e688a8469660e7b3c607ded6bc80e/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "PR-04",
+   "category": "other",
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 25,
+   "run_id": 1,
+   "drive_file_id": "160af55f568684716d8c84fcb77cf47c8",
+   "parent_drive_id": "10121811cd84739ac6a3d496ab1e39625",
+   "name": "PR-05 Управување со алергени.pdf",
+   "mime_type": "application/pdf",
+   "kind": "pdf",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/Процедури/PR-05 Управување со алергени.pdf",
+   "depth": 4,
+   "size_bytes": 48211,
+   "md5": "007682a2c7ef",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/160af55f568684716d8c84fcb77cf47c8/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "PR-05",
+   "category": "other",
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 26,
+   "run_id": 1,
+   "drive_file_id": "1be5cd3f1577cc2c9f2857e462384b20a",
+   "parent_drive_id": "10121811cd84739ac6a3d496ab1e39625",
+   "name": "PR-06 Контрола на штетници.pdf",
+   "mime_type": "application/pdf",
+   "kind": "pdf",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/Процедури/PR-06 Контрола на штетници.pdf",
+   "depth": 4,
+   "size_bytes": 48211,
+   "md5": "001ff4ab0a32",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1be5cd3f1577cc2c9f2857e462384b20a/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "PR-06",
+   "category": "other",
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 27,
+   "run_id": 1,
+   "drive_file_id": "11264677d7c9f5545a82a3e1c7ff57571",
+   "parent_drive_id": "10121811cd84739ac6a3d496ab1e39625",
+   "name": "PR-07 Неусогласености и корективни мерки.pdf",
+   "mime_type": "application/pdf",
+   "kind": "pdf",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/Процедури/PR-07 Неусогласености и корективни мерки.pdf",
+   "depth": 4,
+   "size_bytes": 48211,
+   "md5": "00aa928963e2",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/11264677d7c9f5545a82a3e1c7ff57571/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "PR-07",
+   "category": "other",
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 28,
+   "run_id": 1,
+   "drive_file_id": "1c6b39a457e2bb2ace89fe35139a63435",
+   "parent_drive_id": "10121811cd84739ac6a3d496ab1e39625",
+   "name": "PR-08 Интерни проверки.pdf",
+   "mime_type": "application/pdf",
+   "kind": "pdf",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/Процедури/PR-08 Интерни проверки.pdf",
+   "depth": 4,
+   "size_bytes": 48211,
+   "md5": "0035480504f2",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1c6b39a457e2bb2ace89fe35139a63435/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "PR-08",
+   "category": "other",
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 32,
+   "run_id": 1,
+   "drive_file_id": "1ba8cabe717da6cc9850d1feef6e96e99",
+   "parent_drive_id": "10121811cd84739ac6a3d496ab1e39625",
+   "name": "PR-09 Евалуација на добавувачи v03.pdf",
+   "mime_type": "application/pdf",
+   "kind": "pdf",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/Процедури/PR-09 Евалуација на добавувачи v03.pdf",
+   "depth": 4,
+   "size_bytes": 48211,
+   "md5": "006a459a53db",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1ba8cabe717da6cc9850d1feef6e96e99/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "PR-09",
+   "category": "other",
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 29,
+   "run_id": 1,
+   "drive_file_id": "1af632448f67b2fd24edbeeec4be6b86f",
+   "parent_drive_id": "10121811cd84739ac6a3d496ab1e39625",
+   "name": "PR-09 Евалуација на добавувачи.pdf",
+   "mime_type": "application/pdf",
+   "kind": "pdf",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/Процедури/PR-09 Евалуација на добавувачи.pdf",
+   "depth": 4,
+   "size_bytes": 48211,
+   "md5": "00b9596638cb",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1af632448f67b2fd24edbeeec4be6b86f/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "PR-09",
+   "category": "other",
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 30,
+   "run_id": 1,
+   "drive_file_id": "195a7067434d5743483dca2434482c5c5",
+   "parent_drive_id": "10121811cd84739ac6a3d496ab1e39625",
+   "name": "PR-11 Калибрација и одржување.pdf",
+   "mime_type": "application/pdf",
+   "kind": "pdf",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/Процедури/PR-11 Калибрација и одржување.pdf",
+   "depth": 4,
+   "size_bytes": 48211,
+   "md5": "00274d29ae42",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/195a7067434d5743483dca2434482c5c5/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "PR-11",
+   "category": "other",
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 12,
+   "run_id": 1,
+   "drive_file_id": "1d2d74432ea46a3659f3c3c464a220084",
+   "parent_drive_id": "1c7e3b2e8f0420cd38c3a73e258433232",
+   "name": "Формулари",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/Формулари",
+   "depth": 3,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/1d2d74432ea46a3659f3c3c464a220084",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 36,
+   "run_id": 1,
+   "drive_file_id": "1d173a2d357a4429a5f9e8a20714e3a49",
+   "parent_drive_id": "1d2d74432ea46a3659f3c3c464a220084",
+   "name": "F-05 Чек-листа за хигиена.pdf",
+   "mime_type": "application/pdf",
+   "kind": "pdf",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/Формулари/F-05 Чек-листа за хигиена.pdf",
+   "depth": 4,
+   "size_bytes": 48211,
+   "md5": "006ee5128de5",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1d173a2d357a4429a5f9e8a20714e3a49/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "F-05",
+   "category": "form",
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 37,
+   "run_id": 1,
+   "drive_file_id": "1f9785440b6dcd28196a613d50c96169f",
+   "parent_drive_id": "1d2d74432ea46a3659f3c3c464a220084",
+   "name": "F-07 Записник за прием на роба.pdf",
+   "mime_type": "application/pdf",
+   "kind": "pdf",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/Формулари/F-07 Записник за прием на роба.pdf",
+   "depth": 4,
+   "size_bytes": 48211,
+   "md5": "00aa86f7eab0",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1f9785440b6dcd28196a613d50c96169f/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "F-07",
+   "category": "record",
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 38,
+   "run_id": 1,
+   "drive_file_id": "1a8271d012023fbebbf186eeb2b2bc832",
+   "parent_drive_id": "1d2d74432ea46a3659f3c3c464a220084",
+   "name": "F-12 Листа на присутни на обука.pdf",
+   "mime_type": "application/pdf",
+   "kind": "pdf",
+   "path": "/ILIOS Документација/IFS Food v.8/01_Основни документи/Формулари/F-12 Листа на присутни на обука.pdf",
+   "depth": 4,
+   "size_bytes": 48211,
+   "md5": "006d014041bf",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1a8271d012023fbebbf186eeb2b2bc832/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": "F-12",
+   "category": "register",
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 6,
+   "run_id": 1,
+   "drive_file_id": "1be85d5d50a77a5c90c52616b89fe49c9",
+   "parent_drive_id": "14b6f526ab4f70de83baf9c4c8cdc1412",
+   "name": "02_Имплементација",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/02_Имплементација",
+   "depth": 2,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/1be85d5d50a77a5c90c52616b89fe49c9",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 15,
+   "run_id": 1,
+   "drive_file_id": "1a85e88432ec6680fb398f3dafb0a3e80",
+   "parent_drive_id": "1be85d5d50a77a5c90c52616b89fe49c9",
+   "name": "01_Регистри",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/02_Имплементација/01_Регистри",
+   "depth": 3,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/1a85e88432ec6680fb398f3dafb0a3e80",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 44,
+   "run_id": 1,
+   "drive_file_id": "12180ae599ec220378d4f079edd2dfe82",
+   "parent_drive_id": "1a85e88432ec6680fb398f3dafb0a3e80",
+   "name": "NAB_DOB_OSLPRO",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/02_Имплементација/01_Регистри/NAB_DOB_OSLPRO",
+   "depth": 4,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/12180ae599ec220378d4f079edd2dfe82",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 68,
+   "run_id": 1,
+   "drive_file_id": "16ff27f49b3a6a90fd340d051c13b19f3",
+   "parent_drive_id": "12180ae599ec220378d4f079edd2dfe82",
+   "name": "Интегриран - електронски регистар на добавувачи",
+   "mime_type": "application/vnd.google-apps.spreadsheet",
+   "kind": "gsheet",
+   "path": "/ILIOS Документација/IFS Food v.8/02_Имплементација/01_Регистри/NAB_DOB_OSLPRO/Интегриран - електронски регистар на добавувачи",
+   "depth": 5,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/16ff27f49b3a6a90fd340d051c13b19f3/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": "register",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "Suppliers_OCENA",
+      "headers": [
+       "Датум",
+       "Добавувач",
+       "Вкупно",
+       "Следна оценка"
+      ],
+      "data_rows": 7,
+      "header_row": 1,
+      "date_columns": [
+       "Датум",
+       "Следна оценка"
+      ],
+      "years_in_sample": [
+       2026,
+       2027
+      ]
+     },
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "Reevaluation",
+      "headers": [
+       "Датум",
+       "Добавувач",
+       "Оценка",
+       "Одлука"
+      ],
+      "data_rows": 6,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     },
+     {
+      "roles": {
+       "status": "Статус"
+      },
+      "title": "Supplier_Profile",
+      "headers": [
+       "Добавувач",
+       "Статус",
+       "Сертификати",
+       "Рок на важност"
+      ],
+      "data_rows": 7,
+      "header_row": 1,
+      "date_columns": [
+       "Рок на важност"
+      ],
+      "years_in_sample": [
+       2026,
+       2028
+      ]
+     }
+    ],
+    "source": "gsheet",
+    "tab_count": 3
+   },
+   "error": null
+  },
+  {
+   "id": 67,
+   "run_id": 1,
+   "drive_file_id": "145d274caa5831e68a2b2e62d753642f5",
+   "parent_drive_id": "12180ae599ec220378d4f079edd2dfe82",
+   "name": "Регистар - записник за прием на роба",
+   "mime_type": "application/vnd.google-apps.spreadsheet",
+   "kind": "gsheet",
+   "path": "/ILIOS Документација/IFS Food v.8/02_Имплементација/01_Регистри/NAB_DOB_OSLPRO/Регистар - записник за прием на роба",
+   "depth": 5,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/145d274caa5831e68a2b2e62d753642f5/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": "register",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум на прием"
+      },
+      "title": "прием на роба",
+      "headers": [
+       "Датум на прием",
+       "Доставувач",
+       "Производ",
+       "Количина",
+       "Одлука за прием"
+      ],
+      "data_rows": 30,
+      "header_row": 1,
+      "date_columns": [
+       "Датум на прием"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "gsheet",
+    "tab_count": 1
+   },
+   "error": null
+  },
+  {
+   "id": 66,
+   "run_id": 1,
+   "drive_file_id": "1185bdc60680c5649f6795bef22150db3",
+   "parent_drive_id": "12180ae599ec220378d4f079edd2dfe82",
+   "name": "Регистар за набавки",
+   "mime_type": "application/vnd.google-apps.spreadsheet",
+   "kind": "gsheet",
+   "path": "/ILIOS Документација/IFS Food v.8/02_Имплементација/01_Регистри/NAB_DOB_OSLPRO/Регистар за набавки",
+   "depth": 5,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/1185bdc60680c5649f6795bef22150db3/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": "register",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "регистар на набавки - услуги",
+      "headers": [
+       "Датум",
+       "Добавувач",
+       "Производ/услуга",
+       "Количина",
+       "Датум на прием"
+      ],
+      "data_rows": 8,
+      "header_row": 1,
+      "date_columns": [
+       "Датум",
+       "Датум на прием"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     },
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "Регистар на набавки - производство",
+      "headers": [
+       "Датум",
+       "Добавувач",
+       "Производ/услуга",
+       "Количина",
+       "Датум на прием"
+      ],
+      "data_rows": 22,
+      "header_row": 1,
+      "date_columns": [
+       "Датум",
+       "Датум на прием"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     },
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "регистар на набавки - пакување",
+      "headers": [
+       "Датум",
+       "Добавувач",
+       "Производ/услуга",
+       "Количина",
+       "Датум на прием"
+      ],
+      "data_rows": 10,
+      "header_row": 1,
+      "date_columns": [
+       "Датум",
+       "Датум на прием"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "gsheet",
+    "tab_count": 3
+   },
+   "error": null
+  },
+  {
+   "id": 45,
+   "run_id": 1,
+   "drive_file_id": "12931defaca6e4bdc5f12c350c4618529",
+   "parent_drive_id": "1a85e88432ec6680fb398f3dafb0a3e80",
+   "name": "NCR_Otpovikuvanje",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/02_Имплементација/01_Регистри/NCR_Otpovikuvanje",
+   "depth": 4,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/12931defaca6e4bdc5f12c350c4618529",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 69,
+   "run_id": 1,
+   "drive_file_id": "17695b4d3f15e626ceba156bed1d135fb",
+   "parent_drive_id": "12931defaca6e4bdc5f12c350c4618529",
+   "name": "РЕГИСТАР НА НЕУСОГЛАСЕНОСТ; ЖАЛБИ И ОТПОВИКУВАЊА.xlsx",
+   "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "kind": "excel",
+   "path": "/ILIOS Документација/IFS Food v.8/02_Имплементација/01_Регистри/NCR_Otpovikuvanje/РЕГИСТАР НА НЕУСОГЛАСЕНОСТ; ЖАЛБИ И ОТПОВИКУВАЊА.xlsx",
+   "depth": 5,
+   "size_bytes": 24000,
+   "md5": "00bdee2d9a84",
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/17695b4d3f15e626ceba156bed1d135fb/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": "register",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум",
+       "status": "Статус",
+       "doc_type": "Вид",
+       "responsible": "Одговорен"
+      },
+      "title": "Log",
+      "headers": [
+       "Датум",
+       "Вид",
+       "Опис",
+       "Одговорен",
+       "Корективна мерка",
+       "Статус"
+      ],
+      "data_rows": 12,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "xlsx"
+   },
+   "error": null
+  },
+  {
+   "id": 46,
+   "run_id": 1,
+   "drive_file_id": "15de056852c259bac745dc8455706a0cb",
+   "parent_drive_id": "1a85e88432ec6680fb398f3dafb0a3e80",
+   "name": "РЕГ_Oдлуки за ослободувзње на производ",
+   "mime_type": "application/vnd.google-apps.spreadsheet",
+   "kind": "gsheet",
+   "path": "/ILIOS Документација/IFS Food v.8/02_Имплементација/01_Регистри/РЕГ_Oдлуки за ослободувзње на производ",
+   "depth": 4,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/15de056852c259bac745dc8455706a0cb/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": "table",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум"
+      },
+      "title": "Sheet1",
+      "headers": [
+       "Датум",
+       "Производ",
+       "Лот",
+       "Одлука",
+       "Одобрил"
+      ],
+      "data_rows": 25,
+      "header_row": 1,
+      "date_columns": [
+       "Датум"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "gsheet",
+    "tab_count": 1
+   },
+   "error": null
+  },
+  {
+   "id": 16,
+   "run_id": 1,
+   "drive_file_id": "1926e20aeba7811336c9f75ad04b0e212",
+   "parent_drive_id": "1be85d5d50a77a5c90c52616b89fe49c9",
+   "name": "04_2026_Analizi",
+   "mime_type": "application/vnd.google-apps.folder",
+   "kind": "folder",
+   "path": "/ILIOS Документација/IFS Food v.8/02_Имплементација/04_2026_Analizi",
+   "depth": 3,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/drive/folders/1926e20aeba7811336c9f75ad04b0e212",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": null,
+   "profile": null,
+   "error": null
+  },
+  {
+   "id": 47,
+   "run_id": 1,
+   "drive_file_id": "172e9db809acc5d15a75aa4f910b8a8d0",
+   "parent_drive_id": "1926e20aeba7811336c9f75ad04b0e212",
+   "name": "Регистар на Анализи",
+   "mime_type": "application/vnd.google-apps.spreadsheet",
+   "kind": "gsheet",
+   "path": "/ILIOS Документација/IFS Food v.8/02_Имплементација/04_2026_Analizi/Регистар на Анализи",
+   "depth": 4,
+   "size_bytes": null,
+   "md5": null,
+   "drive_version": 12,
+   "head_revision_id": null,
+   "modified_at": "2026-11-20T09:30:00+00:00",
+   "created_at_drive": "2024-03-01T08:00:00+00:00",
+   "web_view_link": "https://drive.google.com/file/d/172e9db809acc5d15a75aa4f910b8a8d0/view",
+   "owner_email": "kvalitet@ilios.mk",
+   "last_modified_by": "Квалитет ILIOS",
+   "shortcut_target_id": null,
+   "shared_drive_id": null,
+   "extracted_code": null,
+   "category": "register",
+   "profile": {
+    "tabs": [
+     {
+      "roles": {
+       "date": "Датум на земање"
+      },
+      "title": "САЛАТИ И СУРОВИНИ",
+      "headers": [
+       "Датум на земање",
+       "Примерок",
+       "Параметар",
+       "Резултат",
+       "Лабораторија"
+      ],
+      "data_rows": 14,
+      "header_row": 1,
+      "date_columns": [
+       "Датум на земање"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     },
+     {
+      "roles": {
+       "date": "Датум на земање"
+      },
+      "title": "Swab_Тестови",
+      "headers": [
+       "Датум на земање",
+       "Примерок",
+       "Параметар",
+       "Резултат",
+       "Лабораторија"
+      ],
+      "data_rows": 10,
+      "header_row": 1,
+      "date_columns": [
+       "Датум на земање"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     },
+     {
+      "roles": {
+       "date": "Датум на земање"
+      },
+      "title": "Вода_Бунари",
+      "headers": [
+       "Датум на земање",
+       "Примерок",
+       "Параметар",
+       "Резултат",
+       "Лабораторија"
+      ],
+      "data_rows": 8,
+      "header_row": 1,
+      "date_columns": [
+       "Датум на земање"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     },
+     {
+      "roles": {
+       "date": "Датум на земање"
+      },
+      "title": "Анализи_Хлор",
+      "headers": [
+       "Датум на земање",
+       "Примерок",
+       "Параметар",
+       "Резултат",
+       "Лабораторија"
+      ],
+      "data_rows": 12,
+      "header_row": 1,
+      "date_columns": [
+       "Датум на земање"
+      ],
+      "years_in_sample": [
+       2026,
+       2026
+      ]
+     },
+     {
+      "roles": {
+       "date": "Датум на земање"
+      },
+      "title": "Почва",
+      "headers": [
+       "Датум на земање",
+       "Примерок",
+       "Параметар",
+       "Резултат",
+       "Лабораторија"
+      ],
+      "data_rows": 3,
+      "header_row": 1,
+      "date_columns": [
+       "Датум на земање"
+      ],
+      "years_in_sample": [
+       2026,
+       2026
+      ]
+     },
+     {
+      "roles": {
+       "date": "Датум на земање"
+      },
+      "title": "Вода_Пакување",
+      "headers": [
+       "Датум на земање",
+       "Примерок",
+       "Параметар",
+       "Резултат",
+       "Лабораторија"
+      ],
+      "data_rows": 6,
+      "header_row": 1,
+      "date_columns": [
+       "Датум на земање"
+      ],
+      "years_in_sample": [
+       2025,
+       2026
+      ]
+     }
+    ],
+    "source": "gsheet",
+    "tab_count": 6
+   },
+   "error": null
+  }
+ ]
+}
