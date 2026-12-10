@@ -153,8 +153,8 @@
       <span class="demo-chip" role="note"><b>Демо<span class="demo-mid"> верзија</span></b><span class="demo-long"> · примерни податоци, промените не се зачувуваат</span></span>
       <div class="appbar-user">
         <a class="btn btn-small btn-new" href="work-new.html">+ Задача</a><a class="badge crit" href="work--tab-mine.html" title="Итни: 2, задоцнети: 0">2 итни / задоцнети</a><a class="badge warn" href="tasks.html" title="Задачи: задоцнети 0, во следните 7 дена 5">5 задачи</a>
-        <span class="avatar" aria-hidden="true">МН</span>
-        <span class="who"><strong>Марија Николовска</strong><span>marija.nikolovska@ilios.mk</span></span>
+        <span class="avatar" aria-hidden="true">БХ</span>
+        <span class="who"><strong>Боби Христов</strong><span>bobi.hristov@ilios.mk</span></span>
         <a class="icon-btn" href="password.html" title="Промени лозинка"><svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M16 7l2 2M14 9l2 2"/></svg><span class="visually-hidden">Лозинка</span></a>
         <form method="post" action="#" data-demo-action="/logout" class="inline">
           <input type="hidden" name="csrf_token" value="b64deca1ebc40ae4f469f81e1f6567dc37682927f18459ee8816017a095156f4">
@@ -183,7 +183,7 @@
   <div class="field"><label for="action">Активност</label>
     <select id="action" name="action"><option value="">Сите</option><option value="auth.login" >Најава</option><option value="auth.logout" >Одјава</option><option value="auth.login_failed" >Неуспешна најава</option><option value="auth.locked" >Привремено заклучена сметка</option><option value="auth.password_changed" >Променета лозинка</option><option value="user.created" >Нов корисник</option><option value="user.updated" >Изменет корисник</option><option value="user.deactivated" >Деактивиран корисник</option><option value="user.reactivated" >Повторно активиран корисник</option><option value="user.password_reset" >Ресетирана лозинка</option><option value="user.roles_changed" >Променети улоги</option><option value="responsibility.added" >Додадена одговорност</option><option value="responsibility.ended" >Завршена одговорност</option><option value="role.permissions_changed" >Променети дозволи</option><option value="settings.changed" >Променети поставки</option><option value="google.connection_tested" >Тест на конекција со Google</option><option value="discovery.started" >Започнат Discovery</option><option value="discovery.completed" >Завршен Discovery</option><option value="discovery.failed" >Неуспешен Discovery</option><option value="discovery.interrupted" >Прекинат Discovery</option><option value="discovery.approved" >Потврдена интеграција</option><option value="document.imported" >Документ преземен од Master Mapping</option><option value="document.created" >Нов документ</option><option value="document.version_created" >Нова верзија (нацрт)</option><option value="document.version_submitted" >Верзија поднесена на одобрување</option><option value="document.version_returned" >Верзија вратена со коментар</option><option value="document.version_cancelled" >Нацрт откажан</option><option value="document.version_activated" >Верзија одобрена и во сила</option><option value="document.withdrawn" >Документ повлечен</option><option value="document.frozen" >Замрзната копија зачувана</option><option value="master_mapping.exported" >Извоз на Master Mapping</option><option value="reconcile.completed" >Проверка на документите во сила со Drive</option><option value="reconcile.notice_opened" >Известување: документ во сила е сменет во Drive</option><option value="reconcile.notice_closed" >Затворено известување за промена во Drive</option><option value="reconcile.interrupted" >Прекината проверка на документите во сила</option><option value="register.created" >Нов регистар</option><option value="register.updated" >Изменет регистар</option><option value="register.source_added" >Додаден извор на регистар</option><option value="register.exported" >Извоз на регистар</option><option value="register.notice_opened" >Известување: промена на ред од затворен период</option><option value="register.notice_closed" >Затворено известување за регистар</option><option value="register.moved" >Регистар префрлен во апликацијата</option><option value="register.column_added" >Нова колона во регистар</option><option value="register.record_added" >Нов запис во регистар</option><option value="register.record_edited" >Изменет запис во регистар</option><option value="register.record_voided" >Поништен запис во регистар</option><option value="register.record_exported" >Запис од регистар извезен во PDF</option><option value="registers.synced" >Синхронизација на регистрите</option><option value="supplier_alias.added" >Додаден алијас на добавувач</option><option value="supplier_alias.removed" >Отстранет алијас на добавувач</option><option value="form_card.saved" >Картичка на формулар</option><option value="period.closed" >Годишно затворање (Архива Б)</option><option value="discovery.exported" >Извезен интеграциски извештај</option><option value="audit.verified" >Проверка на интегритет на Audit Trail</option><option value="system.bootstrap_admin" >Создаден почетен администратор</option><option value="system.migrated" >Применети миграции</option><option value="activity.proposed" >Предлози за активности од Master Mapping</option><option value="activity.confirmed" >Потврдена активност</option><option value="activity.deactivated" >Деактивирана активност</option><option value="activity.planned" >Создадени задачи од активностите</option><option value="task.opened" >Отворена задача на настан</option><option value="task.done" >Затворена задача со доказ</option><option value="lab.criterion_created" >Лабораторија: нов критериум (нацрт)</option><option value="lab.criterion_approved" >Лабораторија: одобрен критериум</option><option value="lab.criterion_retired" >Лабораторија: повлечен критериум</option><option value="lab.analysis_created" >Лабораторија: нова анализа</option><option value="lab.result_added" >Лабораторија: внесен резултат</option><option value="lab.result_deleted" >Лабораторија: избришан резултат пред потврдата</option><option value="lab.analysis_confirmed" >Лабораторија: потврдени резултати</option><option value="lab.exported" >Лабораторија: извоз во Excel</option><option value="audit.checklist_created" >Внесена чек-листа за интерна проверка</option><option value="audit.checklist_approved" >Одобрена чек-листа за интерна проверка</option><option value="audit.planned" >Планирана интерна проверка</option><option value="audit.answers_saved" >Одговори во интерна проверка</option><option value="audit.finding_opened" >Отворен наод од интерна проверка</option><option value="audit.finding_updated" >Изменет наод од интерна проверка</option><option value="audit.finding_closed" >Затворен наод по проверка на ефективност</option><option value="audit.finding_close_submitted" >Поднесено затворање на наод со финален документ</option><option value="audit.finding_close_returned" >Вратено затворање на наод</option><option value="mail.sent" >Испратена е-пошта</option><option value="mail.failed" >Неуспешно праќање е-пошта</option><option value="audit.completed" >Завршена интерна проверка</option><option value="audit.report_exported" >Извештај од интерна проверка во PDF</option><option value="audit.capa_registers_changed" >Променети регистри во прегледот на CAPA</option><option value="gg.plot_added" >Додадена парцела (GlobalG.A.P.)</option><option value="gg.plot_toggled" >Активирана/деактивирана парцела (GlobalG.A.P.)</option><option value="kpi.target_set" >Поставена цел за KPI</option><option value="kpi.method_confirmed" >Потврдена методологија за KPI</option><option value="kpi.exported" >Извоз на KPI</option><option value="audit_pack.built" >Подготвен Audit Pack</option></select></div>
   <div class="field"><label for="actor">Корисник</label>
-    <select id="actor" name="actor"><option value="">Сите</option><option value="2" >Горан Трајковски</option><option value="5" >Дејан Ристовски</option><option value="3" >Елена Стојановска</option><option value="4" >Ивана Петрова</option><option value="1" >Марија Николовска</option><option value="7" >Надворешен ревизор</option><option value="6" >Сашко Илиевски</option></select></div>
+    <select id="actor" name="actor"><option value="">Сите</option><option value="2" >Горан Трајковски</option><option value="5" >Дејан Ристовски</option><option value="3" >Елена Стојановска</option><option value="4" >Ивана Петрова</option><option value="1" >Боби Христов</option><option value="7" >Надворешен ревизор</option><option value="6" >Сашко Илиевски</option></select></div>
   <div class="field"><label for="from">Од</label><input type="date" id="from" name="from" value=""></div>
   <div class="field"><label for="to">До</label><input type="date" id="to" name="to" value=""></div>
   <div class="field"><button class="btn btn-secondary" type="submit">Филтрирај</button></div>
@@ -196,7 +196,7 @@
       <tr>
         <td class="num">367</td>
         <td class="nowrap">10.12.2026 03:31:22</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>work.exported<div class="path">work_item #4</div></td>
         <td class="break">ОБ-2026-0001 во PDF
           
@@ -207,7 +207,7 @@
       <tr>
         <td class="num">366</td>
         <td class="nowrap">10.12.2026 03:31:22</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>work.exported<div class="path">work_item #10</div></td>
         <td class="break">ЗД-2026-0004 во PDF
           
@@ -218,7 +218,7 @@
       <tr>
         <td class="num">365</td>
         <td class="nowrap">10.12.2026 03:31:22</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>work.exported<div class="path">work_item #9</div></td>
         <td class="break">ЗД-2026-0003 во PDF
           
@@ -229,7 +229,7 @@
       <tr>
         <td class="num">364</td>
         <td class="nowrap">10.12.2026 03:31:22</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>work.exported<div class="path">work_item #1</div></td>
         <td class="break">НН-2026-0001 во PDF
           
@@ -240,7 +240,7 @@
       <tr>
         <td class="num">363</td>
         <td class="nowrap">10.12.2026 03:31:22</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извезен интеграциски извештај<div class="path">discovery_run #1</div></td>
         <td class="break">JSON
           
@@ -251,7 +251,7 @@
       <tr>
         <td class="num">362</td>
         <td class="nowrap">10.12.2026 03:31:22</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извезен интеграциски извештај<div class="path">discovery_run #1</div></td>
         <td class="break">Excel
           
@@ -262,7 +262,7 @@
       <tr>
         <td class="num">361</td>
         <td class="nowrap">10.12.2026 03:31:21</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на KPI<div class="path">kpi</div></td>
         <td class="break">Извоз на KPI во PDF: GlobalG.A.P. 2025/26
           
@@ -273,7 +273,7 @@
       <tr>
         <td class="num">360</td>
         <td class="nowrap">10.12.2026 03:31:21</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на KPI<div class="path">kpi</div></td>
         <td class="break">Извоз на KPI: GlobalG.A.P. 2025/26
           
@@ -284,7 +284,7 @@
       <tr>
         <td class="num">359</td>
         <td class="nowrap">10.12.2026 03:31:21</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на KPI<div class="path">kpi</div></td>
         <td class="break">Извоз на KPI во PDF: GlobalG.A.P. 2026/27
           
@@ -295,7 +295,7 @@
       <tr>
         <td class="num">358</td>
         <td class="nowrap">10.12.2026 03:31:21</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на KPI<div class="path">kpi</div></td>
         <td class="break">Извоз на KPI: GlobalG.A.P. 2026/27
           
@@ -306,7 +306,7 @@
       <tr>
         <td class="num">357</td>
         <td class="nowrap">10.12.2026 03:31:21</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на KPI<div class="path">kpi</div></td>
         <td class="break">Извоз на KPI во PDF: IFS Food v8 2025
           
@@ -317,7 +317,7 @@
       <tr>
         <td class="num">356</td>
         <td class="nowrap">10.12.2026 03:31:21</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на KPI<div class="path">kpi</div></td>
         <td class="break">Извоз на KPI: IFS Food v8 2025
           
@@ -328,7 +328,7 @@
       <tr>
         <td class="num">355</td>
         <td class="nowrap">10.12.2026 03:31:21</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: извоз во Excel<div class="path">lab_analysis</div></td>
         <td class="break">Извоз во PDF: 0 анализи
           
@@ -348,7 +348,7 @@
       <tr>
         <td class="num">354</td>
         <td class="nowrap">10.12.2026 03:31:21</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: извоз во Excel<div class="path">lab_analysis</div></td>
         <td class="break">Извоз во Excel: 0 анализи
           
@@ -368,7 +368,7 @@
       <tr>
         <td class="num">353</td>
         <td class="nowrap">10.12.2026 03:31:21</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: извоз во Excel<div class="path">lab_analysis</div></td>
         <td class="break">Извоз во PDF: 19 анализи
           
@@ -388,7 +388,7 @@
       <tr>
         <td class="num">352</td>
         <td class="nowrap">10.12.2026 03:31:20</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: извоз во Excel<div class="path">lab_analysis</div></td>
         <td class="break">Извоз во Excel: 19 анализи
           
@@ -408,7 +408,7 @@
       <tr>
         <td class="num">351</td>
         <td class="nowrap">10.12.2026 03:31:20</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: извоз во Excel<div class="path">lab_analysis</div></td>
         <td class="break">Извоз во PDF: 0 анализи
           
@@ -428,7 +428,7 @@
       <tr>
         <td class="num">350</td>
         <td class="nowrap">10.12.2026 03:31:20</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: извоз во Excel<div class="path">lab_analysis</div></td>
         <td class="break">Извоз во Excel: 0 анализи
           
@@ -448,7 +448,7 @@
       <tr>
         <td class="num">349</td>
         <td class="nowrap">10.12.2026 03:31:20</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: извоз во Excel<div class="path">lab_analysis</div></td>
         <td class="break">Извоз во PDF: 3 анализи
           
@@ -468,7 +468,7 @@
       <tr>
         <td class="num">348</td>
         <td class="nowrap">10.12.2026 03:31:20</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: извоз во Excel<div class="path">lab_analysis</div></td>
         <td class="break">Извоз во Excel: 3 анализи
           
@@ -488,7 +488,7 @@
       <tr>
         <td class="num">347</td>
         <td class="nowrap">10.12.2026 03:31:20</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: извоз во Excel<div class="path">lab_analysis</div></td>
         <td class="break">Извоз во PDF: 0 анализи
           
@@ -508,7 +508,7 @@
       <tr>
         <td class="num">346</td>
         <td class="nowrap">10.12.2026 03:31:20</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: извоз во Excel<div class="path">lab_analysis</div></td>
         <td class="break">Извоз во Excel: 0 анализи
           
@@ -528,7 +528,7 @@
       <tr>
         <td class="num">345</td>
         <td class="nowrap">10.12.2026 03:31:20</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: извоз во Excel<div class="path">lab_analysis</div></td>
         <td class="break">Извоз во PDF: 3 анализи
           
@@ -548,7 +548,7 @@
       <tr>
         <td class="num">344</td>
         <td class="nowrap">10.12.2026 03:31:20</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: извоз во Excel<div class="path">lab_analysis</div></td>
         <td class="break">Извоз во Excel: 3 анализи
           
@@ -568,7 +568,7 @@
       <tr>
         <td class="num">343</td>
         <td class="nowrap">10.12.2026 03:31:20</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: извоз во Excel<div class="path">lab_analysis</div></td>
         <td class="break">Извоз во PDF: 1 анализи
           
@@ -588,7 +588,7 @@
       <tr>
         <td class="num">342</td>
         <td class="nowrap">10.12.2026 03:31:20</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: извоз во Excel<div class="path">lab_analysis</div></td>
         <td class="break">Извоз во Excel: 1 анализи
           
@@ -608,7 +608,7 @@
       <tr>
         <td class="num">341</td>
         <td class="nowrap">10.12.2026 03:31:20</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: извоз во Excel<div class="path">lab_analysis</div></td>
         <td class="break">Извоз во PDF: 12 анализи
           
@@ -628,7 +628,7 @@
       <tr>
         <td class="num">340</td>
         <td class="nowrap">10.12.2026 03:31:20</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: извоз во Excel<div class="path">lab_analysis</div></td>
         <td class="break">Извоз во Excel: 12 анализи
           
@@ -648,7 +648,7 @@
       <tr>
         <td class="num">339</td>
         <td class="nowrap">10.12.2026 03:31:19</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на регистар<div class="path">register #6</div></td>
         <td class="break">I6 Одлуки за ослободување на производ: PDF, 9 редови
           
@@ -667,7 +667,7 @@
       <tr>
         <td class="num">338</td>
         <td class="nowrap">10.12.2026 03:31:19</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на регистар<div class="path">register #6</div></td>
         <td class="break">I6 Одлуки за ослободување на производ: Excel, 9 редови
           
@@ -686,7 +686,7 @@
       <tr>
         <td class="num">337</td>
         <td class="nowrap">10.12.2026 03:31:19</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на регистар<div class="path">register #6</div></td>
         <td class="break">I6 Одлуки за ослободување на производ: PDF, 16 редови
           
@@ -705,7 +705,7 @@
       <tr>
         <td class="num">336</td>
         <td class="nowrap">10.12.2026 03:31:19</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на регистар<div class="path">register #6</div></td>
         <td class="break">I6 Одлуки за ослободување на производ: Excel, 16 редови
           
@@ -724,7 +724,7 @@
       <tr>
         <td class="num">335</td>
         <td class="nowrap">10.12.2026 03:31:18</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на регистар<div class="path">register #5</div></td>
         <td class="break">I5 Регистар на неусогласеност, жалби и отповикувања: PDF, 3 редови
           
@@ -743,7 +743,7 @@
       <tr>
         <td class="num">334</td>
         <td class="nowrap">10.12.2026 03:31:18</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на регистар<div class="path">register #5</div></td>
         <td class="break">I5 Регистар на неусогласеност, жалби и отповикувања: Excel, 3 редови
           
@@ -762,7 +762,7 @@
       <tr>
         <td class="num">333</td>
         <td class="nowrap">10.12.2026 03:31:18</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на регистар<div class="path">register #5</div></td>
         <td class="break">I5 Регистар на неусогласеност, жалби и отповикувања: PDF, 12 редови
           
@@ -781,7 +781,7 @@
       <tr>
         <td class="num">332</td>
         <td class="nowrap">10.12.2026 03:31:18</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на регистар<div class="path">register #5</div></td>
         <td class="break">I5 Регистар на неусогласеност, жалби и отповикувања: Excel, 12 редови
           
@@ -800,7 +800,7 @@
       <tr>
         <td class="num">331</td>
         <td class="nowrap">10.12.2026 03:31:18</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на регистар<div class="path">register #4</div></td>
         <td class="break">I4 Регистар на анализи: PDF, 9 редови
           
@@ -819,7 +819,7 @@
       <tr>
         <td class="num">330</td>
         <td class="nowrap">10.12.2026 03:31:18</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на регистар<div class="path">register #4</div></td>
         <td class="break">I4 Регистар на анализи: Excel, 9 редови
           
@@ -838,7 +838,7 @@
       <tr>
         <td class="num">329</td>
         <td class="nowrap">10.12.2026 03:31:18</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на регистар<div class="path">register #4</div></td>
         <td class="break">I4 Регистар на анализи: PDF, 44 редови
           
@@ -857,7 +857,7 @@
       <tr>
         <td class="num">328</td>
         <td class="nowrap">10.12.2026 03:31:18</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на регистар<div class="path">register #4</div></td>
         <td class="break">I4 Регистар на анализи: Excel, 44 редови
           
@@ -876,7 +876,7 @@
       <tr>
         <td class="num">327</td>
         <td class="nowrap">10.12.2026 03:31:18</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на регистар<div class="path">register #3</div></td>
         <td class="break">I3 Интегриран регистар на добавувачи: PDF, 1 редови
           
@@ -895,7 +895,7 @@
       <tr>
         <td class="num">326</td>
         <td class="nowrap">10.12.2026 03:31:18</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на регистар<div class="path">register #3</div></td>
         <td class="break">I3 Интегриран регистар на добавувачи: Excel, 1 редови
           
@@ -914,7 +914,7 @@
       <tr>
         <td class="num">325</td>
         <td class="nowrap">10.12.2026 03:31:18</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на регистар<div class="path">register #3</div></td>
         <td class="break">I3 Интегриран регистар на добавувачи: PDF, 12 редови
           
@@ -933,7 +933,7 @@
       <tr>
         <td class="num">324</td>
         <td class="nowrap">10.12.2026 03:31:18</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на регистар<div class="path">register #3</div></td>
         <td class="break">I3 Интегриран регистар на добавувачи: Excel, 12 редови
           
@@ -952,7 +952,7 @@
       <tr>
         <td class="num">323</td>
         <td class="nowrap">10.12.2026 03:31:17</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на регистар<div class="path">register #2</div></td>
         <td class="break">I2 Регистар - записник за прием на роба: PDF, 8 редови
           
@@ -971,7 +971,7 @@
       <tr>
         <td class="num">322</td>
         <td class="nowrap">10.12.2026 03:31:17</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на регистар<div class="path">register #2</div></td>
         <td class="break">I2 Регистар - записник за прием на роба: Excel, 8 редови
           
@@ -990,7 +990,7 @@
       <tr>
         <td class="num">321</td>
         <td class="nowrap">10.12.2026 03:31:17</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на регистар<div class="path">register #2</div></td>
         <td class="break">I2 Регистар - записник за прием на роба: PDF, 22 редови
           
@@ -1009,7 +1009,7 @@
       <tr>
         <td class="num">320</td>
         <td class="nowrap">10.12.2026 03:31:17</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на регистар<div class="path">register #2</div></td>
         <td class="break">I2 Регистар - записник за прием на роба: Excel, 22 редови
           
@@ -1028,7 +1028,7 @@
       <tr>
         <td class="num">319</td>
         <td class="nowrap">10.12.2026 03:31:17</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на регистар<div class="path">register #1</div></td>
         <td class="break">I1 Регистар за набавки: PDF, 12 редови
           
@@ -1047,7 +1047,7 @@
       <tr>
         <td class="num">318</td>
         <td class="nowrap">10.12.2026 03:31:17</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на регистар<div class="path">register #1</div></td>
         <td class="break">I1 Регистар за набавки: Excel, 12 редови
           

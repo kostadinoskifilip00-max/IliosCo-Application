@@ -153,8 +153,8 @@
       <span class="demo-chip" role="note"><b>Демо<span class="demo-mid"> верзија</span></b><span class="demo-long"> · примерни податоци, промените не се зачувуваат</span></span>
       <div class="appbar-user">
         <a class="btn btn-small btn-new" href="work-new.html">+ Задача</a><a class="badge crit" href="work--tab-mine.html" title="Итни: 2, задоцнети: 0">2 итни / задоцнети</a><a class="badge warn" href="tasks.html" title="Задачи: задоцнети 0, во следните 7 дена 5">5 задачи</a>
-        <span class="avatar" aria-hidden="true">МН</span>
-        <span class="who"><strong>Марија Николовска</strong><span>marija.nikolovska@ilios.mk</span></span>
+        <span class="avatar" aria-hidden="true">БХ</span>
+        <span class="who"><strong>Боби Христов</strong><span>bobi.hristov@ilios.mk</span></span>
         <a class="icon-btn" href="password.html" title="Промени лозинка"><svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M16 7l2 2M14 9l2 2"/></svg><span class="visually-hidden">Лозинка</span></a>
         <form method="post" action="#" data-demo-action="/logout" class="inline">
           <input type="hidden" name="csrf_token" value="b64deca1ebc40ae4f469f81e1f6567dc37682927f18459ee8816017a095156f4">
@@ -183,7 +183,7 @@
   <div class="field"><label for="action">Активност</label>
     <select id="action" name="action"><option value="">Сите</option><option value="auth.login" >Најава</option><option value="auth.logout" >Одјава</option><option value="auth.login_failed" >Неуспешна најава</option><option value="auth.locked" >Привремено заклучена сметка</option><option value="auth.password_changed" >Променета лозинка</option><option value="user.created" >Нов корисник</option><option value="user.updated" >Изменет корисник</option><option value="user.deactivated" >Деактивиран корисник</option><option value="user.reactivated" >Повторно активиран корисник</option><option value="user.password_reset" >Ресетирана лозинка</option><option value="user.roles_changed" >Променети улоги</option><option value="responsibility.added" >Додадена одговорност</option><option value="responsibility.ended" >Завршена одговорност</option><option value="role.permissions_changed" >Променети дозволи</option><option value="settings.changed" >Променети поставки</option><option value="google.connection_tested" >Тест на конекција со Google</option><option value="discovery.started" >Започнат Discovery</option><option value="discovery.completed" >Завршен Discovery</option><option value="discovery.failed" >Неуспешен Discovery</option><option value="discovery.interrupted" >Прекинат Discovery</option><option value="discovery.approved" >Потврдена интеграција</option><option value="document.imported" >Документ преземен од Master Mapping</option><option value="document.created" >Нов документ</option><option value="document.version_created" >Нова верзија (нацрт)</option><option value="document.version_submitted" >Верзија поднесена на одобрување</option><option value="document.version_returned" >Верзија вратена со коментар</option><option value="document.version_cancelled" >Нацрт откажан</option><option value="document.version_activated" >Верзија одобрена и во сила</option><option value="document.withdrawn" >Документ повлечен</option><option value="document.frozen" >Замрзната копија зачувана</option><option value="master_mapping.exported" >Извоз на Master Mapping</option><option value="reconcile.completed" >Проверка на документите во сила со Drive</option><option value="reconcile.notice_opened" >Известување: документ во сила е сменет во Drive</option><option value="reconcile.notice_closed" >Затворено известување за промена во Drive</option><option value="reconcile.interrupted" >Прекината проверка на документите во сила</option><option value="register.created" >Нов регистар</option><option value="register.updated" >Изменет регистар</option><option value="register.source_added" >Додаден извор на регистар</option><option value="register.exported" >Извоз на регистар</option><option value="register.notice_opened" >Известување: промена на ред од затворен период</option><option value="register.notice_closed" >Затворено известување за регистар</option><option value="register.moved" >Регистар префрлен во апликацијата</option><option value="register.column_added" >Нова колона во регистар</option><option value="register.record_added" >Нов запис во регистар</option><option value="register.record_edited" >Изменет запис во регистар</option><option value="register.record_voided" >Поништен запис во регистар</option><option value="register.record_exported" >Запис од регистар извезен во PDF</option><option value="registers.synced" >Синхронизација на регистрите</option><option value="supplier_alias.added" >Додаден алијас на добавувач</option><option value="supplier_alias.removed" >Отстранет алијас на добавувач</option><option value="form_card.saved" >Картичка на формулар</option><option value="period.closed" >Годишно затворање (Архива Б)</option><option value="discovery.exported" >Извезен интеграциски извештај</option><option value="audit.verified" >Проверка на интегритет на Audit Trail</option><option value="system.bootstrap_admin" >Создаден почетен администратор</option><option value="system.migrated" >Применети миграции</option><option value="activity.proposed" >Предлози за активности од Master Mapping</option><option value="activity.confirmed" >Потврдена активност</option><option value="activity.deactivated" >Деактивирана активност</option><option value="activity.planned" >Создадени задачи од активностите</option><option value="task.opened" >Отворена задача на настан</option><option value="task.done" >Затворена задача со доказ</option><option value="lab.criterion_created" >Лабораторија: нов критериум (нацрт)</option><option value="lab.criterion_approved" >Лабораторија: одобрен критериум</option><option value="lab.criterion_retired" >Лабораторија: повлечен критериум</option><option value="lab.analysis_created" >Лабораторија: нова анализа</option><option value="lab.result_added" >Лабораторија: внесен резултат</option><option value="lab.result_deleted" >Лабораторија: избришан резултат пред потврдата</option><option value="lab.analysis_confirmed" >Лабораторија: потврдени резултати</option><option value="lab.exported" >Лабораторија: извоз во Excel</option><option value="audit.checklist_created" >Внесена чек-листа за интерна проверка</option><option value="audit.checklist_approved" >Одобрена чек-листа за интерна проверка</option><option value="audit.planned" >Планирана интерна проверка</option><option value="audit.answers_saved" >Одговори во интерна проверка</option><option value="audit.finding_opened" >Отворен наод од интерна проверка</option><option value="audit.finding_updated" >Изменет наод од интерна проверка</option><option value="audit.finding_closed" >Затворен наод по проверка на ефективност</option><option value="audit.finding_close_submitted" >Поднесено затворање на наод со финален документ</option><option value="audit.finding_close_returned" >Вратено затворање на наод</option><option value="mail.sent" >Испратена е-пошта</option><option value="mail.failed" >Неуспешно праќање е-пошта</option><option value="audit.completed" >Завршена интерна проверка</option><option value="audit.report_exported" >Извештај од интерна проверка во PDF</option><option value="audit.capa_registers_changed" >Променети регистри во прегледот на CAPA</option><option value="gg.plot_added" >Додадена парцела (GlobalG.A.P.)</option><option value="gg.plot_toggled" >Активирана/деактивирана парцела (GlobalG.A.P.)</option><option value="kpi.target_set" >Поставена цел за KPI</option><option value="kpi.method_confirmed" >Потврдена методологија за KPI</option><option value="kpi.exported" >Извоз на KPI</option><option value="audit_pack.built" >Подготвен Audit Pack</option></select></div>
   <div class="field"><label for="actor">Корисник</label>
-    <select id="actor" name="actor"><option value="">Сите</option><option value="2" >Горан Трајковски</option><option value="5" >Дејан Ристовски</option><option value="3" >Елена Стојановска</option><option value="4" >Ивана Петрова</option><option value="1" >Марија Николовска</option><option value="7" >Надворешен ревизор</option><option value="6" >Сашко Илиевски</option></select></div>
+    <select id="actor" name="actor"><option value="">Сите</option><option value="2" >Горан Трајковски</option><option value="5" >Дејан Ристовски</option><option value="3" >Елена Стојановска</option><option value="4" >Ивана Петрова</option><option value="1" >Боби Христов</option><option value="7" >Надворешен ревизор</option><option value="6" >Сашко Илиевски</option></select></div>
   <div class="field"><label for="from">Од</label><input type="date" id="from" name="from" value=""></div>
   <div class="field"><label for="to">До</label><input type="date" id="to" name="to" value=""></div>
   <div class="field"><button class="btn btn-secondary" type="submit">Филтрирај</button></div>
@@ -196,7 +196,7 @@
       <tr>
         <td class="num">309</td>
         <td class="nowrap">10.12.2026 03:31:13</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Извоз на Master Mapping<div class="path">master_mapping</div></td>
         <td class="break">Excel, 19 документи
           
@@ -218,7 +218,7 @@
       <tr>
         <td class="num">307</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Поставена цел за KPI<div class="path">kpi #K11</div></td>
         <td class="break">K11 IFS Food v8 2026: ≥ 90
           
@@ -240,7 +240,7 @@
       <tr>
         <td class="num">306</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Поставена цел за KPI<div class="path">kpi #K1</div></td>
         <td class="break">K1 IFS Food v8 2026: ≥ 95
           
@@ -262,7 +262,7 @@
       <tr>
         <td class="num">305</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Додадена парцела (GlobalG.A.P.)<div class="path">gg_plot #3</div></td>
         <td class="break">Оранжерии Југ / М2 / С3
           
@@ -283,7 +283,7 @@
       <tr>
         <td class="num">304</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Додадена парцела (GlobalG.A.P.)<div class="path">gg_plot #2</div></td>
         <td class="break">Оранжерии Север / М1 / С2
           
@@ -304,7 +304,7 @@
       <tr>
         <td class="num">303</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Додадена парцела (GlobalG.A.P.)<div class="path">gg_plot #1</div></td>
         <td class="break">Оранжерии Север / М1 / С1
           
@@ -325,7 +325,7 @@
       <tr>
         <td class="num">302</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Изменет наод од интерна проверка<div class="path">audit_finding #1</div></td>
         <td class="break">
           
@@ -351,7 +351,7 @@
       <tr>
         <td class="num">301</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Одговори во интерна проверка<div class="path">audit #3</div></td>
         <td class="break">Зачувани 6 одговори
           
@@ -362,7 +362,7 @@
       <tr>
         <td class="num">300</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Отворен наод од интерна проверка<div class="path">audit_finding #IA-2026-003-01</div></td>
         <td class="break">IA-2026-003-01 (Minor): Записите од хигиена не се чуваат на едно место
           
@@ -373,7 +373,7 @@
       <tr>
         <td class="num">299</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Завршена интерна проверка<div class="path">audit #2</div></td>
         <td class="break">Завршена: Магацин и прием
           
@@ -384,7 +384,7 @@
       <tr>
         <td class="num">298</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Одговори во интерна проверка<div class="path">audit #2</div></td>
         <td class="break">Зачувани 6 одговори
           
@@ -395,7 +395,7 @@
       <tr>
         <td class="num">297</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Отворен наод од интерна проверка<div class="path">audit_finding #IA-2026-002-01</div></td>
         <td class="break">IA-2026-002-01 (Minor): Два приеми без записник F-07 во октомври
           
@@ -406,7 +406,7 @@
       <tr>
         <td class="num">296</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Завршена интерна проверка<div class="path">audit #1</div></td>
         <td class="break">Завршена: Оранжерии
           
@@ -417,7 +417,7 @@
       <tr>
         <td class="num">295</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Одговори во интерна проверка<div class="path">audit #1</div></td>
         <td class="break">Зачувани 9 одговори
           
@@ -428,7 +428,7 @@
       <tr>
         <td class="num">294</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Отворен наод од интерна проверка<div class="path">audit_finding #IA-2026-001-01</div></td>
         <td class="break">IA-2026-001-01 (Major): Берба на С2 два дена пред истекот на каренцата
           
@@ -439,7 +439,7 @@
       <tr>
         <td class="num">293</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Планирана интерна проверка<div class="path">audit #4</div></td>
         <td class="break">Интерна проверка 2026-12: Хигиена
           
@@ -463,7 +463,7 @@
       <tr>
         <td class="num">292</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Планирана интерна проверка<div class="path">audit #3</div></td>
         <td class="break">Интерна проверка 2026-11: Пакување
           
@@ -487,7 +487,7 @@
       <tr>
         <td class="num">291</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Планирана интерна проверка<div class="path">audit #2</div></td>
         <td class="break">Интерна проверка 2026-06: Магацин и прием
           
@@ -511,7 +511,7 @@
       <tr>
         <td class="num">290</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Планирана интерна проверка<div class="path">audit #1</div></td>
         <td class="break">Интерна проверка 2026-03: Оранжерии
           
@@ -535,7 +535,7 @@
       <tr>
         <td class="num">289</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Одобрена чек-листа за интерна проверка<div class="path">audit_checklist #2</div></td>
         <td class="break">Одобрена чек-листа
           
@@ -546,7 +546,7 @@
       <tr>
         <td class="num">288</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Внесена чек-листа за интерна проверка<div class="path">audit_checklist #2</div></td>
         <td class="break">IFS Food v8 интерна проверка 2026: 6 прашања од „PR-08 Интерни проверки.pdf“
           
@@ -564,7 +564,7 @@
       <tr>
         <td class="num">287</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Одобрена чек-листа за интерна проверка<div class="path">audit_checklist #1</div></td>
         <td class="break">Одобрена чек-листа
           
@@ -575,7 +575,7 @@
       <tr>
         <td class="num">286</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Внесена чек-листа за интерна проверка<div class="path">audit_checklist #1</div></td>
         <td class="break">GlobalG.A.P. IFA v6 Smart 2026: 9 прашања од „Интерна проверка Глобал ГАП 2026.xlsx“
           
@@ -593,7 +593,7 @@
       <tr>
         <td class="num">285</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: внесен резултат<div class="path">lab_analysis #19</div></td>
         <td class="break">pH = 7,4 (Усогласено)
           
@@ -616,7 +616,7 @@
       <tr>
         <td class="num">284</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: внесен резултат<div class="path">lab_analysis #19</div></td>
         <td class="break">Нитрати = 36 mg/l (Усогласено)
           
@@ -639,7 +639,7 @@
       <tr>
         <td class="num">283</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: нова анализа<div class="path">lab_analysis #19</div></td>
         <td class="break">Вода, 06.12.2026, Акредитирана лабораторија А
           
@@ -661,7 +661,7 @@
       <tr>
         <td class="num">282</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: потврдени резултати<div class="path">lab_analysis #18</div></td>
         <td class="break">Потврдени резултати: усогласени 0, неусогласени 0, неоценети 3
           
@@ -681,7 +681,7 @@
       <tr>
         <td class="num">281</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: внесен резултат<div class="path">lab_analysis #18</div></td>
         <td class="break">Фосфор = 18 mg/100 g (Неоценето)
           
@@ -704,7 +704,7 @@
       <tr>
         <td class="num">280</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: внесен резултат<div class="path">lab_analysis #18</div></td>
         <td class="break">Органска материја = 2,9 % (Неоценето)
           
@@ -727,7 +727,7 @@
       <tr>
         <td class="num">279</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: внесен резултат<div class="path">lab_analysis #18</div></td>
         <td class="break">pH = 6,8 (Неоценето)
           
@@ -750,7 +750,7 @@
       <tr>
         <td class="num">278</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: нова анализа<div class="path">lab_analysis #18</div></td>
         <td class="break">Почва, 02.04.2026, Земјоделски институт
           
@@ -772,7 +772,7 @@
       <tr>
         <td class="num">277</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: потврдени резултати<div class="path">lab_analysis #17</div></td>
         <td class="break">Потврдени резултати: усогласени 1, неусогласени 0, неоценети 0
           
@@ -792,7 +792,7 @@
       <tr>
         <td class="num">276</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: внесен резултат<div class="path">lab_analysis #17</div></td>
         <td class="break">Вкупни аеробни бактерии = 35 cfu/cm² (Усогласено)
           
@@ -815,7 +815,7 @@
       <tr>
         <td class="num">275</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: нова анализа<div class="path">lab_analysis #17</div></td>
         <td class="break">Брисеви и површински контроли, 23.09.2026, Интерна лабораторија
           
@@ -837,7 +837,7 @@
       <tr>
         <td class="num">274</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: потврдени резултати<div class="path">lab_analysis #16</div></td>
         <td class="break">Потврдени резултати: усогласени 1, неусогласени 0, неоценети 1
           
@@ -857,7 +857,7 @@
       <tr>
         <td class="num">273</td>
         <td class="nowrap">10.12.2026 03:31:12</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: внесен резултат<div class="path">lab_analysis #16</div></td>
         <td class="break">Listeria monocytogenes = &lt;10 cfu/g (Неоценето)
           
@@ -880,7 +880,7 @@
       <tr>
         <td class="num">272</td>
         <td class="nowrap">10.12.2026 03:31:11</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: внесен резултат<div class="path">lab_analysis #16</div></td>
         <td class="break">Нитрати = 2900 mg/kg (Усогласено)
           
@@ -903,7 +903,7 @@
       <tr>
         <td class="num">271</td>
         <td class="nowrap">10.12.2026 03:31:11</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: нова анализа<div class="path">lab_analysis #16</div></td>
         <td class="break">Финален производ, 16.09.2026, Акредитирана лабораторија Б
           
@@ -925,7 +925,7 @@
       <tr>
         <td class="num">270</td>
         <td class="nowrap">10.12.2026 03:31:11</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: потврдени резултати<div class="path">lab_analysis #15</div></td>
         <td class="break">Потврдени резултати: усогласени 1, неусогласени 0, неоценети 0
           
@@ -945,7 +945,7 @@
       <tr>
         <td class="num">269</td>
         <td class="nowrap">10.12.2026 03:31:11</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: внесен резултат<div class="path">lab_analysis #15</div></td>
         <td class="break">Вкупни аеробни бактерии = 12 cfu/cm² (Усогласено)
           
@@ -968,7 +968,7 @@
       <tr>
         <td class="num">268</td>
         <td class="nowrap">10.12.2026 03:31:11</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: нова анализа<div class="path">lab_analysis #15</div></td>
         <td class="break">Брисеви и површински контроли, 24.06.2026, Интерна лабораторија
           
@@ -990,7 +990,7 @@
       <tr>
         <td class="num">267</td>
         <td class="nowrap">10.12.2026 03:31:11</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: потврдени резултати<div class="path">lab_analysis #14</div></td>
         <td class="break">Потврдени резултати: усогласени 1, неусогласени 0, неоценети 1
           
@@ -1010,7 +1010,7 @@
       <tr>
         <td class="num">266</td>
         <td class="nowrap">10.12.2026 03:31:11</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: внесен резултат<div class="path">lab_analysis #14</div></td>
         <td class="break">Listeria monocytogenes = &lt;10 cfu/g (Неоценето)
           
@@ -1033,7 +1033,7 @@
       <tr>
         <td class="num">265</td>
         <td class="nowrap">10.12.2026 03:31:11</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: внесен резултат<div class="path">lab_analysis #14</div></td>
         <td class="break">Нитрати = 3400 mg/kg (Усогласено)
           
@@ -1056,7 +1056,7 @@
       <tr>
         <td class="num">264</td>
         <td class="nowrap">10.12.2026 03:31:11</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: нова анализа<div class="path">lab_analysis #14</div></td>
         <td class="break">Финален производ, 17.06.2026, Акредитирана лабораторија Б
           
@@ -1078,7 +1078,7 @@
       <tr>
         <td class="num">263</td>
         <td class="nowrap">10.12.2026 03:31:11</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: потврдени резултати<div class="path">lab_analysis #13</div></td>
         <td class="break">Потврдени резултати: усогласени 1, неусогласени 0, неоценети 0
           
@@ -1098,7 +1098,7 @@
       <tr>
         <td class="num">262</td>
         <td class="nowrap">10.12.2026 03:31:11</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: внесен резултат<div class="path">lab_analysis #13</div></td>
         <td class="break">Вкупни аеробни бактерии = 12 cfu/cm² (Усогласено)
           
@@ -1121,7 +1121,7 @@
       <tr>
         <td class="num">261</td>
         <td class="nowrap">10.12.2026 03:31:11</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: нова анализа<div class="path">lab_analysis #13</div></td>
         <td class="break">Брисеви и површински контроли, 25.03.2026, Интерна лабораторија
           
@@ -1143,7 +1143,7 @@
       <tr>
         <td class="num">260</td>
         <td class="nowrap">10.12.2026 03:31:11</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Лабораторија: потврдени резултати<div class="path">lab_analysis #12</div></td>
         <td class="break">Потврдени резултати: усогласени 1, неусогласени 0, неоценети 1
           

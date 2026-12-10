@@ -33,7 +33,7 @@ from tests.fakes import GSHEET, PDF, XLSX, FakeGoogle  # noqa: E402
 TODAY = dt.date.today()
 YEAR = TODAY.year
 RND = random.Random(2026)
-ADMIN_EMAIL = "marija.nikolovska@ilios.mk"
+ADMIN_EMAIL = "bobi.hristov@ilios.mk"
 ADMIN_INITIAL = "Pocetna-Lozinka-2026"
 ADMIN_PASSWORD = "Demo-Lozinka-ILIOS-1"
 FONT = REPO / "app/static/fonts/FiraSans-Regular.ttf"
@@ -503,7 +503,7 @@ def make_app(google):
     from app.bootstrap import bootstrap
     application = create_app({
         "TESTING": True, "DISCOVERY_SYNC": True, "GOOGLE_CLIENT_FACTORY": lambda: google,
-        "ADMIN_EMAIL": ADMIN_EMAIL, "ADMIN_INITIAL_PASSWORD": ADMIN_INITIAL, "ADMIN_FULL_NAME": "Марија Николовска",
+        "ADMIN_EMAIL": ADMIN_EMAIL, "ADMIN_INITIAL_PASSWORD": ADMIN_INITIAL, "ADMIN_FULL_NAME": "Боби Христов",
         "COOKIE_SECURE": "false",
     })
     bootstrap(application.config)

@@ -153,8 +153,8 @@
       <span class="demo-chip" role="note"><b>Демо<span class="demo-mid"> верзија</span></b><span class="demo-long"> · примерни податоци, промените не се зачувуваат</span></span>
       <div class="appbar-user">
         <a class="btn btn-small btn-new" href="work-new.html">+ Задача</a><a class="badge crit" href="work--tab-mine.html" title="Итни: 2, задоцнети: 0">2 итни / задоцнети</a><a class="badge warn" href="tasks.html" title="Задачи: задоцнети 0, во следните 7 дена 5">5 задачи</a>
-        <span class="avatar" aria-hidden="true">МН</span>
-        <span class="who"><strong>Марија Николовска</strong><span>marija.nikolovska@ilios.mk</span></span>
+        <span class="avatar" aria-hidden="true">БХ</span>
+        <span class="who"><strong>Боби Христов</strong><span>bobi.hristov@ilios.mk</span></span>
         <a class="icon-btn" href="password.html" title="Промени лозинка"><svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M16 7l2 2M14 9l2 2"/></svg><span class="visually-hidden">Лозинка</span></a>
         <form method="post" action="#" data-demo-action="/logout" class="inline">
           <input type="hidden" name="csrf_token" value="b64deca1ebc40ae4f469f81e1f6567dc37682927f18459ee8816017a095156f4">
@@ -183,7 +183,7 @@
   <div class="field"><label for="action">Активност</label>
     <select id="action" name="action"><option value="">Сите</option><option value="auth.login" >Најава</option><option value="auth.logout" >Одјава</option><option value="auth.login_failed" >Неуспешна најава</option><option value="auth.locked" >Привремено заклучена сметка</option><option value="auth.password_changed" >Променета лозинка</option><option value="user.created" >Нов корисник</option><option value="user.updated" >Изменет корисник</option><option value="user.deactivated" >Деактивиран корисник</option><option value="user.reactivated" >Повторно активиран корисник</option><option value="user.password_reset" >Ресетирана лозинка</option><option value="user.roles_changed" >Променети улоги</option><option value="responsibility.added" >Додадена одговорност</option><option value="responsibility.ended" >Завршена одговорност</option><option value="role.permissions_changed" >Променети дозволи</option><option value="settings.changed" >Променети поставки</option><option value="google.connection_tested" >Тест на конекција со Google</option><option value="discovery.started" >Започнат Discovery</option><option value="discovery.completed" >Завршен Discovery</option><option value="discovery.failed" >Неуспешен Discovery</option><option value="discovery.interrupted" >Прекинат Discovery</option><option value="discovery.approved" >Потврдена интеграција</option><option value="document.imported" >Документ преземен од Master Mapping</option><option value="document.created" >Нов документ</option><option value="document.version_created" >Нова верзија (нацрт)</option><option value="document.version_submitted" >Верзија поднесена на одобрување</option><option value="document.version_returned" >Верзија вратена со коментар</option><option value="document.version_cancelled" >Нацрт откажан</option><option value="document.version_activated" >Верзија одобрена и во сила</option><option value="document.withdrawn" >Документ повлечен</option><option value="document.frozen" >Замрзната копија зачувана</option><option value="master_mapping.exported" >Извоз на Master Mapping</option><option value="reconcile.completed" >Проверка на документите во сила со Drive</option><option value="reconcile.notice_opened" >Известување: документ во сила е сменет во Drive</option><option value="reconcile.notice_closed" >Затворено известување за промена во Drive</option><option value="reconcile.interrupted" >Прекината проверка на документите во сила</option><option value="register.created" >Нов регистар</option><option value="register.updated" >Изменет регистар</option><option value="register.source_added" >Додаден извор на регистар</option><option value="register.exported" >Извоз на регистар</option><option value="register.notice_opened" >Известување: промена на ред од затворен период</option><option value="register.notice_closed" >Затворено известување за регистар</option><option value="register.moved" >Регистар префрлен во апликацијата</option><option value="register.column_added" >Нова колона во регистар</option><option value="register.record_added" >Нов запис во регистар</option><option value="register.record_edited" >Изменет запис во регистар</option><option value="register.record_voided" >Поништен запис во регистар</option><option value="register.record_exported" >Запис од регистар извезен во PDF</option><option value="registers.synced" >Синхронизација на регистрите</option><option value="supplier_alias.added" >Додаден алијас на добавувач</option><option value="supplier_alias.removed" >Отстранет алијас на добавувач</option><option value="form_card.saved" >Картичка на формулар</option><option value="period.closed" >Годишно затворање (Архива Б)</option><option value="discovery.exported" >Извезен интеграциски извештај</option><option value="audit.verified" >Проверка на интегритет на Audit Trail</option><option value="system.bootstrap_admin" >Создаден почетен администратор</option><option value="system.migrated" >Применети миграции</option><option value="activity.proposed" >Предлози за активности од Master Mapping</option><option value="activity.confirmed" >Потврдена активност</option><option value="activity.deactivated" >Деактивирана активност</option><option value="activity.planned" >Создадени задачи од активностите</option><option value="task.opened" >Отворена задача на настан</option><option value="task.done" >Затворена задача со доказ</option><option value="lab.criterion_created" >Лабораторија: нов критериум (нацрт)</option><option value="lab.criterion_approved" >Лабораторија: одобрен критериум</option><option value="lab.criterion_retired" >Лабораторија: повлечен критериум</option><option value="lab.analysis_created" >Лабораторија: нова анализа</option><option value="lab.result_added" >Лабораторија: внесен резултат</option><option value="lab.result_deleted" >Лабораторија: избришан резултат пред потврдата</option><option value="lab.analysis_confirmed" >Лабораторија: потврдени резултати</option><option value="lab.exported" >Лабораторија: извоз во Excel</option><option value="audit.checklist_created" >Внесена чек-листа за интерна проверка</option><option value="audit.checklist_approved" >Одобрена чек-листа за интерна проверка</option><option value="audit.planned" >Планирана интерна проверка</option><option value="audit.answers_saved" >Одговори во интерна проверка</option><option value="audit.finding_opened" >Отворен наод од интерна проверка</option><option value="audit.finding_updated" >Изменет наод од интерна проверка</option><option value="audit.finding_closed" >Затворен наод по проверка на ефективност</option><option value="audit.finding_close_submitted" >Поднесено затворање на наод со финален документ</option><option value="audit.finding_close_returned" >Вратено затворање на наод</option><option value="mail.sent" >Испратена е-пошта</option><option value="mail.failed" >Неуспешно праќање е-пошта</option><option value="audit.completed" >Завршена интерна проверка</option><option value="audit.report_exported" >Извештај од интерна проверка во PDF</option><option value="audit.capa_registers_changed" >Променети регистри во прегледот на CAPA</option><option value="gg.plot_added" >Додадена парцела (GlobalG.A.P.)</option><option value="gg.plot_toggled" >Активирана/деактивирана парцела (GlobalG.A.P.)</option><option value="kpi.target_set" >Поставена цел за KPI</option><option value="kpi.method_confirmed" >Потврдена методологија за KPI</option><option value="kpi.exported" >Извоз на KPI</option><option value="audit_pack.built" >Подготвен Audit Pack</option></select></div>
   <div class="field"><label for="actor">Корисник</label>
-    <select id="actor" name="actor"><option value="">Сите</option><option value="2" >Горан Трајковски</option><option value="5" >Дејан Ристовски</option><option value="3" >Елена Стојановска</option><option value="4" >Ивана Петрова</option><option value="1" >Марија Николовска</option><option value="7" >Надворешен ревизор</option><option value="6" >Сашко Илиевски</option></select></div>
+    <select id="actor" name="actor"><option value="">Сите</option><option value="2" >Горан Трајковски</option><option value="5" >Дејан Ристовски</option><option value="3" >Елена Стојановска</option><option value="4" >Ивана Петрова</option><option value="1" >Боби Христов</option><option value="7" >Надворешен ревизор</option><option value="6" >Сашко Илиевски</option></select></div>
   <div class="field"><label for="from">Од</label><input type="date" id="from" name="from" value=""></div>
   <div class="field"><label for="to">До</label><input type="date" id="to" name="to" value=""></div>
   <div class="field"><button class="btn btn-secondary" type="submit">Филтрирај</button></div>
@@ -514,7 +514,7 @@
       <tr>
         <td class="num">71</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Документ повлечен<div class="path">document #11</div></td>
         <td class="break">ILS-D-000011 повлечен: Заменета со PR-10 HACCP план
           
@@ -532,7 +532,7 @@
       <tr>
         <td class="num">70</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Верзија поднесена на одобрување<div class="path">document_version #22</div></td>
         <td class="break">Верзија 03 поднесена на одобрување
           
@@ -543,7 +543,7 @@
       <tr>
         <td class="num">69</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Нова верзија (нацрт)<div class="path">document_version #22</div></td>
         <td class="break">ILS-D-000009 верзија 03 (замена со нова датотека)
           
@@ -562,7 +562,7 @@
       <tr>
         <td class="num">68</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Замрзната копија зачувана<div class="path">document_version #21</div></td>
         <td class="break">Копија од верзија 04: PR-04 Хигиена и санитација v04.pdf
           
@@ -582,7 +582,7 @@
       <tr>
         <td class="num">67</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Верзија одобрена и во сила<div class="path">document_version #21</div></td>
         <td class="break">Верзија 04 одобрена и во сила од 10.12.2026; верзија 03 е заменета и оди во Архива А
           
@@ -600,7 +600,7 @@
       <tr>
         <td class="num">66</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Верзија поднесена на одобрување<div class="path">document_version #21</div></td>
         <td class="break">Верзија 04 поднесена на одобрување
           
@@ -611,7 +611,7 @@
       <tr>
         <td class="num">65</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Нова верзија (нацрт)<div class="path">document_version #21</div></td>
         <td class="break">ILS-D-000004 верзија 04 (замена со нова датотека)
           
@@ -630,7 +630,7 @@
       <tr>
         <td class="num">64</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Замрзната копија зачувана<div class="path">document_version #20</div></td>
         <td class="break">Копија од верзија 01: GG-ПЛ-01 План за ѓубрење.pdf
           
@@ -650,7 +650,7 @@
       <tr>
         <td class="num">63</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Замрзната копија зачувана<div class="path">document_version #19</div></td>
         <td class="break">Копија од верзија 01: GG-PR-03 Хигиена при берба.pdf
           
@@ -670,7 +670,7 @@
       <tr>
         <td class="num">62</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Замрзната копија зачувана<div class="path">document_version #18</div></td>
         <td class="break">Копија од верзија 02: GG-PR-02 Наводнување и квалитет на вода.pdf
           
@@ -690,7 +690,7 @@
       <tr>
         <td class="num">61</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Замрзната копија зачувана<div class="path">document_version #17</div></td>
         <td class="break">Копија од верзија 01: GG-PR-01 Заштита на растенија.pdf
           
@@ -710,7 +710,7 @@
       <tr>
         <td class="num">60</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Замрзната копија зачувана<div class="path">document_version #16</div></td>
         <td class="break">Копија од верзија 01: ПЛ-02 План за обуки.pdf
           
@@ -730,7 +730,7 @@
       <tr>
         <td class="num">59</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Замрзната копија зачувана<div class="path">document_version #15</div></td>
         <td class="break">Копија од верзија 01: ПЛ-01 План за интерни проверки.pdf
           
@@ -750,7 +750,7 @@
       <tr>
         <td class="num">58</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Замрзната копија зачувана<div class="path">document_version #14</div></td>
         <td class="break">Копија од верзија 01: F-12 Листа на присутни на обука.pdf
           
@@ -770,7 +770,7 @@
       <tr>
         <td class="num">57</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Замрзната копија зачувана<div class="path">document_version #13</div></td>
         <td class="break">Копија од верзија 02: F-07 Записник за прием на роба.pdf
           
@@ -790,7 +790,7 @@
       <tr>
         <td class="num">56</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Замрзната копија зачувана<div class="path">document_version #12</div></td>
         <td class="break">Копија од верзија 01: F-05 Чек-листа за хигиена.pdf
           
@@ -810,7 +810,7 @@
       <tr>
         <td class="num">55</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Замрзната копија зачувана<div class="path">document_version #11</div></td>
         <td class="break">Копија од верзија 01: PR-11 Калибрација и одржување.pdf
           
@@ -830,7 +830,7 @@
       <tr>
         <td class="num">54</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Замрзната копија зачувана<div class="path">document_version #10</div></td>
         <td class="break">Копија од верзија 04: PR-10 HACCP план.pdf
           
@@ -850,7 +850,7 @@
       <tr>
         <td class="num">53</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Замрзната копија зачувана<div class="path">document_version #9</div></td>
         <td class="break">Копија од верзија 02: PR-09 Евалуација на добавувачи.pdf
           
@@ -870,7 +870,7 @@
       <tr>
         <td class="num">52</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Замрзната копија зачувана<div class="path">document_version #8</div></td>
         <td class="break">Копија од верзија 01: PR-08 Интерни проверки.pdf
           
@@ -890,7 +890,7 @@
       <tr>
         <td class="num">51</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Замрзната копија зачувана<div class="path">document_version #7</div></td>
         <td class="break">Копија од верзија 01: PR-07 Неусогласености и корективни мерки.pdf
           
@@ -910,7 +910,7 @@
       <tr>
         <td class="num">50</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Замрзната копија зачувана<div class="path">document_version #6</div></td>
         <td class="break">Копија од верзија 02: PR-06 Контрола на штетници.pdf
           
@@ -930,7 +930,7 @@
       <tr>
         <td class="num">49</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Замрзната копија зачувана<div class="path">document_version #5</div></td>
         <td class="break">Копија од верзија 01: PR-05 Управување со алергени.pdf
           
@@ -950,7 +950,7 @@
       <tr>
         <td class="num">48</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Замрзната копија зачувана<div class="path">document_version #4</div></td>
         <td class="break">Копија од верзија 03: PR-04 Хигиена и санитација.pdf
           
@@ -970,7 +970,7 @@
       <tr>
         <td class="num">47</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Замрзната копија зачувана<div class="path">document_version #3</div></td>
         <td class="break">Копија од верзија 01: PR-03 Следливост и отповикување.pdf
           
@@ -990,7 +990,7 @@
       <tr>
         <td class="num">46</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Замрзната копија зачувана<div class="path">document_version #2</div></td>
         <td class="break">Копија од верзија 01: PR-02 Прием на суровини.pdf
           
@@ -1010,7 +1010,7 @@
       <tr>
         <td class="num">45</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Замрзната копија зачувана<div class="path">document_version #1</div></td>
         <td class="break">Копија од верзија 02: PR-01 Контрола на документи и записи.pdf
           
@@ -1030,7 +1030,7 @@
       <tr>
         <td class="num">44</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Документ преземен од Master Mapping<div class="path">document #20</div></td>
         <td class="break">ILS-D-000020 GG-ПЛ-01 План за ѓубрење
           
@@ -1053,7 +1053,7 @@
       <tr>
         <td class="num">43</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Документ преземен од Master Mapping<div class="path">document #19</div></td>
         <td class="break">ILS-D-000019 GG-PR-03 Хигиена при берба
           
@@ -1076,7 +1076,7 @@
       <tr>
         <td class="num">42</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Документ преземен од Master Mapping<div class="path">document #18</div></td>
         <td class="break">ILS-D-000018 GG-PR-02 Наводнување и квалитет на вода
           
@@ -1099,7 +1099,7 @@
       <tr>
         <td class="num">41</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Документ преземен од Master Mapping<div class="path">document #17</div></td>
         <td class="break">ILS-D-000017 GG-PR-01 Заштита на растенија
           
@@ -1122,7 +1122,7 @@
       <tr>
         <td class="num">40</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Документ преземен од Master Mapping<div class="path">document #16</div></td>
         <td class="break">ILS-D-000016 ПЛ-02 План за обуки
           
@@ -1145,7 +1145,7 @@
       <tr>
         <td class="num">39</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Документ преземен од Master Mapping<div class="path">document #15</div></td>
         <td class="break">ILS-D-000015 ПЛ-01 План за интерни проверки
           
@@ -1168,7 +1168,7 @@
       <tr>
         <td class="num">38</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Документ преземен од Master Mapping<div class="path">document #14</div></td>
         <td class="break">ILS-D-000014 F-12 Листа на присутни на обука
           
@@ -1191,7 +1191,7 @@
       <tr>
         <td class="num">37</td>
         <td class="nowrap">10.12.2026 03:31:08</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Документ преземен од Master Mapping<div class="path">document #13</div></td>
         <td class="break">ILS-D-000013 F-07 Записник за прием на роба
           

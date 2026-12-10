@@ -153,8 +153,8 @@
       <span class="demo-chip" role="note"><b>Демо<span class="demo-mid"> верзија</span></b><span class="demo-long"> · примерни податоци, промените не се зачувуваат</span></span>
       <div class="appbar-user">
         <a class="btn btn-small btn-new" href="work-new.html">+ Задача</a><a class="badge crit" href="work--tab-mine.html" title="Итни: 2, задоцнети: 0">2 итни / задоцнети</a><a class="badge warn" href="tasks.html" title="Задачи: задоцнети 0, во следните 7 дена 5">5 задачи</a>
-        <span class="avatar" aria-hidden="true">МН</span>
-        <span class="who"><strong>Марија Николовска</strong><span>marija.nikolovska@ilios.mk</span></span>
+        <span class="avatar" aria-hidden="true">БХ</span>
+        <span class="who"><strong>Боби Христов</strong><span>bobi.hristov@ilios.mk</span></span>
         <a class="icon-btn" href="password.html" title="Промени лозинка"><svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M16 7l2 2M14 9l2 2"/></svg><span class="visually-hidden">Лозинка</span></a>
         <form method="post" action="#" data-demo-action="/logout" class="inline">
           <input type="hidden" name="csrf_token" value="b64deca1ebc40ae4f469f81e1f6567dc37682927f18459ee8816017a095156f4">
@@ -183,7 +183,7 @@
   <div class="field"><label for="action">Активност</label>
     <select id="action" name="action"><option value="">Сите</option><option value="auth.login" >Најава</option><option value="auth.logout" >Одјава</option><option value="auth.login_failed" >Неуспешна најава</option><option value="auth.locked" >Привремено заклучена сметка</option><option value="auth.password_changed" >Променета лозинка</option><option value="user.created" >Нов корисник</option><option value="user.updated" >Изменет корисник</option><option value="user.deactivated" >Деактивиран корисник</option><option value="user.reactivated" >Повторно активиран корисник</option><option value="user.password_reset" >Ресетирана лозинка</option><option value="user.roles_changed" >Променети улоги</option><option value="responsibility.added" >Додадена одговорност</option><option value="responsibility.ended" >Завршена одговорност</option><option value="role.permissions_changed" >Променети дозволи</option><option value="settings.changed" >Променети поставки</option><option value="google.connection_tested" >Тест на конекција со Google</option><option value="discovery.started" >Започнат Discovery</option><option value="discovery.completed" >Завршен Discovery</option><option value="discovery.failed" >Неуспешен Discovery</option><option value="discovery.interrupted" >Прекинат Discovery</option><option value="discovery.approved" >Потврдена интеграција</option><option value="document.imported" >Документ преземен од Master Mapping</option><option value="document.created" >Нов документ</option><option value="document.version_created" >Нова верзија (нацрт)</option><option value="document.version_submitted" >Верзија поднесена на одобрување</option><option value="document.version_returned" >Верзија вратена со коментар</option><option value="document.version_cancelled" >Нацрт откажан</option><option value="document.version_activated" >Верзија одобрена и во сила</option><option value="document.withdrawn" >Документ повлечен</option><option value="document.frozen" >Замрзната копија зачувана</option><option value="master_mapping.exported" >Извоз на Master Mapping</option><option value="reconcile.completed" >Проверка на документите во сила со Drive</option><option value="reconcile.notice_opened" >Известување: документ во сила е сменет во Drive</option><option value="reconcile.notice_closed" >Затворено известување за промена во Drive</option><option value="reconcile.interrupted" >Прекината проверка на документите во сила</option><option value="register.created" >Нов регистар</option><option value="register.updated" >Изменет регистар</option><option value="register.source_added" >Додаден извор на регистар</option><option value="register.exported" >Извоз на регистар</option><option value="register.notice_opened" >Известување: промена на ред од затворен период</option><option value="register.notice_closed" >Затворено известување за регистар</option><option value="register.moved" >Регистар префрлен во апликацијата</option><option value="register.column_added" >Нова колона во регистар</option><option value="register.record_added" >Нов запис во регистар</option><option value="register.record_edited" >Изменет запис во регистар</option><option value="register.record_voided" >Поништен запис во регистар</option><option value="register.record_exported" >Запис од регистар извезен во PDF</option><option value="registers.synced" >Синхронизација на регистрите</option><option value="supplier_alias.added" >Додаден алијас на добавувач</option><option value="supplier_alias.removed" >Отстранет алијас на добавувач</option><option value="form_card.saved" >Картичка на формулар</option><option value="period.closed" >Годишно затворање (Архива Б)</option><option value="discovery.exported" >Извезен интеграциски извештај</option><option value="audit.verified" >Проверка на интегритет на Audit Trail</option><option value="system.bootstrap_admin" >Создаден почетен администратор</option><option value="system.migrated" >Применети миграции</option><option value="activity.proposed" >Предлози за активности од Master Mapping</option><option value="activity.confirmed" >Потврдена активност</option><option value="activity.deactivated" >Деактивирана активност</option><option value="activity.planned" >Создадени задачи од активностите</option><option value="task.opened" >Отворена задача на настан</option><option value="task.done" >Затворена задача со доказ</option><option value="lab.criterion_created" >Лабораторија: нов критериум (нацрт)</option><option value="lab.criterion_approved" >Лабораторија: одобрен критериум</option><option value="lab.criterion_retired" >Лабораторија: повлечен критериум</option><option value="lab.analysis_created" >Лабораторија: нова анализа</option><option value="lab.result_added" >Лабораторија: внесен резултат</option><option value="lab.result_deleted" >Лабораторија: избришан резултат пред потврдата</option><option value="lab.analysis_confirmed" >Лабораторија: потврдени резултати</option><option value="lab.exported" >Лабораторија: извоз во Excel</option><option value="audit.checklist_created" >Внесена чек-листа за интерна проверка</option><option value="audit.checklist_approved" >Одобрена чек-листа за интерна проверка</option><option value="audit.planned" >Планирана интерна проверка</option><option value="audit.answers_saved" >Одговори во интерна проверка</option><option value="audit.finding_opened" >Отворен наод од интерна проверка</option><option value="audit.finding_updated" >Изменет наод од интерна проверка</option><option value="audit.finding_closed" >Затворен наод по проверка на ефективност</option><option value="audit.finding_close_submitted" >Поднесено затворање на наод со финален документ</option><option value="audit.finding_close_returned" >Вратено затворање на наод</option><option value="mail.sent" >Испратена е-пошта</option><option value="mail.failed" >Неуспешно праќање е-пошта</option><option value="audit.completed" >Завршена интерна проверка</option><option value="audit.report_exported" >Извештај од интерна проверка во PDF</option><option value="audit.capa_registers_changed" >Променети регистри во прегледот на CAPA</option><option value="gg.plot_added" >Додадена парцела (GlobalG.A.P.)</option><option value="gg.plot_toggled" >Активирана/деактивирана парцела (GlobalG.A.P.)</option><option value="kpi.target_set" >Поставена цел за KPI</option><option value="kpi.method_confirmed" >Потврдена методологија за KPI</option><option value="kpi.exported" >Извоз на KPI</option><option value="audit_pack.built" >Подготвен Audit Pack</option></select></div>
   <div class="field"><label for="actor">Корисник</label>
-    <select id="actor" name="actor"><option value="">Сите</option><option value="2" >Горан Трајковски</option><option value="5" >Дејан Ристовски</option><option value="3" >Елена Стојановска</option><option value="4" >Ивана Петрова</option><option value="1" >Марија Николовска</option><option value="7" >Надворешен ревизор</option><option value="6" >Сашко Илиевски</option></select></div>
+    <select id="actor" name="actor"><option value="">Сите</option><option value="2" >Горан Трајковски</option><option value="5" >Дејан Ристовски</option><option value="3" >Елена Стојановска</option><option value="4" >Ивана Петрова</option><option value="1" >Боби Христов</option><option value="7" >Надворешен ревизор</option><option value="6" >Сашко Илиевски</option></select></div>
   <div class="field"><label for="from">Од</label><input type="date" id="from" name="from" value=""></div>
   <div class="field"><label for="to">До</label><input type="date" id="to" name="to" value=""></div>
   <div class="field"><button class="btn btn-secondary" type="submit">Филтрирај</button></div>
@@ -196,7 +196,7 @@
       <tr>
         <td class="num">186</td>
         <td class="nowrap">10.12.2026 03:31:10</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>work.status<div class="path">work_item #2</div></td>
         <td class="break">НН-2026-0002: Отворена → Одложена: Добавувачот доцни со испорака
           
@@ -218,7 +218,7 @@
       <tr>
         <td class="num">185</td>
         <td class="nowrap">10.12.2026 03:31:10</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Изменет запис во регистар<div class="path">register_record #947</div></td>
         <td class="break">Налози за набавка: изменет запис бр. 2
           
@@ -238,7 +238,7 @@
       <tr>
         <td class="num">184</td>
         <td class="nowrap">10.12.2026 03:31:10</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>work.status<div class="path">work_item #3</div></td>
         <td class="break">НН-2026-0003: Отворена → Во тек
           
@@ -260,7 +260,7 @@
       <tr>
         <td class="num">183</td>
         <td class="nowrap">10.12.2026 03:31:10</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Изменет запис во регистар<div class="path">register_record #948</div></td>
         <td class="break">Налози за набавка: изменет запис бр. 3
           
@@ -280,7 +280,7 @@
       <tr>
         <td class="num">182</td>
         <td class="nowrap">10.12.2026 03:31:10</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>work.created<div class="path">work_item #11</div></td>
         <td class="break">ЗД-2026-0005 Задача од мастер-планот: Подготовка на документи за IFS аудит
           
@@ -301,7 +301,7 @@
       <tr>
         <td class="num">181</td>
         <td class="nowrap">10.12.2026 03:31:10</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>work.created<div class="path">work_item #10</div></td>
         <td class="break">ЗД-2026-0004 Задача од мастер-планот: Калибрација на вага 1
           
@@ -322,7 +322,7 @@
       <tr>
         <td class="num">180</td>
         <td class="nowrap">10.12.2026 03:31:10</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>work.created<div class="path">work_item #9</div></td>
         <td class="break">ЗД-2026-0003 Задача од мастер-планот: F-05 Чек-листа за хигиена (За веднаш)
           
@@ -343,7 +343,7 @@
       <tr>
         <td class="num">179</td>
         <td class="nowrap">10.12.2026 03:31:10</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>work.created<div class="path">work_item #6</div></td>
         <td class="break">ИР-2026-0001 Интерна ревизија: Магацин и прием · Ивана Петрова
           
@@ -364,7 +364,7 @@
       <tr>
         <td class="num">178</td>
         <td class="nowrap">10.12.2026 03:31:10</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Нов запис во регистар<div class="path">register_record #951</div></td>
         <td class="break">Интерни ревизии: запис бр. 1
           
@@ -387,7 +387,7 @@
       <tr>
         <td class="num">177</td>
         <td class="nowrap">10.12.2026 03:31:10</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>work.created<div class="path">work_item #5</div></td>
         <td class="break">ОБ-2026-0002 Обука: Управување со алергени · Елена Стојановска
           
@@ -408,7 +408,7 @@
       <tr>
         <td class="num">176</td>
         <td class="nowrap">10.12.2026 03:31:10</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Нов запис во регистар<div class="path">register_record #950</div></td>
         <td class="break">Регистар на обуки: запис бр. 2
           
@@ -432,7 +432,7 @@
       <tr>
         <td class="num">175</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>work.created<div class="path">work_item #4</div></td>
         <td class="break">ОБ-2026-0001 Обука: Лична хигиена и HACCP · Елена Стојановска
           
@@ -453,7 +453,7 @@
       <tr>
         <td class="num">174</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Нов запис во регистар<div class="path">register_record #949</div></td>
         <td class="break">Регистар на обуки: запис бр. 1
           
@@ -477,7 +477,7 @@
       <tr>
         <td class="num">173</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>work.created<div class="path">work_item #3</div></td>
         <td class="break">НН-2026-0003 Налог за набавки: Хигиена Про ДОО · Средство за дезинфекција
           
@@ -498,7 +498,7 @@
       <tr>
         <td class="num">172</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Нов запис во регистар<div class="path">register_record #948</div></td>
         <td class="break">Налози за набавка: запис бр. 3
           
@@ -522,7 +522,7 @@
       <tr>
         <td class="num">171</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>work.created<div class="path">work_item #2</div></td>
         <td class="break">НН-2026-0002 Налог за набавки: Пакомак ДООЕЛ · Кеси за пакување 150 g
           
@@ -543,7 +543,7 @@
       <tr>
         <td class="num">170</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Нов запис во регистар<div class="path">register_record #947</div></td>
         <td class="break">Налози за набавка: запис бр. 2
           
@@ -567,7 +567,7 @@
       <tr>
         <td class="num">169</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>work.created<div class="path">work_item #1</div></td>
         <td class="break">НН-2026-0001 Налог за набавки: Агро Лаб ДООЕЛ · Ѓубриво NPK 15-15-15 (За веднаш)
           
@@ -588,7 +588,7 @@
       <tr>
         <td class="num">168</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Нов запис во регистар<div class="path">register_record #946</div></td>
         <td class="break">Налози за набавка: запис бр. 1
           
@@ -612,7 +612,7 @@
       <tr>
         <td class="num">167</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Затворена задача со доказ<div class="path">activity_task #2</div></td>
         <td class="break">Затворена задача: Чек-листа за хигиена (рок 11.12.2026)
           
@@ -633,7 +633,7 @@
       <tr>
         <td class="num">166</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Затворена задача со доказ<div class="path">activity_task #1</div></td>
         <td class="break">Затворена задача: Чек-листа за хигиена (рок 10.12.2026)
           
@@ -654,7 +654,7 @@
       <tr>
         <td class="num">165</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Потврдена активност<div class="path">activity_definition #11</div></td>
         <td class="break">Потврдена активност: PR-10 HACCP план (месечно)
           
@@ -676,7 +676,7 @@
       <tr>
         <td class="num">164</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Потврдена активност<div class="path">activity_definition #10</div></td>
         <td class="break">Потврдена активност: PR-10 HACCP план (неделно)
           
@@ -698,7 +698,7 @@
       <tr>
         <td class="num">163</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Потврдена активност<div class="path">activity_definition #9</div></td>
         <td class="break">Потврдена активност: PR-11 Калибрација и одржување (годишно)
           
@@ -720,7 +720,7 @@
       <tr>
         <td class="num">162</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Потврдена активност<div class="path">activity_definition #8</div></td>
         <td class="break">Потврдена активност: PR-11 Калибрација и одржување (квартално)
           
@@ -742,7 +742,7 @@
       <tr>
         <td class="num">161</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Потврдена активност<div class="path">activity_definition #7</div></td>
         <td class="break">Потврдена активност: PR-06 Контрола на штетници (квартално)
           
@@ -764,7 +764,7 @@
       <tr>
         <td class="num">160</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Потврдена активност<div class="path">activity_definition #6</div></td>
         <td class="break">Потврдена активност: PR-06 Контрола на штетници (месечно)
           
@@ -786,7 +786,7 @@
       <tr>
         <td class="num">159</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Потврдена активност<div class="path">activity_definition #5</div></td>
         <td class="break">Потврдена активност: PR-03 Следливост и отповикување (квартално)
           
@@ -808,7 +808,7 @@
       <tr>
         <td class="num">158</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Потврдена активност<div class="path">activity_definition #4</div></td>
         <td class="break">Потврдена активност: PR-03 Следливост и отповикување (двапати месечно)
           
@@ -830,7 +830,7 @@
       <tr>
         <td class="num">157</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Потврдена активност<div class="path">activity_definition #3</div></td>
         <td class="break">Потврдена активност: F-07 Записник за прием на роба (на настан)
           
@@ -852,7 +852,7 @@
       <tr>
         <td class="num">156</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Потврдена активност<div class="path">activity_definition #1</div></td>
         <td class="break">Потврдена активност: F-05 Чек-листа за хигиена (дневно (пон–саб))
           
@@ -874,7 +874,7 @@
       <tr>
         <td class="num">155</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Предлози за активности од Master Mapping<div class="path">activity_definitions</div></td>
         <td class="break">Предлози за активности: нови 11, вкупно видени 11, непрепознаени 0, без година (земена 2026) 0
           
@@ -894,7 +894,7 @@
       <tr>
         <td class="num">154</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Променети поставки<div class="path">settings</div></td>
         <td class="break">Регистар за интерни ревизии
           
@@ -914,7 +914,7 @@
       <tr>
         <td class="num">153</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Нова колона во регистар<div class="path">register #47</div></td>
         <td class="break">Интерни ревизии: нова колона „Статус“ (Избор од листа)
           
@@ -925,7 +925,7 @@
       <tr>
         <td class="num">152</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Нова колона во регистар<div class="path">register #47</div></td>
         <td class="break">Интерни ревизии: нова колона „Итност“ (Избор од листа)
           
@@ -936,7 +936,7 @@
       <tr>
         <td class="num">151</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Нова колона во регистар<div class="path">register #47</div></td>
         <td class="break">Интерни ревизии: нова колона „Број“ (Текст)
           
@@ -947,7 +947,7 @@
       <tr>
         <td class="num">150</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Променети поставки<div class="path">settings</div></td>
         <td class="break">Регистар за обуки
           
@@ -967,7 +967,7 @@
       <tr>
         <td class="num">149</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Нова колона во регистар<div class="path">register #46</div></td>
         <td class="break">Регистар на обуки: нова колона „Статус“ (Избор од листа)
           
@@ -978,7 +978,7 @@
       <tr>
         <td class="num">148</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Нова колона во регистар<div class="path">register #46</div></td>
         <td class="break">Регистар на обуки: нова колона „Итност“ (Избор од листа)
           
@@ -989,7 +989,7 @@
       <tr>
         <td class="num">147</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Нова колона во регистар<div class="path">register #46</div></td>
         <td class="break">Регистар на обуки: нова колона „Број“ (Текст)
           
@@ -1000,7 +1000,7 @@
       <tr>
         <td class="num">146</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Променети поставки<div class="path">settings</div></td>
         <td class="break">Регистар за налози за набавки
           
@@ -1020,7 +1020,7 @@
       <tr>
         <td class="num">145</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Нова колона во регистар<div class="path">register #45</div></td>
         <td class="break">Налози за набавка: нова колона „Статус“ (Избор од листа)
           
@@ -1031,7 +1031,7 @@
       <tr>
         <td class="num">144</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Нова колона во регистар<div class="path">register #45</div></td>
         <td class="break">Налози за набавка: нова колона „Итност“ (Избор од листа)
           
@@ -1042,7 +1042,7 @@
       <tr>
         <td class="num">143</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Нова колона во регистар<div class="path">register #45</div></td>
         <td class="break">Налози за набавка: нова колона „Број“ (Текст)
           
@@ -1053,7 +1053,7 @@
       <tr>
         <td class="num">142</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Нова колона во регистар<div class="path">register #47</div></td>
         <td class="break">Интерни ревизии: нова колона „Ревизор“ (Текст)
           
@@ -1064,7 +1064,7 @@
       <tr>
         <td class="num">141</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Нова колона во регистар<div class="path">register #47</div></td>
         <td class="break">Интерни ревизии: нова колона „Подрачје“ (Текст)
           
@@ -1075,7 +1075,7 @@
       <tr>
         <td class="num">140</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Нова колона во регистар<div class="path">register #47</div></td>
         <td class="break">Интерни ревизии: нова колона „Датум“ (Датум)
           
@@ -1086,7 +1086,7 @@
       <tr>
         <td class="num">139</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Нов регистар<div class="path">register #47</div></td>
         <td class="break">Интерни ревизии
           
@@ -1113,7 +1113,7 @@
       <tr>
         <td class="num">138</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Нова колона во регистар<div class="path">register #46</div></td>
         <td class="break">Регистар на обуки: нова колона „Број на учесници“ (Број)
           
@@ -1124,7 +1124,7 @@
       <tr>
         <td class="num">137</td>
         <td class="nowrap">10.12.2026 03:31:09</td>
-        <td class="break">marija.nikolovska@ilios.mk</td>
+        <td class="break">bobi.hristov@ilios.mk</td>
         <td>Нова колона во регистар<div class="path">register #46</div></td>
         <td class="break">Регистар на обуки: нова колона „Предавач“ (Текст)
           

@@ -82,7 +82,7 @@
   // Најава: пополнети полиња, доволно е „Најави се“.
   var email = document.querySelector('form[data-demo-action^="/login"] input[name="email"]');
   if (email) {
-    email.value = "marija.nikolovska@ilios.mk";
+    email.value = "bobi.hristov@ilios.mk";
     var pw = document.querySelector('form[data-demo-action^="/login"] input[name="password"]');
     if (pw) pw.value = "demo-lozinka";
   }
